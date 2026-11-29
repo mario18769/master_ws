@@ -72,11 +72,13 @@ include /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeF
 /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_object_pose.py
 /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_detach_msg.py
 /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/action/_mtc_action.py
+/home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_object_msg.py
 /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/__init__.py
 /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/action/__init__.py
 /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_object_pose_s.c
 /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_detach_msg_s.c
 /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/action/_mtc_action_s.c
+/home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_object_msg_s.c
 
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: /opt/ros/jazzy/lib/rosidl_generator_py/rosidl_generator_py
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: /opt/ros/jazzy/lib/python3.12/site-packages/rosidl_generator_py/__init__.py
@@ -94,6 +96,7 @@ rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_f
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: rosidl_adapter/robot_interfaces/msg/ObjectPose.idl
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: rosidl_adapter/robot_interfaces/msg/DetachMsg.idl
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: rosidl_adapter/robot_interfaces/action/MtcAction.idl
+rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: rosidl_adapter/robot_interfaces/msg/ObjectMsg.idl
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: /opt/ros/jazzy/share/service_msgs/msg/ServiceEventInfo.idl
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: /opt/ros/jazzy/share/builtin_interfaces/msg/Duration.idl
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c: /opt/ros/jazzy/share/builtin_interfaces/msg/Time.idl
@@ -120,6 +123,9 @@ rosidl_generator_py/robot_interfaces/msg/_detach_msg.py: rosidl_generator_py/rob
 rosidl_generator_py/robot_interfaces/action/_mtc_action.py: rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/robot_interfaces/action/_mtc_action.py
 
+rosidl_generator_py/robot_interfaces/msg/_object_msg.py: rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/robot_interfaces/msg/_object_msg.py
+
 rosidl_generator_py/robot_interfaces/msg/__init__.py: rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/robot_interfaces/msg/__init__.py
 
@@ -135,6 +141,9 @@ rosidl_generator_py/robot_interfaces/msg/_detach_msg_s.c: rosidl_generator_py/ro
 rosidl_generator_py/robot_interfaces/action/_mtc_action_s.c: rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/robot_interfaces/action/_mtc_action_s.c
 
+rosidl_generator_py/robot_interfaces/msg/_object_msg_s.c: rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_py/robot_interfaces/msg/_object_msg_s.c
+
 robot_interfaces__py: /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py
 robot_interfaces__py: rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.c
 robot_interfaces__py: rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
@@ -145,6 +154,8 @@ robot_interfaces__py: rosidl_generator_py/robot_interfaces/action/_mtc_action_s.
 robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/__init__.py
 robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_detach_msg.py
 robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_detach_msg_s.c
+robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_object_msg.py
+robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_object_msg_s.c
 robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_object_pose.py
 robot_interfaces__py: rosidl_generator_py/robot_interfaces/msg/_object_pose_s.c
 robot_interfaces__py: /home/mario/master_ws/build/robot_interfaces/robot_interfaces__py/CMakeFiles/robot_interfaces__py.dir/build.make

@@ -2321,6 +2321,12 @@ CMakeFiles/pcl_pose_estimation.dir/src/pcl_pose_estimation.cpp.o: \
  /opt/ros/jazzy/include/action_msgs/action_msgs/srv/detail/cancel_goal__traits.hpp \
  /opt/ros/jazzy/include/action_msgs/action_msgs/srv/detail/cancel_goal__type_support.hpp \
  /opt/ros/jazzy/include/rclcpp_action/rclcpp_action/server_goal_handle.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/object_pose.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__struct.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__builder.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__traits.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__type_support.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp \
  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/mtc_action.hpp \
  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__struct.hpp \
  /opt/ros/jazzy/include/action_msgs/action_msgs/msg/goal_status_array.hpp \
@@ -2331,12 +2337,11 @@ CMakeFiles/pcl_pose_estimation.dir/src/pcl_pose_estimation.cpp.o: \
  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__builder.hpp \
  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__traits.hpp \
  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__type_support.hpp \
- /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp \
- /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/object_pose.hpp \
- /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__struct.hpp \
- /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__builder.hpp \
- /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__traits.hpp \
- /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__type_support.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/object_msg.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_msg__struct.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_msg__builder.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_msg__traits.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_msg__type_support.hpp \
  /usr/include/pcl-1.14/pcl/features/moment_of_inertia_estimation.h \
  /usr/include/pcl-1.14/pcl/features/range_image_border_extractor.h \
  /usr/include/pcl-1.14/pcl/features/impl/range_image_border_extractor.hpp \

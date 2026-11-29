@@ -80,6 +80,7 @@ rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosi
 rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h: rosidl_adapter/robot_interfaces/msg/ObjectPose.idl
 rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h: rosidl_adapter/robot_interfaces/msg/DetachMsg.idl
 rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h: rosidl_adapter/robot_interfaces/action/MtcAction.idl
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h: rosidl_adapter/robot_interfaces/msg/ObjectMsg.idl
 rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h: /opt/ros/jazzy/share/service_msgs/msg/ServiceEventInfo.idl
 rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h: /opt/ros/jazzy/share/builtin_interfaces/msg/Duration.idl
 rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h: /opt/ros/jazzy/share/builtin_interfaces/msg/Time.idl
@@ -97,6 +98,9 @@ rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__rosid
 rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__rosidl_typesupport_introspection_c.h
 
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__rosidl_typesupport_introspection_c.h: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__rosidl_typesupport_introspection_c.h
+
 rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c
 
@@ -105,6 +109,9 @@ rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__type_
 
 rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c
+
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c
 
 CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.o: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/flags.make
 CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.o: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c
@@ -148,11 +155,26 @@ CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_types
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c -o CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c.s
 
+CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/flags.make
+CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c
+CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/mario/master_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o -MF CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o.d -o CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o -c /home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c
+
+CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.i"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c > CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.i
+
+CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.s"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c -o CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.s
+
 # Object files for target robot_interfaces__rosidl_typesupport_introspection_c
 robot_interfaces__rosidl_typesupport_introspection_c_OBJECTS = \
 "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.o" \
 "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__type_support.c.o" \
-"CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c.o"
+"CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c.o" \
+"CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o"
 
 # External object files for target robot_interfaces__rosidl_typesupport_introspection_c
 robot_interfaces__rosidl_typesupport_introspection_c_EXTERNAL_OBJECTS =
@@ -160,6 +182,7 @@ robot_interfaces__rosidl_typesupport_introspection_c_EXTERNAL_OBJECTS =
 librobot_interfaces__rosidl_typesupport_introspection_c.so: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.o
 librobot_interfaces__rosidl_typesupport_introspection_c.so: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__type_support.c.o
 librobot_interfaces__rosidl_typesupport_introspection_c.so: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c.o
+librobot_interfaces__rosidl_typesupport_introspection_c.so: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o
 librobot_interfaces__rosidl_typesupport_introspection_c.so: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/build.make
 librobot_interfaces__rosidl_typesupport_introspection_c.so: librobot_interfaces__rosidl_generator_c.so
 librobot_interfaces__rosidl_typesupport_introspection_c.so: /opt/ros/jazzy/lib/libaction_msgs__rosidl_typesupport_introspection_c.so
@@ -174,7 +197,7 @@ librobot_interfaces__rosidl_typesupport_introspection_c.so: /opt/ros/jazzy/lib/l
 librobot_interfaces__rosidl_typesupport_introspection_c.so: /opt/ros/jazzy/lib/librosidl_runtime_c.so
 librobot_interfaces__rosidl_typesupport_introspection_c.so: /opt/ros/jazzy/lib/librcutils.so
 librobot_interfaces__rosidl_typesupport_introspection_c.so: CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mario/master_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking C shared library librobot_interfaces__rosidl_typesupport_introspection_c.so"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mario/master_ws/build/robot_interfaces/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking C shared library librobot_interfaces__rosidl_typesupport_introspection_c.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -189,6 +212,8 @@ CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/depend: rosi
 CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c
 CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__rosidl_typesupport_introspection_c.h
 CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__type_support.c
+CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__rosidl_typesupport_introspection_c.h
+CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c
 CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h
 CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/depend: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c
 	cd /home/mario/master_ws/build/robot_interfaces && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/mario/master_ws/src/robot_interfaces /home/mario/master_ws/src/robot_interfaces /home/mario/master_ws/build/robot_interfaces /home/mario/master_ws/build/robot_interfaces /home/mario/master_ws/build/robot_interfaces/CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/DependInfo.cmake "--color=$(COLOR)"

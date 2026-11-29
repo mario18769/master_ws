@@ -31,8 +31,12 @@
 
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 
+#include "rclcpp_action/rclcpp_action.hpp"
+
 //Custom Interfaces
 #include "../robot_interfaces/robot_interfaces/msg/object_pose.hpp"
+#include "../robot_interfaces/robot_interfaces/action/mtc_action.hpp"
+#include "../robot_interfaces/robot_interfaces/msg/object_msg.hpp"
 
 
 class ObstaclePlanner : public rclcpp_lifecycle::LifecycleNode {
@@ -40,28 +44,52 @@ class ObstaclePlanner : public rclcpp_lifecycle::LifecycleNode {
 
     public:
 
-        //ObstaclePlanner() : Node("obstacle_planner"){ //Initialiserung: nach : kommt Initialisierungsliste
+        using MtcAction = robot_interfaces::action::MtcAction;
+        using GoalHandle = rclcpp_action::ServerGoalHandle<MtcAction>;
+
         ObstaclePlanner() : LifecycleNode("obstacle_planner"){
+
+            auto handle_goal = [this](const rclcpp_action::GoalUUID & uuid, std::shared_ptr<const MtcAction::Goal> goal){
+
+                (void)uuid;
+                return rclcpp_action::GoalResponse::ACCEPT_AND_EXECUTE;
+            };
+
+            auto handle_cancel = [this](const std::shared_ptr<GoalHandle> goal_handle){
+
+                (void)goal_handle;
+                return rclcpp_action::CancelResponse::ACCEPT;
+            };
+
+            auto handle_accepted = [this](const std::shared_ptr<GoalHandle> goal_handle){
+                // this needs to return quickly to avoid blocking the executor,
+                // so we declare a lambda function to be called inside a new thread
+                auto execute_in_thread = [this, goal_handle](){return this->addProbekoerper(goal_handle);};
+                std::thread{execute_in_thread}.detach();
+            };
+
+            server_op = rclcpp_action::create_server<MtcAction>(this,"OpAction",handle_goal,handle_cancel,handle_accepted);
 
         }
 
         rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_configure(const rclcpp_lifecycle::State & previous_state){
 
+            run(); //Setup World
             return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
         }
 
         rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_activate(const rclcpp_lifecycle::State & previous_state){
 
-            //object_pose_sub_->on_activate();
-            run();
-            object_pose_sub_ = this->create_subscription<robot_interfaces::msg::ObjectPose>("/ObjectPose", rclcpp::QoS(1).durability_volatile().best_effort(), std::bind(&ObstaclePlanner::addProbekoerper, this, std::placeholders::_1));
+            
+            object_pose_sub_ = this->create_subscription<robot_interfaces::msg::ObjectMsg>("/ObjectMsg", rclcpp::QoS(1).durability_volatile().best_effort(), std::bind(&ObstaclePlanner::runAddProbekoerper, this, std::placeholders::_1));
 
             return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
         }
 
         rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_deactivate(const rclcpp_lifecycle::State & previous_state){
 
-            //object_pose_sub_->on_deactivate();
+            object_pose_sub_.reset();
+            bool stop = true;
             return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
         }
 
@@ -74,7 +102,7 @@ class ObstaclePlanner : public rclcpp_lifecycle::LifecycleNode {
 
          rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_shutdown(const rclcpp_lifecycle::State & previous_state){
 
-            object_pose_sub_.reset();
+            
             
             return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
         }
@@ -83,21 +111,24 @@ class ObstaclePlanner : public rclcpp_lifecycle::LifecycleNode {
         void plan();
         void setup_world();
         void obstacle_parser();
-        void addProbekoerper(robot_interfaces::msg::ObjectPose msg);
+        void runAddProbekoerper(robot_interfaces::msg::ObjectMsg);
+        void addProbekoerper(std::shared_ptr<GoalHandle>);
 
     private:
-
-        rclcpp::Subscription<robot_interfaces::msg::ObjectPose>::SharedPtr object_pose_sub_;
+        rclcpp_action::Server<robot_interfaces::action::MtcAction>::SharedPtr server_op;
+        rclcpp::Subscription<robot_interfaces::msg::ObjectMsg>::SharedPtr object_pose_sub_;
         rclcpp::Node::SharedPtr _node;
-        std::vector<robot_interfaces::msg::ObjectPose> msg_vector_new;
         std::vector<std::string> model;
         std::vector<std::string> mesh;
         std::vector<std::vector<double>> pos;
         tf2::Quaternion quaternion;
+        robot_interfaces::msg::ObjectMsg msg;
 
         const std::string sdfPath = "/home/mario/master_ws/src/estun_moveit/urdf/custom_world.sdf";
         int count_objects = 0;
         int run_count = 0;
+        bool nomessage = true;
+        bool stop = false;
 };
 /*
 void ObstaclePlanner::plan(){
@@ -164,19 +195,28 @@ void ObstaclePlanner::plan(){
 */
 void ObstaclePlanner::run() {
 
-    auto node = rclcpp::Node::make_shared("Obstacle_parser");
+    auto node = rclcpp::Node::make_shared("obstacle_parser");
      _node = node;
-    //std::thread cartesian_plan_t( &ObstaclePlanner::plan, this);
 
     obstacle_parser();
     setup_world();
-    // rclcpp::spin(node);
-
-
     //RCLCPP_INFO(this->get_logger(),"Node Run completed");
 }
 
-void ObstaclePlanner::addProbekoerper(robot_interfaces::msg::ObjectPose msg){
+void ObstaclePlanner::runAddProbekoerper(robot_interfaces::msg::ObjectMsg message){
+
+    msg = message;
+    nomessage = false;
+}
+
+void ObstaclePlanner::addProbekoerper(std::shared_ptr<GoalHandle> goal_handle){
+
+    while(nomessage == true && rclcpp::ok()){
+
+        std::cout<<  "Waiting for Message" << std::endl;
+        sleep(1.0);
+    }
+    nomessage = true;
 
     moveit::planning_interface::MoveGroupInterface *_move_group;
     moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
@@ -185,50 +225,52 @@ void ObstaclePlanner::addProbekoerper(robot_interfaces::msg::ObjectPose msg){
 
     RCLCPP_INFO(this->get_logger(),"Probekoerper Message empfangen");
     
-    if (msg.object_type != "END"){
-        
-        msg_vector_new.push_back(msg);
+    //Feedback für Action Client MasterNode------------------------------------------------------
+    std::cout<< "Sende OP Feedback"<< std::endl;
+    auto feedback = std::make_shared<MtcAction::Feedback>();
 
-        // RCLCPP_INFO(this->get_logger(),"Message_new_size: %i", msg_vector_new.size());
-        // RCLCPP_INFO(this->get_logger(),"Message wird zu Msg.vector hinzugefuegt");
+    feedback->object_count_feedback = msg.array.size();
 
-        
+    goal_handle->publish_feedback(feedback);
+    //-------------------------------------------------------------------------------------------
+
+    if(msg.array.size()<=0){
+
+        //Result für Action Client MasterNode
+        std::cout<< "Sende OP Result"<< std::endl;
+        auto result = std::make_shared<MtcAction::Result>();
+
+        result->object_count_result = 0;
+        result->success = true;
+
+        goal_handle->succeed(result);
+
+        std::cout<< "Keine Objekte mehr enthalten"<< std::endl;
+
+        return;
     }
 
     else{
-
+    
+        //Refresh der Planungsszene---------------------------------------------------------
         std::vector<std::string> object_names = planning_scene_interface.getKnownObjectNames();
-
-        //std::cout << "Anzahl Known Objects: " << object_names.size() << std::endl;
-
         std::vector<std::string> objects_delete;
 
         for (auto& iterator : object_names){
-            
-            //std::cout << "Aktueller Name des Objekts: " << iterator << std::endl;
 
             if (iterator.starts_with("Cube") || iterator.starts_with("Cylinder") ){
-
-                //std::cout << "Removed Object: " << iterator << std::endl;
 
                 objects_delete.push_back(iterator);
             }
         }
-
         planning_scene_interface.removeCollisionObjects(objects_delete);
-
-        
-
-        std::vector<robot_interfaces::msg::ObjectPose> msg_vector_old(msg_vector_new);
-        msg_vector_new.clear();
-
-        // RCLCPP_INFO(this->get_logger(),"Message_old_size: %i", msg_vector_old.size());
+        //-----------------------------------------------------------------------------------
 
         int i = 0;
 
-        for (auto& msg_component : msg_vector_old){
+        std::vector<moveit_msgs::msg::CollisionObject> apply_objects_list;
 
-            // std::cout<< "String: "<< msg_component.object_type << std::endl;
+        for (auto& msg_component : msg.array){
 
             if (msg_component.object_type == "Cylinder"){
 
@@ -238,8 +280,6 @@ void ObstaclePlanner::addProbekoerper(robot_interfaces::msg::ObjectPose msg){
                 object.header.frame_id = _move_group->getPlanningFrame();
                 object.id = "Cylinder_" + std::to_string(i);
 
-                // RCLCPP_INFO(this->get_logger(),"TEST1");
-
                 shape_msgs::msg::SolidPrimitive primitive;
                 primitive.type = primitive.CYLINDER;
                 primitive.dimensions.resize(2);
@@ -247,8 +287,7 @@ void ObstaclePlanner::addProbekoerper(robot_interfaces::msg::ObjectPose msg){
                 primitive.dimensions[primitive.CYLINDER_RADIUS] = msg_component.radius;
 
                 geometry_msgs::msg::Pose cp;
-                
-                // RCLCPP_INFO(this->get_logger(),"TEST2");
+
 
                 tf2::Quaternion q;
 
@@ -279,8 +318,6 @@ void ObstaclePlanner::addProbekoerper(robot_interfaces::msg::ObjectPose msg){
                 // std::cout<< "QZ: "<< cp.orientation.z << std::endl;
                 // std::cout<< "QW: "<< cp.orientation.w << std::endl;
 
-                // RCLCPP_INFO(this->get_logger(),"TEST3");
-
                 object.primitives.push_back(primitive);
                 object.primitive_poses.push_back(cp);
                 object.operation = object.ADD;
@@ -292,14 +329,8 @@ void ObstaclePlanner::addProbekoerper(robot_interfaces::msg::ObjectPose msg){
                 object_color.color.b = 0.0f;
                 object_color.color.a = 1.0f; // Alpha (Opacity)
 
-                if (planning_scene_interface.applyCollisionObject(object) == true){
+                apply_objects_list.push_back(object);
 
-                    //RCLCPP_INFO(this->get_logger(),"Cylinder succesfully added to planningscene");
-                }
-
-                else{ 
-                    // RCLCPP_INFO(this->get_logger(),"Cylinder NOT added to planningscene");
-                }
             }
 
             if (msg_component.object_type == "Cube"){
@@ -352,21 +383,26 @@ void ObstaclePlanner::addProbekoerper(robot_interfaces::msg::ObjectPose msg){
                 object_color.color.b = 1.0f;
                 object_color.color.a = 1.0f; // Alpha (Opacity)
 
-                if (planning_scene_interface.applyCollisionObject(object) == true){
-
-                    //RCLCPP_INFO(this->get_logger(),"Cube succesfully added to planningscene");
-                }
-
-                else{
-                    // RCLCPP_INFO(this->get_logger(),"Cube NOT added to planningscene");
-                }
+                apply_objects_list.push_back(object);
             }
-
             i++;
-        } msg_vector_old.clear();
-        i=0;
+        } 
 
-        run_count = 1;
+        //Apply all Objects from Message above
+        planning_scene_interface.applyCollisionObjects(apply_objects_list);
+    
+        //Result für Action Client MasterNode
+        std::cout<< "Sende OP Result"<< std::endl;
+        auto result = std::make_shared<MtcAction::Result>();
+
+        result->object_count_result = apply_objects_list.size();
+        result->success = true;
+
+        goal_handle->succeed(result);
+
+        apply_objects_list.clear();
+        
+        i=0;
     }
 }
 

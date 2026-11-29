@@ -15,6 +15,8 @@ module robot_interfaces {
     struct MtcAction_Result {
       int8 object_count_result;
 
+      string reason;
+
       boolean success;
     };
     @verbatim (language="comment", text=

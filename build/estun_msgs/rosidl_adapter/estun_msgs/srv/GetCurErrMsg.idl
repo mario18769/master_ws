@@ -1,0 +1,19 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from estun_msgs/srv/GetCurErrMsg.srv
+// generated code does not contain a copyright notice
+
+
+module estun_msgs {
+  module srv {
+    struct GetCurErrMsg_Request {
+      uint8 structure_needs_at_least_one_member;
+    };
+    struct GetCurErrMsg_Response {
+      boolean success;
+
+      int32 err_id;
+
+      string err_msg;
+    };
+  };
+};

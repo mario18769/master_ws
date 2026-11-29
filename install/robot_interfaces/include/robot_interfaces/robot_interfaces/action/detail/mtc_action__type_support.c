@@ -109,6 +109,11 @@ ROSIDL_TYPESUPPORT_INTERFACE__MESSAGE_SYMBOL_NAME(rosidl_typesupport_introspecti
 // #include "robot_interfaces/action/detail/mtc_action__struct.h"
 
 
+// Include directives for member types
+// Member `reason`
+// already included above
+// #include "rosidl_runtime_c/string_functions.h"
+
 #ifdef __cplusplus
 extern "C"
 {
@@ -128,7 +133,7 @@ void robot_interfaces__action__MtcAction_Result__rosidl_typesupport_introspectio
   robot_interfaces__action__MtcAction_Result__fini(message_memory);
 }
 
-static rosidl_typesupport_introspection_c__MessageMember robot_interfaces__action__MtcAction_Result__rosidl_typesupport_introspection_c__MtcAction_Result_message_member_array[2] = {
+static rosidl_typesupport_introspection_c__MessageMember robot_interfaces__action__MtcAction_Result__rosidl_typesupport_introspection_c__MtcAction_Result_message_member_array[3] = {
   {
     "object_count_result",  // name
     rosidl_typesupport_introspection_c__ROS_TYPE_INT8,  // type
@@ -139,6 +144,24 @@ static rosidl_typesupport_introspection_c__MessageMember robot_interfaces__actio
     0,  // array size
     false,  // is upper bound
     offsetof(robot_interfaces__action__MtcAction_Result, object_count_result),  // bytes offset in struct
+    NULL,  // default value
+    NULL,  // size() function pointer
+    NULL,  // get_const(index) function pointer
+    NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
+  },
+  {
+    "reason",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_STRING,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message
+    false,  // is key
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(robot_interfaces__action__MtcAction_Result, reason),  // bytes offset in struct
     NULL,  // default value
     NULL,  // size() function pointer
     NULL,  // get_const(index) function pointer
@@ -170,7 +193,7 @@ static rosidl_typesupport_introspection_c__MessageMember robot_interfaces__actio
 static const rosidl_typesupport_introspection_c__MessageMembers robot_interfaces__action__MtcAction_Result__rosidl_typesupport_introspection_c__MtcAction_Result_message_members = {
   "robot_interfaces__action",  // message namespace
   "MtcAction_Result",  // message name
-  2,  // number of fields
+  3,  // number of fields
   sizeof(robot_interfaces__action__MtcAction_Result),
   false,  // has_any_key_member_
   robot_interfaces__action__MtcAction_Result__rosidl_typesupport_introspection_c__MtcAction_Result_message_member_array,  // message members

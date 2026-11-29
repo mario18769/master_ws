@@ -3,6 +3,8 @@
 
     <xacro:arg name="initial_positions_file" default="$(find estun_moveit)/config/initial_positions.yaml" />
 
+    <xacro:arg name="mode" default="mock"/>
+
     <!-- Import Estun urdf file -->
     <xacro:include filename="$(find estun_er_hi_description)/urdf/estun_er_hi.xacro" />
     <xacro:include filename="$(find estun_er_hi_description)/urdf/estun_er_hi.gazebo" />
@@ -11,7 +13,7 @@
     <!-- Import control_xacro -->
     <xacro:include filename="estun.ros2_control.xacro" />
 
-    <xacro:estun_ros2_control name="GazeboSimSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <xacro:estun_ros2_control name="ROS2Control" initial_positions_file="$(arg initial_positions_file)" mode="$(arg mode)"/>
 
 
 </robot>

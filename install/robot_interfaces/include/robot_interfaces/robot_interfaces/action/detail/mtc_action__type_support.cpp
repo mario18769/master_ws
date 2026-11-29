@@ -164,7 +164,7 @@ void MtcAction_Result_fini_function(void * message_memory)
   typed_message->~MtcAction_Result();
 }
 
-static const ::rosidl_typesupport_introspection_cpp::MessageMember MtcAction_Result_message_member_array[2] = {
+static const ::rosidl_typesupport_introspection_cpp::MessageMember MtcAction_Result_message_member_array[3] = {
   {
     "object_count_result",  // name
     ::rosidl_typesupport_introspection_cpp::ROS_TYPE_INT8,  // type
@@ -175,6 +175,24 @@ static const ::rosidl_typesupport_introspection_cpp::MessageMember MtcAction_Res
     0,  // array size
     false,  // is upper bound
     offsetof(robot_interfaces::action::MtcAction_Result, object_count_result),  // bytes offset in struct
+    nullptr,  // default value
+    nullptr,  // size() function pointer
+    nullptr,  // get_const(index) function pointer
+    nullptr,  // get(index) function pointer
+    nullptr,  // fetch(index, &value) function pointer
+    nullptr,  // assign(index, value) function pointer
+    nullptr  // resize(index) function pointer
+  },
+  {
+    "reason",  // name
+    ::rosidl_typesupport_introspection_cpp::ROS_TYPE_STRING,  // type
+    0,  // upper bound of string
+    nullptr,  // members of sub message
+    false,  // is key
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(robot_interfaces::action::MtcAction_Result, reason),  // bytes offset in struct
     nullptr,  // default value
     nullptr,  // size() function pointer
     nullptr,  // get_const(index) function pointer
@@ -206,7 +224,7 @@ static const ::rosidl_typesupport_introspection_cpp::MessageMember MtcAction_Res
 static const ::rosidl_typesupport_introspection_cpp::MessageMembers MtcAction_Result_message_members = {
   "robot_interfaces::action",  // message namespace
   "MtcAction_Result",  // message name
-  2,  // number of fields
+  3,  // number of fields
   sizeof(robot_interfaces::action::MtcAction_Result),
   false,  // has_any_key_member_
   MtcAction_Result_message_member_array,  // message members

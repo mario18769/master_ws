@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.cpp" "CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.cpp.o" "gcc" "CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.cpp.o.d"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/msg/detach_msg__type_support.cpp" "CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/detach_msg__type_support.cpp.o" "gcc" "CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/detach_msg__type_support.cpp.o.d"
+  "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/msg/object_msg__type_support.cpp" "CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/object_msg__type_support.cpp.o" "gcc" "CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/object_msg__type_support.cpp.o.d"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp" "CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp.o" "gcc" "CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp.o.d"
   )
 
@@ -17,6 +18,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
 set(CMAKE_MULTIPLE_OUTPUT_PAIRS
   "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.cpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/msg/detach_msg__type_support.cpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp"
+  "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/msg/object_msg__type_support.cpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp"
   )
 
 

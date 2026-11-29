@@ -82,16 +82,32 @@ private:
   ::robot_interfaces::action::MtcAction_Result msg_;
 };
 
+class Init_MtcAction_Result_reason
+{
+public:
+  explicit Init_MtcAction_Result_reason(::robot_interfaces::action::MtcAction_Result & msg)
+  : msg_(msg)
+  {}
+  Init_MtcAction_Result_success reason(::robot_interfaces::action::MtcAction_Result::_reason_type arg)
+  {
+    msg_.reason = std::move(arg);
+    return Init_MtcAction_Result_success(msg_);
+  }
+
+private:
+  ::robot_interfaces::action::MtcAction_Result msg_;
+};
+
 class Init_MtcAction_Result_object_count_result
 {
 public:
   Init_MtcAction_Result_object_count_result()
   : msg_(::rosidl_runtime_cpp::MessageInitialization::SKIP)
   {}
-  Init_MtcAction_Result_success object_count_result(::robot_interfaces::action::MtcAction_Result::_object_count_result_type arg)
+  Init_MtcAction_Result_reason object_count_result(::robot_interfaces::action::MtcAction_Result::_object_count_result_type arg)
   {
     msg_.object_count_result = std::move(arg);
-    return Init_MtcAction_Result_success(msg_);
+    return Init_MtcAction_Result_reason(msg_);
   }
 
 private:

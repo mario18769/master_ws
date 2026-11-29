@@ -80,7 +80,7 @@ def generate_launch_description():
         package='moveit_ros_move_group',
         executable='move_group',
         output='screen',
-        arguments=["--ros-args", "--log-level", "ERROR"],
+        arguments=["--ros-args", "--log-level", "FATAL"],
         parameters=[moveit_config.to_dict(),{"use_sim_time": True}, {"capabilities": "move_group/ExecuteTaskSolutionCapability"}],
     )
 
@@ -93,36 +93,6 @@ def generate_launch_description():
     )
 
     ros2_controller_file =PathJoinSubstitution([FindPackageShare("estun_moveit"),'config','ros2_controllers.yaml'])
-
-    # controller_spawner = Node(
-    #     package="controller_manager",
-    #     executable="spawner",
-    #     arguments=[
-    #         "my_controller",
-    #         # "hand_controller",
-    #         # "joint_state_broadcaster",
-    #         "--param-file",
-    #         ros2_controller_file,
-    #     ],
-    # ),
-
-    # controller_manager = Node(
-    #     package="controller_manager",
-    #     executable="ros2_control_node",
-    #     name='controller_manager',
-    #     output='screen',
-
-    # ),
-
-    # controller_spawner = Node(
-    #     package="controller_manager",
-    #     executable="spawner",
-    #     arguments=[
-    #          "arm_controller",
-    #         # "--param-file",
-    #         # "/home/mario/master_ws/src/estun_moveit/config/ros2_controllers.yaml",
-    #     ]
-    # ),
 
     # Get the path to the RViz configuration file
     rviz_config = PathJoinSubstitution([FindPackageShare('estun_description'), 'config', 'display.rviz'])
@@ -161,9 +131,7 @@ def generate_launch_description():
         executable="static_transform_publisher",
         name="static_transform_publisher",
         output="log",
-        arguments=["--x", "-0.4", "--y", "-0.1", "--z", "2.300", "--roll", "0.0", "--pitch", "1.091", "--yaw", "-1.5708 ", "--frame-id", "world", "--child-frame-id", "Sensor/link_sensor/depth_camera1"],
-
-        
+        arguments=["--x", "0.7", "--y", "-0.4", "--z", "2.500", "--roll", "0.0", "--pitch", "1.091", "--yaw", "-1.5708 ", "--frame-id", "world", "--child-frame-id", "Sensor/link_sensor/depth_camera1"],
     )
 
     load_joint_state_broadcaster = ExecuteProcess(
@@ -207,12 +175,23 @@ def generate_launch_description():
         parameters=[{"use_sim_time": True},],
     )
 
-    master_node = Node(
+    # master_node = Node(
     
-        package="estun_control",
-        executable="master_node",
-        output="screen",
-        parameters=[{"use_sim_time": True},],
+    #     package="estun_control",
+    #     executable="master_node",
+    #     output="screen",
+    #     parameters=[{"use_sim_time": True},],
+    # )
+
+    master_node = ExecuteProcess(
+        cmd=[
+            'gnome-terminal',
+            '--',
+            'bash',
+            '-c',
+            'ros2 run estun_control master_node --ros-args -p use_sim_time:=true; exec bash'
+        ],
+        output='screen',
     )
 
     mtc_node = Node(
@@ -236,11 +215,7 @@ def generate_launch_description():
     control_node = Node(
         package="controller_manager",
         executable="ros2_control_node",
-        parameters=[ParameterFile(
-            PathSubstitution(FindPackageShare("estun_moveit"))
-            / "config"
-            / "ros2_controllers.yaml",
-        ),
+        parameters=[ParameterFile(PathSubstitution(FindPackageShare("estun_moveit"))/ "config"/ "ros2_controllers.yaml",),
     ],
         output="both",
         remappings=[("~/robot_description", "/robot_description"),],
@@ -316,14 +291,6 @@ def generate_launch_description():
         ),
 
         RegisterEventHandler(
-            OnExecutionComplete(
-                
-                target_action=load_hand_controller,
-                on_completion=[LogInfo(msg='Starte master_node \n'), master_node]
-            )
-        ),        
-
-        RegisterEventHandler(
             OnProcessStart(
                 
                 target_action=pose_estimation_node,
@@ -331,7 +298,6 @@ def generate_launch_description():
             )
         ),            
         
-
          RegisterEventHandler(
             OnProcessStart(
                 
@@ -346,5 +312,13 @@ def generate_launch_description():
                 target_action=mtc_node,
                 on_start=[rviz_node]
             )
-        ),         
+        ),  
+
+        RegisterEventHandler(
+            OnProcessStart(
+                
+                target_action=rviz_node,
+                on_start=[master_node]
+            )
+        ),        
     ])

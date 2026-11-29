@@ -1,0 +1,184 @@
+[0.022s] Invoking command in '/home/mario/master_ws/build/estun_hardware': AMENT_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/vision_control:/home/mario/master_ws/install/moveit_task_constructor_demo:/home/mario/master_ws/install/moveit_task_constructor_visualization:/home/mario/master_ws/install/moveit_task_constructor_capabilities:/home/mario/master_ws/install/estun_control:/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/pick_ik:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/linkattacher_msgs:/home/mario/master_ws/install/estun_moveit:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/home/mario/master_ws/install/ER20-2300-HI-FCE_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/estun_controllers/lib:/home/mario/master_ws/install/estun_msgs/lib:/home/mario/master_ws/install/estun_libs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/estun_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_description/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:/home/mario/master_ws/install/robot_interfaces/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/linkattacher_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_er_hi_description/lib/python3.12/site-packages:/home/mario/master_ws/install/ER20-2300-HI-FCE_description/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake /home/mario/master_ws/src/estun_hardware -DCMAKE_INSTALL_PREFIX=/home/mario/master_ws/install/estun_hardware
+[0.074s] -- The C compiler identification is GNU 13.3.0
+[0.125s] -- The CXX compiler identification is GNU 13.3.0
+[0.142s] -- Detecting C compiler ABI info
+[0.224s] -- Detecting C compiler ABI info - done
+[0.233s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.233s] -- Detecting C compile features
+[0.233s] -- Detecting C compile features - done
+[0.242s] -- Detecting CXX compiler ABI info
+[0.336s] -- Detecting CXX compiler ABI info - done
+[0.344s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.344s] -- Detecting CXX compile features
+[0.345s] -- Detecting CXX compile features - done
+[0.351s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.513s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.686s] -- Found ament_index_cpp: 1.8.4 (/opt/ros/jazzy/share/ament_index_cpp/cmake)
+[0.693s] -- Found controller_manager: 4.48.0 (/opt/ros/jazzy/share/controller_manager/cmake)
+[0.784s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.808s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.834s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.861s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.969s] -- Found rmw_implementation_cmake: 7.3.3 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.976s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[1.086s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[1.109s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[1.136s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.270s] [0mCMake Deprecation Warning at /opt/ros/jazzy/share/tl_expected/cmake/tl_expectedConfig.cmake:37 (message):
+[1.270s]   Package 'tl_expected' is deprecated (This package will be removed in ROS 2
+[1.270s]   Lyrical Luth.
+[1.270s] 
+[1.270s]         Use tl/expected.hpp from libexpected-dev,
+[1.270s]         or rcpputils/tl_expected/expected.hpp if the system header is not available)
+[1.270s] Call Stack (most recent call first):
+[1.270s]   /opt/ros/jazzy/share/parameter_traits/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)
+[1.270s]   /opt/ros/jazzy/share/parameter_traits/cmake/parameter_traitsConfig.cmake:41 (include)
+[1.270s]   /opt/ros/jazzy/share/controller_manager/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)
+[1.270s]   /opt/ros/jazzy/share/controller_manager/cmake/controller_managerConfig.cmake:41 (include)
+[1.270s]   CMakeLists.txt:14 (find_package)
+[1.270s] 
+[1.270s] [0m
+[1.554s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0")  
+[1.842s] -- Found estun_libs: 0.9.0 (/home/mario/master_ws/install/estun_libs/share/estun_libs/cmake)
+[1.844s] -- Found estun_msgs: 0.9.0 (/home/mario/master_ws/install/estun_msgs/share/estun_msgs/cmake)
+[1.871s] -- Found yaml_cpp_vendor: 9.0.1 (/opt/ros/jazzy/share/yaml_cpp_vendor/cmake)
+[1.872s] -- Setting yaml-cpp_DIR to: '/opt/ros/jazzy/share/yaml_cpp_vendor/cmake/../../../opt/yaml_cpp_vendor/share/cmake/yaml-cpp'
+[1.979s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[1.985s] -- Found ament_lint_common: 0.17.5 (/opt/ros/jazzy/share/ament_lint_common/cmake)
+[2.035s] -- Found ament_cmake_gtest: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+[2.114s] -- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[2.118s] -- Found Threads: TRUE  
+[2.126s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[2.126s] -- Configured cppcheck include dirs: $<BUILD_INTERFACE:/home/mario/master_ws/src/estun_hardware/include>;/home/mario/master_ws/src/estun_hardware/include
+[2.126s] -- Configured cppcheck exclude dirs and/or files: 
+[2.127s] -- Added test 'flake8' to check Python code syntax and style conventions
+[2.127s] -- Configured 'flake8' exclude dirs and/or files: 
+[2.129s] -- Added test 'lint_cmake' to check CMake code style
+[2.130s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[2.133s] -- Configuring done (2.1s)
+[2.177s] -- Generating done (0.0s)
+[2.185s] -- Build files have been written to: /home/mario/master_ws/build/estun_hardware
+[2.198s] Invoked command in '/home/mario/master_ws/build/estun_hardware' returned '0': AMENT_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/vision_control:/home/mario/master_ws/install/moveit_task_constructor_demo:/home/mario/master_ws/install/moveit_task_constructor_visualization:/home/mario/master_ws/install/moveit_task_constructor_capabilities:/home/mario/master_ws/install/estun_control:/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/pick_ik:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/linkattacher_msgs:/home/mario/master_ws/install/estun_moveit:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/home/mario/master_ws/install/ER20-2300-HI-FCE_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/estun_controllers/lib:/home/mario/master_ws/install/estun_msgs/lib:/home/mario/master_ws/install/estun_libs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/estun_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_description/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:/home/mario/master_ws/install/robot_interfaces/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/linkattacher_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_er_hi_description/lib/python3.12/site-packages:/home/mario/master_ws/install/ER20-2300-HI-FCE_description/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake /home/mario/master_ws/src/estun_hardware -DCMAKE_INSTALL_PREFIX=/home/mario/master_ws/install/estun_hardware
+[2.198s] Invoking command in '/home/mario/master_ws/build/estun_hardware': AMENT_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/vision_control:/home/mario/master_ws/install/moveit_task_constructor_demo:/home/mario/master_ws/install/moveit_task_constructor_visualization:/home/mario/master_ws/install/moveit_task_constructor_capabilities:/home/mario/master_ws/install/estun_control:/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/pick_ik:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/linkattacher_msgs:/home/mario/master_ws/install/estun_moveit:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/home/mario/master_ws/install/ER20-2300-HI-FCE_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/estun_controllers/lib:/home/mario/master_ws/install/estun_msgs/lib:/home/mario/master_ws/install/estun_libs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/estun_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_description/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:/home/mario/master_ws/install/robot_interfaces/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/linkattacher_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_er_hi_description/lib/python3.12/site-packages:/home/mario/master_ws/install/ER20-2300-HI-FCE_description/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake --build /home/mario/master_ws/build/estun_hardware -- -j12 -l12
+[2.256s] [  5%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
+[2.257s] [ 11%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
+[2.257s] [ 16%] [32mBuilding CXX object CMakeFiles/estun_hardware_interface.dir/src/estun_hardware_config.cpp.o[0m
+[2.259s] [ 27%] [32mBuilding CXX object CMakeFiles/estun_hardware_interface.dir/src/estun_hardware_interface.cpp.o[0m
+[2.259s] [ 27%] [32mBuilding CXX object CMakeFiles/estun_hardware_interface.dir/src/estun_service_bridge.cpp.o[0m
+[2.260s] [ 38%] [32mBuilding CXX object CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o[0m
+[2.260s] [ 38%] [32mBuilding CXX object CMakeFiles/estun_hardware_interface.dir/src/estun_servo_trace.cpp.o[0m
+[2.267s] [ 38%] Built target ament_cmake_python_copy_estun_hardware_launch
+[2.516s] running egg_info
+[2.516s] creating estun_hardware_launch.egg-info
+[2.545s] writing estun_hardware_launch.egg-info/PKG-INFO
+[2.545s] writing dependency_links to estun_hardware_launch.egg-info/dependency_links.txt
+[2.545s] writing top-level names to estun_hardware_launch.egg-info/top_level.txt
+[2.545s] writing manifest file 'estun_hardware_launch.egg-info/SOURCES.txt'
+[2.629s] reading manifest file 'estun_hardware_launch.egg-info/SOURCES.txt'
+[2.630s] writing manifest file 'estun_hardware_launch.egg-info/SOURCES.txt'
+[2.660s] [ 38%] Built target ament_cmake_python_build_estun_hardware_launch_egg
+[3.007s] [ 44%] [32m[1mLinking CXX static library libgtest_main.a[0m
+[3.073s] [ 44%] Built target gtest_main
+[4.873s] [01m[K/home/mario/master_ws/src/estun_hardware/src/estun_hardware_interface.cpp:[m[K In member function ‘[01m[Kvirtual hardware_interface::CallbackReturn estun_hardware::EstunHardwareInterface::[01;32m[Kon_init[m[K(const hardware_interface::HardwareInfo&)[m[K’:
+[4.873s] [01m[K/home/mario/master_ws/src/estun_hardware/src/estun_hardware_interface.cpp:294:51:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn hardware_interface::HardwareComponentInterface::[01;32m[Kon_init[m[K(const hardware_interface::HardwareInfo&)[m[K’ is deprecated: Use on_init(const HardwareComponentInterfaceParams & params) instead. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+[4.873s]   294 |   if ([01;35m[Khardware_interface::SystemInterface::on_init(info)[m[K != hardware_interface::CallbackReturn::SUCCESS) {
+[4.873s]       |       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~[m[K
+[4.873s] In file included from [01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/system_interface.hpp:18[m[K,
+[4.873s]                  from [01m[K/home/mario/master_ws/src/estun_hardware/include/estun_hardware/estun_hardware_interface.hpp:15[m[K,
+[4.873s]                  from [01m[K/home/mario/master_ws/src/estun_hardware/src/estun_hardware_interface.cpp:1[m[K:
+[4.873s] [01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/hardware_component_interface.hpp:140:26:[m[K [01;36m[Knote: [m[Kdeclared here
+[4.873s]   140 |   virtual CallbackReturn [01;36m[Kon_init[m[K(const HardwareInfo & hardware_info);
+[4.874s]       |                          [01;36m[K^~~~~~~[m[K
+[5.105s] [ 50%] [32m[1mLinking CXX static library libgtest.a[0m
+[5.199s] [ 50%] Built target gtest
+[5.222s] [ 61%] [32mBuilding CXX object CMakeFiles/test_estun_hardware_config.dir/src/estun_hardware_config.cpp.o[0m
+[5.222s] [ 61%] [32mBuilding CXX object CMakeFiles/test_estun_hardware_config.dir/test/test_estun_hardware_config.cpp.o[0m
+[5.231s] [ 72%] [32mBuilding CXX object CMakeFiles/test_estun_status_cache.dir/test/test_estun_status_cache.cpp.o[0m
+[5.231s] [ 72%] [32mBuilding CXX object CMakeFiles/test_estun_status_cache.dir/src/estun_status_cache.cpp.o[0m
+[6.035s] [ 77%] [32m[1mLinking CXX executable test_estun_status_cache[0m
+[6.145s] [ 77%] Built target test_estun_status_cache
+[6.148s] [ 83%] [32m[1mLinking CXX executable test_estun_hardware_config[0m
+[6.265s] [ 83%] Built target test_estun_hardware_config
+[8.905s] [ 88%] [32m[1mLinking CXX shared library libestun_hardware_interface.so[0m
+[9.269s] [ 88%] Built target estun_hardware_interface
+[9.293s] [ 94%] [32mBuilding CXX object CMakeFiles/estun_control_node.dir/src/estun_control_node.cpp.o[0m
+[13.748s] [100%] [32m[1mLinking CXX executable estun_control_node[0m
+[14.056s] [100%] Built target estun_control_node
+[14.068s] Invoked command in '/home/mario/master_ws/build/estun_hardware' returned '0': AMENT_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/vision_control:/home/mario/master_ws/install/moveit_task_constructor_demo:/home/mario/master_ws/install/moveit_task_constructor_visualization:/home/mario/master_ws/install/moveit_task_constructor_capabilities:/home/mario/master_ws/install/estun_control:/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/pick_ik:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/linkattacher_msgs:/home/mario/master_ws/install/estun_moveit:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/home/mario/master_ws/install/ER20-2300-HI-FCE_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/estun_controllers/lib:/home/mario/master_ws/install/estun_msgs/lib:/home/mario/master_ws/install/estun_libs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/estun_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_description/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:/home/mario/master_ws/install/robot_interfaces/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/linkattacher_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_er_hi_description/lib/python3.12/site-packages:/home/mario/master_ws/install/ER20-2300-HI-FCE_description/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake --build /home/mario/master_ws/build/estun_hardware -- -j12 -l12
+[14.070s] Invoking command in '/home/mario/master_ws/build/estun_hardware': AMENT_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/vision_control:/home/mario/master_ws/install/moveit_task_constructor_demo:/home/mario/master_ws/install/moveit_task_constructor_visualization:/home/mario/master_ws/install/moveit_task_constructor_capabilities:/home/mario/master_ws/install/estun_control:/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/pick_ik:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/linkattacher_msgs:/home/mario/master_ws/install/estun_moveit:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/home/mario/master_ws/install/ER20-2300-HI-FCE_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/estun_controllers/lib:/home/mario/master_ws/install/estun_msgs/lib:/home/mario/master_ws/install/estun_libs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/estun_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_description/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:/home/mario/master_ws/install/robot_interfaces/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/linkattacher_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_er_hi_description/lib/python3.12/site-packages:/home/mario/master_ws/install/ER20-2300-HI-FCE_description/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake --install /home/mario/master_ws/build/estun_hardware
+[14.078s] -- Install configuration: ""
+[14.078s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/estun_hardware.xml
+[14.078s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/environment/pythonpath.sh
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/environment/pythonpath.dsv
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch-0.9.0-py3.12.egg-info
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch-0.9.0-py3.12.egg-info/PKG-INFO
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch-0.9.0-py3.12.egg-info/top_level.txt
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch-0.9.0-py3.12.egg-info/SOURCES.txt
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch-0.9.0-py3.12.egg-info/dependency_links.txt
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch/controller_params_transform.py
+[14.079s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch/__init__.py
+[14.113s] Listing '/home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch'...
+[14.113s] Compiling '/home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch/__init__.py'...
+[14.114s] Compiling '/home/mario/master_ws/install/estun_hardware/lib/python3.12/site-packages/estun_hardware_launch/controller_params_transform.py'...
+[14.117s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/libestun_hardware_interface.so
+[14.125s] -- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/estun_hardware/lib/libestun_hardware_interface.so" to "$ORIGIN:$ORIGIN/../../estun_libs/lib:$ORIGIN/../../estun_msgs/lib"
+[14.125s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/estun_hardware/estun_control_node
+[14.126s] -- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/estun_hardware/lib/estun_hardware/estun_control_node" to ""
+[14.126s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/estun_hardware/controller_state_converger.py
+[14.126s] -- Installing: /home/mario/master_ws/install/estun_hardware/lib/estun_hardware/setup_realtime_caps.sh
+[14.127s] -- Installing: /home/mario/master_ws/install/estun_hardware/include
+[14.127s] -- Installing: /home/mario/master_ws/install/estun_hardware/include/estun_hardware
+[14.127s] -- Installing: /home/mario/master_ws/install/estun_hardware/include/estun_hardware/estun_hardware_config.hpp
+[14.127s] -- Installing: /home/mario/master_ws/install/estun_hardware/include/estun_hardware/estun_service_bridge.hpp
+[14.127s] -- Installing: /home/mario/master_ws/install/estun_hardware/include/estun_hardware/estun_servo_trace.hpp
+[14.127s] -- Installing: /home/mario/master_ws/install/estun_hardware/include/estun_hardware/estun_status_cache.hpp
+[14.127s] -- Installing: /home/mario/master_ws/install/estun_hardware/include/estun_hardware/estun_hardware_interface.hpp
+[14.128s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/config
+[14.128s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/config/estun_6dof_controllers.yaml
+[14.128s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/config/estun_6dof_control.ros2_control.xacro
+[14.128s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/launch
+[14.128s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/launch/estun_control.launch.py
+[14.128s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot
+[14.129s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER170-2650.urdf.xacro
+[14.129s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER45-2200-BD.urdf.xacro
+[14.129s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER12-1510.urdf.xacro
+[14.129s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER7-910-MI.urdf.xacro
+[14.129s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER12-2000-HW.urdf.xacro
+[14.129s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/ER20-1780-A6.urdf.xacro
+[14.130s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER10-900-MI.urdf.xacro
+[14.130s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/ER80B-2565-BD.urdf.xacro
+[14.130s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER50-2100.urdf.xacro
+[14.130s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER30-2700.urdf.xacro
+[14.130s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER20-1200-MI.urdf.xacro
+[14.130s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER15-1430-MI.urdf.xacro
+[14.131s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER35-1810.urdf.xacro
+[14.131s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER8-720-MI.urdf.xacro
+[14.131s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER20-1760.urdf.xacro
+[14.131s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/robot/iER20-2300-HI.urdf.xacro
+[14.131s] -- Up-to-date: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/estun_hardware.xml
+[14.131s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/environment/library_path.sh
+[14.132s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/environment/library_path.dsv
+[14.132s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/ament_index/resource_index/package_run_dependencies/estun_hardware
+[14.132s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/ament_index/resource_index/parent_prefix_path/estun_hardware
+[14.132s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/environment/ament_prefix_path.sh
+[14.133s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/environment/ament_prefix_path.dsv
+[14.133s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/environment/path.sh
+[14.133s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/environment/path.dsv
+[14.133s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/local_setup.bash
+[14.133s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/local_setup.sh
+[14.134s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/local_setup.zsh
+[14.134s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/local_setup.dsv
+[14.134s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/package.dsv
+[14.134s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/ament_index/resource_index/packages/estun_hardware
+[14.134s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/ament_index/resource_index/hardware_interface__pluginlib__plugin/estun_hardware
+[14.135s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/cmake/export_estun_hardwareExport.cmake
+[14.135s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/cmake/export_estun_hardwareExport-noconfig.cmake
+[14.135s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/cmake/ament_cmake_export_include_directories-extras.cmake
+[14.135s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/cmake/ament_cmake_export_libraries-extras.cmake
+[14.136s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/cmake/ament_cmake_export_targets-extras.cmake
+[14.136s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/cmake/ament_cmake_export_dependencies-extras.cmake
+[14.136s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/cmake/estun_hardwareConfig.cmake
+[14.136s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/cmake/estun_hardwareConfig-version.cmake
+[14.136s] -- Installing: /home/mario/master_ws/install/estun_hardware/share/estun_hardware/package.xml
+[14.140s] Invoked command in '/home/mario/master_ws/build/estun_hardware' returned '0': AMENT_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/vision_control:/home/mario/master_ws/install/moveit_task_constructor_demo:/home/mario/master_ws/install/moveit_task_constructor_visualization:/home/mario/master_ws/install/moveit_task_constructor_capabilities:/home/mario/master_ws/install/estun_control:/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/pick_ik:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/linkattacher_msgs:/home/mario/master_ws/install/estun_moveit:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/home/mario/master_ws/install/ER20-2300-HI-FCE_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/estun_controllers/lib:/home/mario/master_ws/install/estun_msgs/lib:/home/mario/master_ws/install/estun_libs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/estun_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_description/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:/home/mario/master_ws/install/robot_interfaces/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/linkattacher_msgs/lib/python3.12/site-packages:/home/mario/master_ws/install/estun_er_hi_description/lib/python3.12/site-packages:/home/mario/master_ws/install/ER20-2300-HI-FCE_description/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages /usr/bin/cmake --install /home/mario/master_ws/build/estun_hardware

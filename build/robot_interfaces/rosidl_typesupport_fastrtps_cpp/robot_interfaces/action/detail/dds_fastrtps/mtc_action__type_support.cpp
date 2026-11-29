@@ -344,6 +344,9 @@ cdr_serialize(
   // Member: object_count_result
   cdr << ros_message.object_count_result;
 
+  // Member: reason
+  cdr << ros_message.reason;
+
   // Member: success
   cdr << (ros_message.success ? true : false);
 
@@ -358,6 +361,9 @@ cdr_deserialize(
 {
   // Member: object_count_result
   cdr >> ros_message.object_count_result;
+
+  // Member: reason
+  cdr >> ros_message.reason;
 
   // Member: success
   {
@@ -389,6 +395,11 @@ get_serialized_size(
     current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
+
+  // Member: reason
+  current_alignment += padding +
+    eprosima::fastcdr::Cdr::alignment(current_alignment, padding) +
+    (ros_message.reason.size() + 1);
 
   // Member: success
   {
@@ -426,6 +437,17 @@ max_serialized_size_MtcAction_Result(
     last_member_size = array_size * sizeof(uint8_t);
     current_alignment += array_size * sizeof(uint8_t);
   }
+  // Member: reason
+  {
+    size_t array_size = 1;
+    full_bounded = false;
+    is_plain = false;
+    for (size_t index = 0; index < array_size; ++index) {
+      current_alignment += padding +
+        eprosima::fastcdr::Cdr::alignment(current_alignment, padding) +
+        1;
+    }
+  }
   // Member: success
   {
     size_t array_size = 1;
@@ -458,6 +480,9 @@ cdr_serialize_key(
   // Member: object_count_result
   cdr << ros_message.object_count_result;
 
+  // Member: reason
+  cdr << ros_message.reason;
+
   // Member: success
   cdr << (ros_message.success ? true : false);
 
@@ -483,6 +508,11 @@ get_serialized_size_key(
     current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
+
+  // Member: reason
+  current_alignment += padding +
+    eprosima::fastcdr::Cdr::alignment(current_alignment, padding) +
+    (ros_message.reason.size() + 1);
 
   // Member: success
   {
@@ -518,6 +548,18 @@ max_serialized_size_key_MtcAction_Result(
     size_t array_size = 1;
     last_member_size = array_size * sizeof(uint8_t);
     current_alignment += array_size * sizeof(uint8_t);
+  }
+
+  // Member: reason
+  {
+    size_t array_size = 1;
+    full_bounded = false;
+    is_plain = false;
+    for (size_t index = 0; index < array_size; ++index) {
+      current_alignment += padding +
+        eprosima::fastcdr::Cdr::alignment(current_alignment, padding) +
+        1;
+    }
   }
 
   // Member: success

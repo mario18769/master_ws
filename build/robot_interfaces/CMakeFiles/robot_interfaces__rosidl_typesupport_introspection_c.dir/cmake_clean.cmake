@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c.o.d"
   "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__type_support.c.o"
   "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__type_support.c.o.d"
+  "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o"
+  "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c.o.d"
   "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.o"
   "CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.o.d"
   "librobot_interfaces__rosidl_typesupport_introspection_c.pdb"
@@ -11,6 +13,8 @@ file(REMOVE_RECURSE
   "rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c"
   "rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__rosidl_typesupport_introspection_c.h"
   "rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/detach_msg__type_support.c"
+  "rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__rosidl_typesupport_introspection_c.h"
+  "rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_msg__type_support.c"
   "rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__rosidl_typesupport_introspection_c.h"
   "rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c"
 )

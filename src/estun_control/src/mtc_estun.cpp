@@ -86,6 +86,7 @@ class MTCTaskNode
   // Compose an MTC task from a series of stages.
   mtc::Task createGrabTask();
   mtc::Task createTranslateTask_1();
+  mtc::Task createTranslateTask_2();
   mtc::Task createHomeTask();
   
   
@@ -347,27 +348,13 @@ void MTCTaskNode::setupPlanningScene(){
 
 void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
 
-  // std::cout << "Aufruf über Action erfolgreich"<< std::endl;
-
-  // auto feedback = std::make_shared<MtcAction::Feedback>();
-
-  // feedback->object_count_feedback = 1;
-
-  // goal_handle->publish_feedback(feedback);
-
-  // auto result = std::make_shared<MtcAction::Result>();
-
-  // result->object_count_result = 2;
-
-  // goal_handle->succeed(result);
-
-  // return;
-
   int i = 0;
   moveit::planning_interface::PlanningSceneInterface psi;
   std::map<std::string, moveit_msgs::msg::CollisionObject> object_list = psi.getObjects();
+
   // std::cout << "Object-Count: "<< object_list.size() <<  std::endl;
   std::vector<std::string> object_ids;
+  std::vector<std::string> removeObjects;
 
   struct data{
     std::string name;
@@ -399,39 +386,57 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
     else{i++;}
   }
 
-  //Feedback für Action Client MasterNode
-  auto feedback = std::make_shared<MtcAction::Feedback>();
+  std::cout << "Prüfe Objektanzahl"<< std::endl;
+  if(objects.empty()==true){
 
-  feedback->object_count_feedback = objects.size();
+    std::cout << "Objektliste ist leer"<< std::endl;
+    
+    auto result = std::make_shared<MtcAction::Result>();
 
-  goal_handle->publish_feedback(feedback);
+    result->object_count_result = objects.size();
+    result->success = doHome();
 
-  // std::cout << "Sortieren"<< std::endl;
-  sort(objects.begin(), objects.end(),[](struct data a, struct data b){return a.distance < b.distance;} );
+    goal_handle->succeed(result);
+     
+    return;
+  }
+    
+  else{
+    std::cout << "Objekte vorhanden"<< std::endl;
+    //Feedback für Action Client MasterNode
+    auto feedback = std::make_shared<MtcAction::Feedback>();
 
-  //  std::cout << "Starte Task"<< std::endl;
+    feedback->object_count_feedback = objects.size();
 
-  int j = 0;
+    goal_handle->publish_feedback(feedback);
 
-  activeObject = objects[j].name;
+    // std::cout << "Sortieren"<< std::endl;
+    sort(objects.begin(), objects.end(),[](struct data a, struct data b){return a.distance < b.distance;} );
 
-  bool task = doTask();
+    //  std::cout << "Starte Task"<< std::endl;
 
-  while (task == false && j < objects.size()){
-    // std::cout << "Objekt: " << j << " konnte nicht gegriffen werden, gehe zum nächsten Objekt über"<< std::endl;
-    j++;
-    if(j >= objects.size()){
+    int j = 0;
 
-      break;
-    }
-    lastactiveObject = activeObject;
     activeObject = objects[j].name;
 
-    task = doTask();
+    bool task = doTask();
 
-    if(task == true && j < objects.size()){
+    while (task == false && j < objects.size()){
+      // std::cout << "Objekt: " << j << " konnte nicht gegriffen werden, gehe zum nächsten Objekt über"<< std::endl;
+      j++;
+      if(j >= objects.size()){
 
-      // std::cout << "Objekt: " <<j<< " erfolgreich gegriffen"<< std::endl;
+        doHome();
+
+        break;
+      }
+      lastactiveObject = activeObject;
+      activeObject = objects[j].name;
+
+      task = doTask();
+    }
+    if(j < objects.size() && task == true){
+      std::cout << "Objekt: " <<j<< " erfolgreich gegriffen"<< std::endl;
       std::vector<std::string> removeObjects;
       removeObjects.push_back(activeObject);
       psi.removeCollisionObjects(removeObjects);
@@ -440,32 +445,35 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
       j = 0;
       activeObject = objects[j].name;
     }
+    
+
+    //Feedback für Action Client MasterNode
+    auto result = std::make_shared<MtcAction::Result>();
+
+    result->object_count_result = objects.size();
+    result->success = task;
+
+    goal_handle->succeed(result);
+
+    //object_pose = psi.getObjectPoses(object_ids);
+    // std::cout << "Map-Size: "<< object_pose.size() <<  std::endl;
+
+    // std::cout << "Object Position X: " << object_pose["Cylinder_0"].position.x <<std::endl;
+    // std::cout << "Object Position Y: " << object_pose["Cylinder_0"].position.y <<std::endl;
+    // std::cout << "Object Position Z: " << object_pose["Cylinder_0"].position.z <<std::endl;
+    // std::cout << "Object Orientation X: " << object_pose["Cylinder_0"].orientation.x <<std::endl;
+    // std::cout << "Object Orientation Y: " << object_pose["Cylinder_0"].orientation.y <<std::endl;
+    // std::cout << "Object Orientation Z: " << object_pose["Cylinder_0"].orientation.z <<std::endl;
+    // std::cout << "Object Orientation W: " << object_pose["Cylinder_0"].orientation.w <<std::endl;
+
+    // for(auto& iterator : objects){
+
+    //   std::cout << iterator.name << " - " << iterator.distance << std::endl;
+    // }
   }
-
-  //Feedback für Action Client MasterNode
-  auto result = std::make_shared<MtcAction::Result>();
-
-  result->object_count_result = objects.size();
-  result->success = task;
-
-  goal_handle->succeed(result);
-
-  //object_pose = psi.getObjectPoses(object_ids);
-  // std::cout << "Map-Size: "<< object_pose.size() <<  std::endl;
-
-  // std::cout << "Object Position X: " << object_pose["Cylinder_0"].position.x <<std::endl;
-  // std::cout << "Object Position Y: " << object_pose["Cylinder_0"].position.y <<std::endl;
-  // std::cout << "Object Position Z: " << object_pose["Cylinder_0"].position.z <<std::endl;
-  // std::cout << "Object Orientation X: " << object_pose["Cylinder_0"].orientation.x <<std::endl;
-  // std::cout << "Object Orientation Y: " << object_pose["Cylinder_0"].orientation.y <<std::endl;
-  // std::cout << "Object Orientation Z: " << object_pose["Cylinder_0"].orientation.z <<std::endl;
-  // std::cout << "Object Orientation W: " << object_pose["Cylinder_0"].orientation.w <<std::endl;
-
-  // for(auto& iterator : objects){
-
-  //   std::cout << iterator.name << " - " << iterator.distance << std::endl;
-  // }
 }
+
+
 
 int MTCTaskNode::testAttach(){
 
@@ -528,7 +536,7 @@ int MTCTaskNode::testAttach(){
     i++;
   }
 
-  i = 100;
+  i = 1001;
   return i;
 }
 
@@ -719,6 +727,181 @@ bool MTCTaskNode::doTask(){
 
 mtc::Task MTCTaskNode::createTranslateTask_1(){
 
+  RCLCPP_INFO_STREAM(LOGGER, "CREATE TASK TranslateTask_1 STARTED");
+  moveit::task_constructor::Task task;
+  task.stages()->setName("demo task");
+  task.loadRobotModel(node_);
+
+  const auto& arm_group_name = "arm"; //Zuordung der Groups bestehend aus einer Kette von Links --> Definiert in srdf des Robotermodells
+  const auto& hand_group_name = "hand"; //Name der Gruppe des Handeffektors
+  const auto& hand_frame = "tcp"; //Link an Endeffectorgruppe als Bezug
+  const auto& eef_name = "end_eff"; //Name des Endeffektors
+
+  // Set task properties
+  task.setProperty("group", arm_group_name);
+  task.setProperty("eef", eef_name);
+  task.setProperty("ik_frame", hand_frame);
+
+  {
+    //Generator Stage = CurrentState-----------------------------------------------------------------------------------------------------------------
+      // Forward current_state on to grasp pose generator
+    auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current"); //Speichert aktuelle Position des Roboters in einer CurrentStage
+    //current_state_ptr = stage_state_current.get(); //Erzeugt einen Raw-pointer auf Objekt--> dieser beinträchtigt Eigentumsverwaltung des Smart-Pointers nicht, ermöglicht aber lese und schreibzugriff
+    task.add(std::move(stage_state_current)); //Objekt wird an task übergeben --> nun ist task Eigentümer des Objekts auf das der Smartpointer gezeigt hat
+  }
+
+  auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
+  sampling_planner->setPlannerId("ompl","RRTConnectkConfigDefault");
+  sampling_planner->setMaxVelocityScalingFactor(0.5);
+  sampling_planner->setMaxAccelerationScalingFactor(0.5);
+
+  auto interpolation_planner = std::make_shared<mtc::solvers::JointInterpolationPlanner>();
+  auto cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>(); //Kartesian-Planner mit Spezifikationen wird Initialisiert
+  
+  cartesian_planner->setMaxVelocityScalingFactor(0.5);
+  cartesian_planner->setMaxAccelerationScalingFactor(0.5);
+  cartesian_planner->setStepSize(.01);
+
+  { //Collision zwischen Greifer und Object erlauben durch Modifizierung der Planning-Scene
+    auto stage = std::make_unique<mtc::stages::ModifyPlanningScene>("allow collision (hand,object)");
+    stage->allowCollisions(activeObject, task.getRobotModel()->getJointModelGroup(hand_group_name)->getLinkModelNamesWithCollisionGeometry(), true);
+    task.add(std::move(stage));
+  }
+
+  { //Collision zwischen Greifer und Object erlauben durch Modifizierung der Planning-Scene
+    auto stage = std::make_unique<mtc::stages::ModifyPlanningScene>("allow collision (hand,object)");
+    std::vector<std::string> allow_collision_list;
+    stage->allowCollisions(activeObject, "Palettenwagen",true);
+    task.add(std::move(stage));
+  }
+
+  { // Stage für Objekt zum Greifer des Roboters hinzufügen
+    auto stage = std::make_unique<mtc::stages::ModifyPlanningScene>("attach object");
+    stage->attachObject(activeObject, hand_frame); //eigentlich hand_frame
+    //attach_object_stage = stage.get();
+    //place->insert(std::move(stage));
+    task.add(std::move(stage));
+  }
+
+  { //Propagator-Stage
+    auto stage = std::make_unique<mtc::stages::MoveTo>("close hand", interpolation_planner);
+    stage->setGroup(hand_group_name);
+    stage->setGoal("closed"); //position close aus SRDF
+    task.add(std::move(stage));
+  }
+
+  //Substage: Propagator-Stage = MoveRelative
+  {
+    auto stage = std::make_unique<mtc::stages::MoveRelative>("lift object", cartesian_planner);
+    stage->setIKFrame(hand_frame);
+    stage->properties().set("marker_ns", "approach_object"); //Property MarkerNs ist teil von Stages
+    stage->properties().configureInitFrom(mtc::Stage::PARENT, { "group" });
+    stage->setMinMaxDistance(0.1, 0.3);
+    // Set hand forward direction
+    geometry_msgs::msg::Vector3Stamped vec;
+    vec.header.frame_id = "world"; //hand_frame als relativer Frame zu dem Bewegung ausgeführt wird
+    vec.vector.y = 0.0;
+    vec.vector.x = 0.0;
+    vec.vector.z = 1.0;
+    stage->setDirection(vec); //Gibt Bewegungsrichtung an
+    current_state_ptr = stage.get();
+    task.add(std::move(stage));
+  }
+
+  {
+    //Connect Stage = Connect--------------------------------------------------------------------------------------------------------
+    auto stage_move_to_pick = std::make_unique<mtc::stages::Connect>("move to place",
+    mtc::stages::Connect::GroupPlannerVector{ { arm_group_name, sampling_planner } }); //Vektor besteht aus Planning Group und dem Planner
+    stage_move_to_pick->setTimeout(10.0);
+    //stage_move_to_pick->properties().configureInitFrom(mtc::Stage::PARENT);
+    stage_move_to_pick->properties().configureInitFrom(mtc::Stage::PARENT, { "eef", "group", "ik_frame" });
+    task.add(std::move(stage_move_to_pick));
+    //mtc::Stage* attach_object_stage = nullptr;  // Forward attach_object_stage to place pose generator
+  }
+
+
+  //Serieller Container der mehrere Substages beinhaltet
+  { //grasp ist Serieller Continer mit der Bezeichnung "Translate_1 object" ------------------------------------------------------------------------------------
+
+    auto place = std::make_unique<mtc::SerialContainer>("move object");
+    task.properties().exposeTo(place->properties(), { "eef", "group", "ik_frame" }); //task-properties vom parent-task einlesen
+    place->properties().configureInitFrom(mtc::Stage::PARENT,{ "eef", "group", "ik_frame" }); // task-properties werden initialisiert
+
+    //Substage: Connector-Stage = GenerateGraspPose
+    {   
+      auto stage = std::make_unique<mtc::stages::GeneratePose>("generate pose");
+      stage->properties().configureInitFrom(mtc::Stage::PARENT);
+      stage->properties().set("marker_ns", "grasp_pose");
+      stage->setMonitoredStage(current_state_ptr); 
+
+      geometry_msgs::msg::PoseStamped pose_stamped;
+      geometry_msgs::msg::Pose pose;
+
+      float roll_ = 3.14;
+      float pitch_ = 0.0;
+      float yaw_ = 0.0;
+
+      tf2::Quaternion q1;
+      q1.setRPY(roll_, pitch_, yaw_);
+      pose.orientation.x = q1[0];
+      pose.orientation.y = q1[1];
+      pose.orientation.z = q1[2];
+      pose.orientation.w = q1[3];
+
+      pose.position.x = 1.5;
+      pose.position.y = 0.8;
+      pose.position.z = 1.0;
+
+      pose_stamped.header.frame_id = "world";
+      pose_stamped.pose = pose;
+      stage->setPose(pose_stamped);
+
+      Eigen::Isometry3d grasp_frame_transform = Eigen::Isometry3d::Identity();
+      Eigen::Quaterniond q = Eigen::AngleAxisd(0, Eigen::Vector3d::UnitX()) *
+      Eigen::AngleAxisd(0, Eigen::Vector3d::UnitY()) *
+      Eigen::AngleAxisd(0, Eigen::Vector3d::UnitZ());
+      grasp_frame_transform.linear() = q.matrix();
+
+      std::cout << q.matrix() << std::endl;
+      grasp_frame_transform.translation().y() = -0.0;
+      
+      // Compute IK
+      auto wrapper = std::make_unique<mtc::stages::ComputeIK>("grasp pose IK", std::move(stage));
+      wrapper->setMaxIKSolutions(10);
+      wrapper->setMinSolutionDistance(0.3);
+      wrapper->setIKFrame(grasp_frame_transform, hand_frame); //eigentlich hand_frame
+      wrapper->properties().configureInitFrom(mtc::Stage::PARENT, { "eef", "group" });
+      wrapper->properties().configureInitFrom(mtc::Stage::INTERFACE, { "target_pose" });
+      place->insert(std::move(wrapper));
+    }
+
+    {
+      auto stage = std::make_unique<mtc::stages::MoveTo>("open hand", interpolation_planner);
+      stage->setGroup(hand_group_name);
+      stage->setGoal("open");
+      place->insert(std::move(stage));
+    }
+
+    { //Kollisionen werden nach Ablegen des Objekts wieder erlaubt
+      auto stage = std::make_unique<mtc::stages::ModifyPlanningScene>("forbid collision (hand,object)");
+      stage->allowCollisions(activeObject, task.getRobotModel()->getJointModelGroup(hand_group_name)->getLinkModelNamesWithCollisionGeometry(), false);
+      place->insert(std::move(stage));
+    }
+
+    { //Grasp-Objekt wird vom Greifer detached
+      auto stage = std::make_unique<mtc::stages::ModifyPlanningScene>("detach object");
+      stage->detachObject(activeObject, hand_frame); 
+      place->insert(std::move(stage));
+    }
+
+    task.add(std::move(place));
+  }
+  
+
+  return(task);
+}
+
+mtc::Task MTCTaskNode::createTranslateTask_2(){
 
   RCLCPP_INFO_STREAM(LOGGER, "CREATE TASK TranslateTask_1 STARTED");
   moveit::task_constructor::Task task;
@@ -978,7 +1161,7 @@ mtc::Task MTCTaskNode::createGrabTask(){
     task.properties().exposeTo(grasp->properties(), { "eef", "group", "ik_frame" }); //task-properties vom parent-task einlesen
     grasp->properties().configureInitFrom(mtc::Stage::PARENT,{ "eef", "group", "ik_frame" }); // task-properties werden initialisiert
 
-    if(activeObject.starts_with("Cylinder")){ offset_z = 0.03;}
+    if(activeObject.starts_with("Cylinder")){ offset_z = 0.0;}
 
     //Substage: Propagator-Stage = MoveRelative
     {
@@ -1072,10 +1255,26 @@ mtc::Task MTCTaskNode::createHomeTask(){
   task.stages()->setName("demo task");
   task.loadRobotModel(node_);
 
+  const auto& arm_group_name = "arm"; //Zuordung der Groups bestehend aus einer Kette von Links --> Definiert in srdf des Robotermodells
+  const auto& hand_group_name = "hand"; //Name der Gruppe des Handeffektors
+  const auto& hand_frame = "tcp"; //Link an Endeffectorgruppe als Bezug
+  const auto& eef_name = "end_eff"; //Name des Endeffektors
+
+  // Set task properties
+  task.setProperty("group", arm_group_name);
+  task.setProperty("eef", eef_name);
+  task.setProperty("ik_frame", hand_frame);
+
   auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
   sampling_planner->setPlannerId("ompl","RRTConnectkConfigDefault");
   sampling_planner->setMaxVelocityScalingFactor(0.3);
   sampling_planner->setMaxAccelerationScalingFactor(0.3);
+
+  //Generator Stage = CurrentState-----------------------------------------------------------------------------------------------------------------
+  // Forward current_state on to grasp pose generator
+  auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current"); //Speichert aktuelle Position des Roboters in einer CurrentStage
+  current_state_ptr = stage_state_current.get(); //Erzeugt einen Raw-pointer auf Objekt--> dieser beinträchtigt Eigentumsverwaltung des Smart-Pointers nicht, ermöglicht aber lese und schreibzugriff
+  task.add(std::move(stage_state_current)); //Objekt wird an task übergeben --> nun ist task Eigentümer des Objekts auf das der Smartpointer gezeigt hat
 
   {//Home Positon wird angefahren
     auto stage = std::make_unique<mtc::stages::MoveTo>("return home", sampling_planner);
@@ -1120,24 +1319,24 @@ void MTCTaskNode::ProbePose(geometry_msgs::msg::Pose msg, std::string topic){
 
 int main(int argc, char** argv){
 
-    rclcpp::init(argc, argv);
+  rclcpp::init(argc, argv);
 
-    rclcpp::executors::MultiThreadedExecutor executor;
+  rclcpp::executors::MultiThreadedExecutor executor;
 
-    rclcpp::NodeOptions options;
-    options.automatically_declare_parameters_from_overrides(true);
+  rclcpp::NodeOptions options;
+  options.automatically_declare_parameters_from_overrides(true);
 
-    auto mtc_task_node = std::make_shared<MTCTaskNode>(options);
+  auto mtc_task_node = std::make_shared<MTCTaskNode>(options);
 
-    auto spin_thread = std::make_unique<std::thread>([&executor, &mtc_task_node]() {
-      executor.add_node(mtc_task_node->getNodeBaseInterface());
-      executor.spin();
-      executor.remove_node(mtc_task_node->getNodeBaseInterface());
-    });
+  auto spin_thread = std::make_unique<std::thread>([&executor, &mtc_task_node]() {
+    executor.add_node(mtc_task_node->getNodeBaseInterface());
+    executor.spin();
+    executor.remove_node(mtc_task_node->getNodeBaseInterface());
+  });
 
-    spin_thread->join();
-    rclcpp::shutdown();
-    return 0;
+  spin_thread->join();
+  rclcpp::shutdown();
+  return 0;
 }
 
 // class MTCPubSub : public rclcpp_lifecycle::LifecycleNode {

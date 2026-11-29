@@ -1,0 +1,51 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from estun_msgs/msg/EstunRobotStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module estun_msgs {
+  module msg {
+    module EstunRobotStatus_Constants {
+      const uint8 COMMAND_MODE_APOS = 0;
+      const uint8 COMMAND_MODE_CPOS = 1;
+    };
+    struct EstunRobotStatus {
+      builtin_interfaces::msg::Time stamp;
+
+      boolean connected;
+
+      boolean robot_error;
+
+      boolean disconnected;
+
+      boolean first_packet_received;
+
+      uint64 status_packet_count;
+
+      uint8 active_command_mode;
+
+      uint8 configured_servo_mode;
+
+      uint32 queue_depth;
+
+      uint32 queue_max_depth;
+
+      uint64 queue_push_count;
+
+      uint64 queue_take_count;
+
+      uint64 queue_full_drop_count;
+
+      uint64 queue_underflow_count;
+
+      uint64 repeated_send_count;
+
+      uint64 servo_call_count;
+
+      uint64 servo_sdk_fail_count;
+
+      uint64 servo_block_ns_max;
+    };
+  };
+};

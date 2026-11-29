@@ -1,0 +1,187 @@
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+-- Found controller_interface: 4.48.0 (/opt/ros/jazzy/share/controller_interface/cmake)
+-- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found TinyXML2 via Config file: /usr/lib/x86_64-linux-gnu/cmake/tinyxml2
+-- Found rmw_implementation_cmake: 7.3.3 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Found TinyXML2 via Config file: /usr/lib/x86_64-linux-gnu/cmake/tinyxml2
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+-- Found TinyXML2 via Config file: /usr/lib/x86_64-linux-gnu/cmake/tinyxml2
+-- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+-- Found TinyXML2 via Config file: /usr/lib/x86_64-linux-gnu/cmake/tinyxml2
+-- Found TinyXML2 via Config file: /usr/lib/x86_64-linux-gnu/cmake/tinyxml2
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0")  
+-- Found estun_msgs: 0.9.0 (/home/mario/master_ws/install/estun_msgs/share/estun_msgs/cmake)
+-- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+-- Found ament_lint_common: 0.17.5 (/opt/ros/jazzy/share/ament_lint_common/cmake)
+-- Found ament_cmake_gtest: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+-- Added test 'cppcheck' to perform static code analysis on C / C++ code
+-- Configured cppcheck include dirs: $<BUILD_INTERFACE:/home/mario/master_ws/src/estun_controllers/include>
+-- Configured cppcheck exclude dirs and/or files: 
+-- Added test 'cpplint' to check C / C++ code against the Google style
+-- Configured cpplint exclude dirs and/or files: 
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'uncrustify' to check C / C++ code style
+-- Configured uncrustify additional arguments: 
+-- Configuring done (1.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/mario/master_ws/build/estun_controllers
+[ 33%] [32mBuilding CXX object CMakeFiles/estun_controllers.dir/src/estun_do_controller.cpp.o[0m
+[ 66%] [32mBuilding CXX object CMakeFiles/estun_controllers.dir/src/estun_state_broadcaster.cpp.o[0m
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:[m[K In member function ‘[01m[Kestun_msgs::msg::EstunRobotStatus estun_controllers::EstunStateBroadcaster::[01;32m[Kbuild_status_msg[m[K(const rclcpp::Time&) const[m[K’:
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:186:71:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  186 |   msg.connected = to_bool([01;35m[Kstate_interfaces_[kConnectedIndex].get_value()[m[K);
+      |                           [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+In file included from [01m[K/opt/ros/jazzy/include/controller_interface/controller_interface/controller_interface_base.hpp:30[m[K,
+                 from [01m[K/opt/ros/jazzy/include/controller_interface/controller_interface/controller_interface.hpp:21[m[K,
+                 from [01m[K/home/mario/master_ws/src/estun_controllers/include/estun_controllers/estun_state_broadcaster.hpp:10[m[K,
+                 from [01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:3[m[K:
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:187:74:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  187 |   msg.robot_error = to_bool([01;35m[Kstate_interfaces_[kRobotErrorIndex].get_value()[m[K);
+      |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:188:77:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  188 |   msg.disconnected = to_bool([01;35m[Kstate_interfaces_[kDisconnectedIndex].get_value()[m[K);
+      |                              [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:189:93:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  189 |   msg.first_packet_received = to_bool([01;35m[Kstate_interfaces_[kFirstPacketReceivedIndex].get_value()[m[K);
+      |                                       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:190:88:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  190 |   msg.status_packet_count = to_u64([01;35m[Kstate_interfaces_[kStatusPacketCountIndex].get_value()[m[K);
+      |                                    [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:191:87:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  191 |   msg.active_command_mode = to_u8([01;35m[Kstate_interfaces_[kActiveCommandModeIndex].get_value()[m[K);
+      |                                   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:192:91:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  192 |   msg.configured_servo_mode = to_u8([01;35m[Kstate_interfaces_[kConfiguredServoModeIndex].get_value()[m[K);
+      |                                     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:193:73:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  193 |   msg.queue_depth = to_u32([01;35m[Kstate_interfaces_[kQueueDepthIndex].get_value()[m[K);
+      |                            [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:194:80:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  194 |   msg.queue_max_depth = to_u32([01;35m[Kstate_interfaces_[kQueueMaxDepthIndex].get_value()[m[K);
+      |                                [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:195:82:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  195 |   msg.queue_push_count = to_u64([01;35m[Kstate_interfaces_[kQueuePushCountIndex].get_value()[m[K);
+      |                                 [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:196:82:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  196 |   msg.queue_take_count = to_u64([01;35m[Kstate_interfaces_[kQueueTakeCountIndex].get_value()[m[K);
+      |                                 [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:197:91:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  197 |   msg.queue_full_drop_count = to_u64([01;35m[Kstate_interfaces_[kQueueFullDropCountIndex].get_value()[m[K);
+      |                                      [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:198:92:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  198 |   msg.queue_underflow_count = to_u64([01;35m[Kstate_interfaces_[kQueueUnderflowCountIndex].get_value()[m[K);
+      |                                      [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:199:88:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  199 |   msg.repeated_send_count = to_u64([01;35m[Kstate_interfaces_[kRepeatedSendCountIndex].get_value()[m[K);
+      |                                    [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:200:82:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  200 |   msg.servo_call_count = to_u64([01;35m[Kstate_interfaces_[kServoCallCountIndex].get_value()[m[K);
+      |                                 [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:201:89:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  201 |   msg.servo_sdk_fail_count = to_u64([01;35m[Kstate_interfaces_[kServoSdkFailCountIndex].get_value()[m[K);
+      |                                     [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[01m[K/home/mario/master_ws/src/estun_controllers/src/estun_state_broadcaster.cpp:202:85:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble hardware_interface::LoanedStateInterface::[01;32m[Kget_value[m[K() const[m[K’ is deprecated: Use std::optional<T> get_optional() instead to retrieve the value. This method will be removed by the ROS 2 Kilted Kaiju release. [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  202 |   msg.servo_block_ns_max = to_u64([01;35m[Kstate_interfaces_[kServoBlockNsMaxIndex].get_value()[m[K);
+      |                                   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~[m[K
+[01m[K/opt/ros/jazzy/include/hardware_interface/hardware_interface/loaned_state_interface.hpp:98:10:[m[K [01;36m[Knote: [m[Kdeclared here
+   98 |   double [01;36m[Kget_value[m[K() const
+      |          [01;36m[K^~~~~~~~~[m[K
+[100%] [32m[1mLinking CXX shared library libestun_controllers.so[0m
+[100%] Built target estun_controllers
+-- Install configuration: ""
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/estun_controllers.xml
+-- Installing: /home/mario/master_ws/install/estun_controllers/lib/libestun_controllers.so
+-- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/estun_controllers/lib/libestun_controllers.so" to ""
+-- Installing: /home/mario/master_ws/install/estun_controllers/include
+-- Installing: /home/mario/master_ws/install/estun_controllers/include/estun_controllers
+-- Installing: /home/mario/master_ws/install/estun_controllers/include/estun_controllers/estun_state_broadcaster.hpp
+-- Installing: /home/mario/master_ws/install/estun_controllers/include/estun_controllers/estun_do_controller.hpp
+-- Up-to-date: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/estun_controllers.xml
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/environment/library_path.sh
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/environment/library_path.dsv
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/ament_index/resource_index/package_run_dependencies/estun_controllers
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/ament_index/resource_index/parent_prefix_path/estun_controllers
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/environment/ament_prefix_path.sh
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/environment/ament_prefix_path.dsv
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/environment/path.sh
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/environment/path.dsv
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/local_setup.bash
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/local_setup.sh
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/local_setup.zsh
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/local_setup.dsv
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/package.dsv
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/ament_index/resource_index/packages/estun_controllers
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/ament_index/resource_index/controller_interface__pluginlib__plugin/estun_controllers
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/cmake/export_estun_controllersExport.cmake
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/cmake/export_estun_controllersExport-noconfig.cmake
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/cmake/estun_controllersConfig.cmake
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/cmake/estun_controllersConfig-version.cmake
+-- Installing: /home/mario/master_ws/install/estun_controllers/share/estun_controllers/package.xml

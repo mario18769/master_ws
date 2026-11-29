@@ -126,6 +126,11 @@ PyObject * robot_interfaces__action__mtc_action__goal__convert_to_py(void * raw_
 // already included above
 // #include "robot_interfaces/action/detail/mtc_action__functions.h"
 
+// already included above
+// #include "rosidl_runtime_c/string.h"
+// already included above
+// #include "rosidl_runtime_c/string_functions.h"
+
 
 ROSIDL_GENERATOR_C_EXPORT
 bool robot_interfaces__action__mtc_action__result__convert_from_py(PyObject * _pymsg, void * _ros_message)
@@ -169,6 +174,21 @@ bool robot_interfaces__action__mtc_action__result__convert_from_py(PyObject * _p
     ros_message->object_count_result = (int8_t)PyLong_AsLong(field);
     Py_DECREF(field);
   }
+  {  // reason
+    PyObject * field = PyObject_GetAttrString(_pymsg, "reason");
+    if (!field) {
+      return false;
+    }
+    assert(PyUnicode_Check(field));
+    PyObject * encoded_field = PyUnicode_AsUTF8String(field);
+    if (!encoded_field) {
+      Py_DECREF(field);
+      return false;
+    }
+    rosidl_runtime_c__String__assign(&ros_message->reason, PyBytes_AS_STRING(encoded_field));
+    Py_DECREF(encoded_field);
+    Py_DECREF(field);
+  }
   {  // success
     PyObject * field = PyObject_GetAttrString(_pymsg, "success");
     if (!field) {
@@ -205,6 +225,23 @@ PyObject * robot_interfaces__action__mtc_action__result__convert_to_py(void * ra
     field = PyLong_FromLong(ros_message->object_count_result);
     {
       int rc = PyObject_SetAttrString(_pymessage, "object_count_result", field);
+      Py_DECREF(field);
+      if (rc) {
+        return NULL;
+      }
+    }
+  }
+  {  // reason
+    PyObject * field = NULL;
+    field = PyUnicode_DecodeUTF8(
+      ros_message->reason.data,
+      strlen(ros_message->reason.data),
+      "replace");
+    if (!field) {
+      return NULL;
+    }
+    {
+      int rc = PyObject_SetAttrString(_pymessage, "reason", field);
       Py_DECREF(field);
       if (rc) {
         return NULL;

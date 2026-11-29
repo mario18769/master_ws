@@ -67,6 +67,11 @@ pub struct MtcAction_Result {
 
     // This member is not documented.
     #[allow(missing_docs)]
+    pub reason: std::string::String,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
     pub success: bool,
 
 }
@@ -86,10 +91,12 @@ impl rosidl_runtime_rs::Message for MtcAction_Result {
     match msg_cow {
       std::borrow::Cow::Owned(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
         object_count_result: msg.object_count_result,
+        reason: msg.reason.as_str().into(),
         success: msg.success,
       }),
       std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
       object_count_result: msg.object_count_result,
+        reason: msg.reason.as_str().into(),
       success: msg.success,
       })
     }
@@ -98,6 +105,7 @@ impl rosidl_runtime_rs::Message for MtcAction_Result {
   fn from_rmw_message(msg: Self::RmwMsg) -> Self {
     Self {
       object_count_result: msg.object_count_result,
+      reason: msg.reason.to_string(),
       success: msg.success,
     }
   }

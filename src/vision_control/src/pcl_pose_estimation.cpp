@@ -32,10 +32,12 @@
 #include <pcl/visualization/range_image_visualizer.h>
 #include <pcl/common/intersections.h>
 #include "rclcpp_action/rclcpp_action.hpp"
-#include "../robot_interfaces/robot_interfaces/action/mtc_action.hpp"
+
 
 //Custom Interfaces
 #include "../robot_interfaces/robot_interfaces/msg/object_pose.hpp"
+#include "../robot_interfaces/robot_interfaces/action/mtc_action.hpp"
+#include "../robot_interfaces/robot_interfaces/msg/object_msg.hpp"
 
 #include <pcl/features/moment_of_inertia_estimation.h>
 #include <pcl/features/range_image_border_extractor.h>
@@ -63,6 +65,10 @@ class PointCloudProcessor : public rclcpp_lifecycle::LifecycleNode{
     using GoalHandle = rclcpp_action::ServerGoalHandle<MtcAction>;
 
     PointCloudProcessor() : LifecycleNode("pointcloud_processor"){
+
+      RCLCPP_INFO(this->get_logger(),"Starte PCL-Node");
+
+      //service_node = rclcpp::Node::make_shared("pcl_action_node");
 
       auto handle_goal = [this](const rclcpp_action::GoalUUID & uuid, std::shared_ptr<const MtcAction::Goal> goal){
 
@@ -94,8 +100,8 @@ class PointCloudProcessor : public rclcpp_lifecycle::LifecycleNode{
 
     rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_activate(const rclcpp_lifecycle::State & previous_state){
 
-      subscription_ = this->create_subscription<sensor_msgs::msg::PointCloud2>("/depthpoints", rclcpp::SensorDataQoS().reliable().keep_last(1), std::bind(&PointCloudProcessor::getPointCloud, this, std::placeholders::_1));
-      pose_publisher_ = this->create_publisher<robot_interfaces::msg::ObjectPose>("/ObjectPose",rclcpp::QoS(10).durability_volatile().reliable());
+      subscription_ = this->create_subscription<sensor_msgs::msg::PointCloud2>("/depthpoints", rclcpp::QoS(1).reliable().durability_volatile(), std::bind(&PointCloudProcessor::getPointCloud, this, std::placeholders::_1));
+      pose_publisher_ = this->create_publisher<robot_interfaces::msg::ObjectMsg>("/ObjectMsg",rclcpp::QoS(1).durability_volatile().reliable());
 
       return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
     }
@@ -117,8 +123,6 @@ class PointCloudProcessor : public rclcpp_lifecycle::LifecycleNode{
     }
 
       rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_shutdown(const rclcpp_lifecycle::State & previous_state){
-
-      
 
       rclcpp::shutdown();
         
@@ -145,8 +149,9 @@ class PointCloudProcessor : public rclcpp_lifecycle::LifecycleNode{
     PointCloudN::Ptr scene = std::make_shared<PointCloudN>();
     PointCloudN::Ptr scene_before_downsampling = std::make_shared<PointCloudN>();
     rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr subscription_;
-    rclcpp::Publisher<robot_interfaces::msg::ObjectPose>::SharedPtr pose_publisher_;
+    rclcpp::Publisher<robot_interfaces::msg::ObjectMsg>::SharedPtr pose_publisher_;
     PointCloudN::Ptr scene_edgeDetection = std::make_shared<PointCloudN>();
+    rclcpp::Node::SharedPtr service_node;
 
     rclcpp_action::Server<robot_interfaces::action::MtcAction>::SharedPtr server_pcl;
     bool nopointcloud = true;
@@ -154,6 +159,8 @@ class PointCloudProcessor : public rclcpp_lifecycle::LifecycleNode{
     float cyl_radius;
     float cyl_height = 0.200;
     int pter =0;
+    bool test = false;
+    int count = 0;
 
     float list_cylinder_arten[2][4] = {
       // min , max, soll-durchmesser, soll-länge
@@ -241,24 +248,22 @@ void PointCloudProcessor::generate_cylinder_master(){
 
 void PointCloudProcessor::getPointCloud(sensor_msgs::msg::PointCloud2 msg){
 
-  pcl::fromROSMsg(msg,scene_cloud);
-          
-    RCLCPP_INFO(this->get_logger(),"RUN ProcessPointCloud");
-    //processPointCloud();
-    nopointcloud = false;
-      
-  // if (pter==0){
-      
-  //     RCLCPP_INFO(this->get_logger(),"RUN ClusterPointCloud");
-  //     clusterPointCloud();
-  //     pter=1;
-  // }
+  int count = 0;
+  
+  if(test == true){
 
+    pcl::fromROSMsg(msg,scene_cloud);
+    nopointcloud = false;
+    count = 0;
+    test = false;
+  }
+
+  else{count++; return;}
 }
 
 std::vector<pcl::PointCloud<PointClNormal>::Ptr> PointCloudProcessor::clusterPointCloud(){
 
-  //pcl::visualization::PCLVisualizer visu_cluster("Cluster_Scene");
+  // pcl::visualization::PCLVisualizer visu_cluster("Cluster_Scene");
 
   // Creating the KdTree object for the search method of the extraction
   pcl::search::KdTree<PointClNormal>::Ptr tree (new pcl::search::KdTree<PointClNormal>);
@@ -267,7 +272,7 @@ std::vector<pcl::PointCloud<PointClNormal>::Ptr> PointCloudProcessor::clusterPoi
 
   std::vector<pcl::PointIndices> cluster_indices;
   pcl::EuclideanClusterExtraction<PointClNormal> ec;
-  ec.setClusterTolerance (0.02); // 2cm
+  ec.setClusterTolerance (0.005); // 2cm
   ec.setMinClusterSize (100);
   ec.setMaxClusterSize (1000000);
   ec.setSearchMethod (tree);
@@ -316,17 +321,17 @@ std::vector<pcl::PointCloud<PointClNormal>::Ptr> PointCloudProcessor::clusterPoi
 
       std::string visu_name = "clustered_cloud_" + std::to_string(j); 
 
-      double r = 0.0, g = 0.0, b = 0.0;
+      // double r = 0.0, g = 0.0, b = 0.0;
 
-      if ((j % 2) == 0){r = 255.0; g = 0.0, b = 0.0;}
+      // if ((j % 2) == 0){r = 255.0; g = 0.0, b = 0.0;}
 
-      if ((j % 3) == 0){r = 0.0; g = 255.0, b = 0.0;}
+      // if ((j % 3) == 0){r = 0.0; g = 255.0, b = 0.0;}
 
-      else{r = 0.0; g = 0.0, b = 255.0;}
+      // else{r = 0.0; g = 0.0, b = 255.0;}
 
-      //visu_cluster.addPointCloud (cluster_vec[j], ColorHandlerNormal (cluster_vec[j], r, g, b), visu_name);
+      // visu_cluster.addPointCloud (cluster_vec[j], ColorHandlerNormal (cluster_vec[j], r, g, b), visu_name);
 
-      // RCLCPP_INFO(this->get_logger(),"Add to Visu erfolgreich"); 
+      //RCLCPP_INFO(this->get_logger(),"Add to Visu erfolgreich"); 
 
       // std::cout << "Cluster-Vektor-Size: " << cluster_vec.size () << " Elements" << std::endl;
 
@@ -337,37 +342,25 @@ std::vector<pcl::PointCloud<PointClNormal>::Ptr> PointCloudProcessor::clusterPoi
 
   //RCLCPP_INFO(this->get_logger(),"Visu start"); 
   
-  //visu_cluster.spin();
+  // visu_cluster.spin();
 
   return cluster_vec;
 }
 
 void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> goal_handle){
 
-{
-    //Feedback für Action Client MasterNode
-  auto feedback = std::make_shared<MtcAction::Feedback>();
-
-  feedback->object_count_feedback = 0;
-
-  goal_handle->publish_feedback(feedback);
-
-   //Feedback für Action Client MasterNode
-  auto result = std::make_shared<MtcAction::Result>();
-
-  result->object_count_result = 1;
-  result->success = true;
-
-  goal_handle->succeed(result);
-}
-  return;
-
+  test = true;
 
   while(nopointcloud == true){
 
     std::cout<<  "Waiting for Point Cloud" << std::endl;
     sleep(1.0);
   }
+  nopointcloud = true;
+  count = 0;
+
+
+  std::cout << "Got a PointCloud" << std::endl;
 
   //std::cout<<"Start Processing Point Cloud"<< std::endl;
   
@@ -379,7 +372,7 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
   float phi_y = 0.0;
   float phi_z = -1.5708;
   
-  transform_3.translation() << -0.4, -0.1, 2.3;
+  transform_3.translation() << 0.7, -0.4, 2.5;
 
   // The same rotation matrix as before; theta radians around Z axis
   transform_3.rotate (Eigen::AngleAxisf (phi_x, Eigen::Vector3f::UnitX()));
@@ -389,481 +382,497 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
   Eigen::Matrix3f transform_rotation = transform_3.rotation();
   Eigen::Vector3f transform_translation = transform_3.translation();
 
-  //*scene_edgeDetection = scene_cloud;
-
   //edgeDetection();
   //std::cout<<"Edge-Detection abgeschlossen"<< std::endl;
 
   //pcl::transformPointCloud (*scene_before_downsampling, scene_cloud, transform_3);
   pcl::transformPointCloud (scene_cloud,*scene_before_downsampling, transform_3);
 
-  // pcl::PointCloud<PointClNormal>::Ptr scene_before_filtering (new pcl::PointCloud<PointClNormal>());
-  // const float leaf = 0.005f;
-  // pcl::VoxelGrid<PointClNormal> grid_2;
-  // grid_2.setLeafSize (leaf, leaf, leaf);
-  // grid_2.setInputCloud (scene_before_downsampling);
-  // grid_2.filter (*scene_before_filtering);
+  scene_cloud.clear();
 
-  // std::cout << "Size: " << scene_before_downsampling->size() << std::endl;
-
-  // pcl::visualization::PCLVisualizer visu_test("Initial Scene");
-  // visu_test.addPointCloud (scene_before_downsampling, ColorHandlerNormal (scene_before_downsampling, 0.0, 255.0, 0.0), "test_123");
-  // visu_test.setBackgroundColor(255.0, 0.00, 255.0, 0); // Setting background to a dark grey
-  // visu_test.setPointCloudRenderingProperties (pcl::visualization::PCL_VISUALIZER_POINT_SIZE, 2, "original_cloud");
-  // visu_test.addCoordinateSystem(0.2);
-  // visu_test.spin();
+  // pcl::visualization::PCLVisualizer visu_cluster("Scene");
+  // visu_cluster.addPointCloud (scene_before_downsampling, ColorHandlerNormal(scene_before_downsampling, 100.0, 0.0, 100.0), "Cloud");
+  // visu_cluster.spin();
   
   //Aufruf der separaten Filterfunktion
-  // std::cout<<"Filtering wird aufgerufen"<< std::endl;
+  std::cout<<"Filtering wird aufgerufen"<< std::endl;
   filterPointCloud();
+  if(scene->points.empty()){
 
-  // std::cout<<"Filtering abgeschlossen"<< std::endl;
+    std::cout<<"Scene is empty after filtering --> return"<< std::endl;
 
+    //Result für Action Client MasterNode
+    std::cout<<"Sending Result"<< std::endl;
+    auto result = std::make_shared<MtcAction::Result>();
 
-  //Cluster returnde Vector mit einzelnen Clustern aus Scene
-  std::vector<std::shared_ptr<PointCloudN>> cluster_vec = clusterPointCloud();
+    result->object_count_result = 0;
+    result->success = true;
 
-  // std::cout<<"Vektor-Size: "<< cluster_vec.size() << " Elements" << std::endl;
+    goal_handle->succeed(result);
+    std::cout<<"Sending Result successfully"<< std::endl;
 
-  pcl::search::KdTree<PointClNormal>::Ptr tree (new pcl::search::KdTree<PointClNormal> ());
-
-  float vx = 0, vy = 0 , vz = 0;
-  int number_cylinders = 0;
-  int number_cubes = 0;
-
-  auto message = robot_interfaces::msg::ObjectPose();
-
-  pcl::PointCloud<PointClNormal>::Ptr copy_cloud (new pcl::PointCloud<PointClNormal> ());
-
-  //For Schleife zum bestimmen der Cylinder im Cluster-vector ----------------------------------------------------------------------------------------------
-  
-  //
-  int cluster_counter = 0;
-
-  for(auto& cluster_pt : cluster_vec){
-
-    cluster_counter++;
-
-    //Feedback für Action Client MasterNode
-    auto feedback = std::make_shared<MtcAction::Feedback>();
-
-    feedback->object_count_feedback =  cluster_counter;
-
-    goal_handle->publish_feedback(feedback);
-
-    *copy_cloud = *cluster_pt;
-    bool clusterempty = false;
-    bool found_cylinder = false;
-    // Estimate normals for scene
-    //pcl::console::print_highlight ("Estimating scene normals...\n");
-    
-    pcl::NormalEstimationOMP<PointClNormal,PointClNormal> nest;
-    nest.setSearchMethod (tree);
-    nest.setKSearch(10);
-    nest.setViewPoint(vx,vy,vz);
-    nest.setInputCloud (cluster_pt);
-    nest.compute (*cluster_pt);
-
-    //Cylinder Pointer Objekte
-    pcl::PointCloud<PointClNormal>::Ptr cloud_cylinder (new pcl::PointCloud<PointClNormal> ());
-    pcl::PointIndices::Ptr inliers_cylinder (new pcl::PointIndices);
-    pcl::PointIndices::Ptr inliers_circle_plane (new pcl::PointIndices);
-    pcl::ModelCoefficients::Ptr coefficients_cylinder (new pcl::ModelCoefficients);
-    pcl::ModelCoefficients::Ptr coefficients_circle (new pcl::ModelCoefficients);
-    pcl::ExtractIndices<PointClNormal> extract;
-
-    //Erste Ebene
-    pcl::PointCloud<PointClNormal>::Ptr cloud_cube (new pcl::PointCloud<PointClNormal> ());
-    pcl::PointIndices::Ptr inliers_cube_plane (new pcl::PointIndices);
-    pcl::ModelCoefficients::Ptr coefficients_plane (new pcl::ModelCoefficients);
-    pcl::ExtractIndices<PointClNormal> extract_cube;
-
-    //Erste rechtwinklige Ebene
-    pcl::PointIndices::Ptr inliers_cube_plane_perpend (new pcl::PointIndices);
-    pcl::ModelCoefficients::Ptr coefficients_plane_perpend (new pcl::ModelCoefficients);
-    pcl::PointCloud<PointClNormal>::Ptr cloud_cube_perpend (new pcl::PointCloud<PointClNormal> ());
-
-    std::size_t rows = sizeof(list_cylinder_arten) / sizeof(list_cylinder_arten[0]);
-
-    // std::cout << "ROWS: " << rows << "--------------------------------------------------------------------" <<std::endl;
-
-    pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg;
-
-    int row_count = 0;
-    for (; row_count < rows; row_count++){
-
-       cyl_radius = list_cylinder_arten[row_count][2];
-        cyl_height = list_cylinder_arten[row_count][3];
-
-      // Create the segmentation object for cylinder segmentation and set all the parameters
-      
-      seg.setOptimizeCoefficients (true);
-      seg.setModelType (pcl::SACMODEL_CYLINDER);
-      seg.setMethodType (pcl::SAC_RANSAC);
-      seg.setNormalDistanceWeight (0.3);
-      seg.setMaxIterations (10000);
-      seg.setDistanceThreshold (0.020);
-      seg.setRadiusLimits (list_cylinder_arten[row_count][0], list_cylinder_arten[row_count][1]);
-      seg.setInputCloud (cluster_pt);
-      seg.setInputNormals (cluster_pt);
-      seg.segment (*inliers_cylinder, *coefficients_cylinder);
-
-      // std::cout << "---------------------------------------------------------------------------------------------------------" <<  std::endl;
-      // std::cout << "Inputs: " << list_cylinder_arten[row_count][0] << " / " << list_cylinder_arten[row_count][1] << std::endl;
-      // std::cout << "Inliers in Schleife: " << inliers_cylinder->indices.size() << std::endl;
-      // std::cout << "ROW-Count: " << row_count << std::endl;
-      // std::cout << "---------------------------------------------------------------------------------------------------------" <<  std::endl;
-
-      //Stopp der inneren Schleife
-      if (inliers_cylinder->indices.size () >= 300) {
-
-        found_cylinder = true;
-        break; 
-      } 
-    }
-      //Cube Berechnung --------------------------------------------------------------------------------------------------------
-      if (found_cylinder == false) { 
-        
-        // std::cout << "Cluster had no Cylinder in it, Checking for Cubes" << std::endl;
-
-        //std::string visu_name = "plane_cloud_" + std::to_string(number_cylinders);
-
-        pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg_cube;
-        seg_cube.setOptimizeCoefficients (true);
-        seg_cube.setModelType (pcl::SACMODEL_PLANE);
-        seg_cube.setMethodType (pcl::SAC_RANSAC);
-        seg_cube.setNormalDistanceWeight (0.3);
-        seg_cube.setMaxIterations (10000);
-        seg_cube.setDistanceThreshold (0.002);
-        seg_cube.setInputCloud (cluster_pt);
-        seg_cube.setInputNormals (cluster_pt);
-        seg_cube.segment (*inliers_cube_plane, *coefficients_plane);
-        
-        // std::cout << "Axis Normal to Plane:" << std::endl;
-        // std::cout << coefficients_plane->values[0]<< std::endl;
-        // std::cout << coefficients_plane->values[1]<< std::endl;
-        // std::cout << coefficients_plane->values[2]<< std::endl;
-
-        Eigen::Vector3f plane_normal (coefficients_plane->values[0],coefficients_plane->values[1],coefficients_plane->values[2]);
-        Eigen::Vector4f first_plane_coeff (0.0, 0.0, 0.0, 0.0);
-
-        first_plane_coeff[0] = coefficients_plane->values[0];
-        first_plane_coeff[1] = coefficients_plane->values[1];
-        first_plane_coeff[2] = coefficients_plane->values[2];
-        first_plane_coeff[3] = coefficients_plane->values[3];
-        
-        if (inliers_cube_plane->indices.size () <= 50) { 
-          // std::cout << "Cluster had no Cube in it" << std::endl;
-        }
-
-        else{
-
-          // std::cout << "Indices-Size -----------------------------------------------------------------------------------------" << std::endl;
-          // std::cout<< inliers_cube_plane->indices.size ()<< std::endl;
-          //edgeDetection(cluster_pt);
-
-          // pcl::visualization::PCLVisualizer visu_cluster("Cluster_Scene");
-          // visu_cluster.addPointCloud (cluster_pt, ColorHandlerNormal(cluster_pt, 255.0, 0.0, 0.0), "Visu_Plane_Cloud");
-          // visu_cluster.spin();
-
-          std::vector<Eigen::Vector4f> cube_plane_vectors;
-          cube_plane_vectors.push_back(first_plane_coeff);
-
-          //extrahiertes Objekt
-          extract_cube.setInputCloud (cluster_pt);
-          extract_cube.setIndices (inliers_cube_plane);
-          extract_cube.setNegative (false);
-          extract_cube.filter (*cloud_cube); //gefundene Plane Points in cloud_cube schreiben
-          extract_cube.setNegative (true); //Ausschneiden der gefundenen Plane aus gesamter Clusterwolke
-          extract_cube.filter(*cluster_pt); 
-
-          //visu_ransac.addPointCloud (cloud_cube, ColorHandlerNormal (cloud_cube, 0.0, 255.0, 255.0), visu_name);
-          //Suchen aller rechtwinkliger Seitenflächen in For-Schleife bis ClusterCloud leer ist
-          int counter_perpend_planes = 0;          
-          for(int i = 0; clusterempty == false; i++){
-
-            pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg_cube_perpend;
-            seg_cube_perpend.setOptimizeCoefficients (true);
-            seg_cube_perpend.setModelType (pcl::SACMODEL_PERPENDICULAR_PLANE);
-            seg_cube_perpend.setMethodType (pcl::SAC_RANSAC);
-            seg_cube_perpend.setAxis(plane_normal);
-            seg_cube_perpend.setNormalDistanceWeight (0.3);
-            seg_cube_perpend.setMaxIterations (10000);
-            seg_cube_perpend.setDistanceThreshold (0.002);
-            seg_cube_perpend.setInputCloud (cluster_pt);
-            seg_cube_perpend.setInputNormals (cluster_pt);
-            seg_cube_perpend.segment (*inliers_cube_plane_perpend, *coefficients_plane_perpend);
-
-            if (inliers_cube_plane_perpend->indices.size () <= 20) { 
-
-              // std::cout << "Cluster had no/no more perpendicular Plane in it" << std::endl; 
-              // std::cout << "Inliers Perpendicular Cube plane: " << inliers_cube_plane_perpend->indices.size () <<std::endl;
-              clusterempty = true;
-            }
-
-            else{
-
-              // std::cout << "Found perpendicular Plane with Number: " << i << std::endl;
-              Eigen::Vector4f perpend_plane_coeff (coefficients_plane_perpend->values[0], coefficients_plane_perpend->values[1], coefficients_plane_perpend->values[2], coefficients_plane_perpend->values[3]);
-
-              cube_plane_vectors.push_back(perpend_plane_coeff); //Neue Plane Vektor für Coeffizienten werden in übergeordneten Vektor des Würfels geschrieben
-
-              plane_normal[0] = coefficients_plane_perpend->values[0];
-              plane_normal[1] = coefficients_plane_perpend->values[1];
-              plane_normal[2] = coefficients_plane_perpend->values[2];
-
-              extract_cube.setInputCloud (cluster_pt);
-              extract_cube.setIndices (inliers_cube_plane_perpend);
-              extract_cube.setNegative (false);
-              extract_cube.filter (*cloud_cube_perpend); 
-              extract_cube.setNegative (true); //Ausschneiden der gefundenen Plane aus gesamter Clusterwolke
-              extract_cube.filter(*cluster_pt); 
-              
-              //visu_ransac.addPointCloud (cloud_cube_perpend, ColorHandlerNormal (cloud_cube_perpend, 0.0, 0.0, 255.0), "ClusterNumber_"+ std::to_string(number_cylinders)+ " / PerpendPlane Number: " + std::to_string(i));
-              number_cylinders++;
-              counter_perpend_planes++;
-            }
-          }
-          //Alle rechtwinklinge Planes wurden zur ersten Plane gefunden und in Vektor cube_plane_vektors geschrieben
-
-          //Cube wird nur berechnet wenn mehr mindestens zwei Seiten gefunden wurden
-          if (counter_perpend_planes>=1){ 
-
-            std::vector<float> cube_position = calculateCube(cube_plane_vectors, copy_cloud);
-            // std::cout << "Cube plane Vector size: " << cube_plane_vectors.size() <<std::endl;
-
-            // std::cout << "Sending Message for Cube " << std::endl;
-            message.object_type = "Cube";
-
-            
-            message.mid_x = cube_position[0];
-            message.mid_y = cube_position[1];
-            message.mid_z = cube_position[2];
-            message.q_x = cube_position[3];
-            message.q_y = cube_position[4];
-            message.q_z = cube_position[5];
-            message.q_w = cube_position[6];
-            message.length = cube_position[7];
-
-            pose_publisher_->publish(message);
-          }
-          //Nachdem Würfel-Position und Orientierung berechnend wurde kann MSG an ObstaclePlanner geschickt werden
-        }
-      }
-      
-      //Zylinder wurde erkannt und weitere Verarbeitung erfolgt im Else-Zweig---------------------------------------------------
-      else {
-        // std::cout << "Cylinder wurde erkannt"<< std::endl;
-
-        float cyl_axis_point_x = coefficients_cylinder->values[0];
-        float cyl_axis_point_y = coefficients_cylinder->values[1];
-        float cyl_axis_point_z = coefficients_cylinder->values[2];
-
-        float cyl_axis_x = coefficients_cylinder->values[3];
-        float cyl_axis_y = coefficients_cylinder->values[4];
-        float cyl_axis_z = coefficients_cylinder->values[5];
-
-        Eigen::Vector3f koo_zylaxis_world(cyl_axis_x, cyl_axis_y, cyl_axis_z);
-        Eigen::Vector3f koo_zylaxispoint_world(cyl_axis_point_x, cyl_axis_point_y, cyl_axis_point_z);
-
-        //extrahiertes Objekt
-        extract.setInputCloud (cluster_pt);
-        extract.setIndices (inliers_cylinder);
-        extract.setNegative (false);
-        extract.filter (*cloud_cylinder); //Cloud mit Puntken der Cylinderwandung
-        extract.setNegative (true);
-        extract.filter(*cluster_pt); //Hier sind nur noch die Punkte der Stirnseiten des Cylinders enthalten
-
-
-        PointCloudN::Ptr cloud_cylinder_end (new PointCloudN); //Cloud für Stirnseite des Zylinders
-        // std::cout << "Cylinder gefunden"<< std::endl;
-        int counter_cylinder_end = 0;
-        for (const auto& point : *cluster_pt){
-
-          float X = point.x;
-          float Y = point.y;
-          float Z = point.z;
-          float radius_bb = list_cylinder_arten[row_count][1];
-
-          float t = ((X- cyl_axis_point_x) * cyl_axis_x + (Y - cyl_axis_point_y) * cyl_axis_y + (Z- cyl_axis_point_z) * cyl_axis_z)/(pow(cyl_axis_x,2)+pow(cyl_axis_y,2)+pow(cyl_axis_z,2));
-
-          float distance = sqrt(pow(X-(cyl_axis_point_x+t*cyl_axis_x),2) + pow(Y-(cyl_axis_point_y+t*cyl_axis_y),2) + pow(Z-(cyl_axis_point_z+t*cyl_axis_z),2));
-
-          if (distance <= radius_bb){
-
-            cloud_cylinder_end->push_back(point);
-            counter_cylinder_end++;
-          }
-        }
-
-        //For Schleife beendet Suche nach zweitem Zylinder und wechselt danach zu nächstem Cluster 
-        found_cylinder = true;
-
-        // std::cout << "Test_2"<< std::endl;
-        // std::cout << "Is empty: "<< cloud_cylinder_end->points.empty()<< std::endl;
-
-        //if (cloud_cylinder_end->points.empty() == true) { std::cout << "Cloud-Cylinder_End is empty"<< std::endl;}
-
-        //std::cout << "Starte Circle Search"<< std::endl;
-        pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg_2;
-
-        seg_2.setOptimizeCoefficients (true);
-        seg_2.setModelType (pcl::SACMODEL_CIRCLE3D);
-        seg_2.setMethodType (pcl::SAC_RANSAC);
-        seg_2.setNormalDistanceWeight (0.1);
-        seg_2.setMaxIterations (10000);
-        seg_2.setDistanceThreshold (0.002);
-        seg_2.setEpsAngle(pcl::deg2rad (1.0));
-        seg_2.setRadiusLimits (0.0, list_cylinder_arten[row_count][0]);
-        seg_2.setAxis(Eigen::Vector3f (cyl_axis_x, cyl_axis_y, cyl_axis_z));
-        seg_2.setInputCloud (cloud_cylinder_end);
-        seg_2.setInputNormals (cloud_cylinder_end);
-        seg_2.segment (*inliers_circle_plane, *coefficients_circle);
-
-        // std::cout << "Inliers CirclePlane: "<< inliers_circle_plane->indices.size() <<std::endl;
-
-        if(inliers_circle_plane->indices.size() <= 50){
-
-          // std::cout << "Kein Circle in Cloud gefunden"<< std::endl;
-
-          //Aufruf der Funktion zum Berechnen des Zylinderanfangs wenn keine Stirnseite gefunden wurde (parallele Lage zur Kamera)
-          Eigen::Vector3f aufpunkt_ebene_eigen = {0.0, 0.0, 0.0};
-          
-          std::vector<float> aufpunkt_ebene = calculateCylinderEnd(cloud_cylinder, koo_zylaxis_world, koo_zylaxispoint_world);
-
-          aufpunkt_ebene_eigen[0] = aufpunkt_ebene[0];
-          aufpunkt_ebene_eigen[1] = aufpunkt_ebene[1];
-          aufpunkt_ebene_eigen[2] = aufpunkt_ebene[2];
-
-          //Massenzentrum berechnen
-          pcl::MomentOfInertiaEstimation <PointClNormal> feature_extractor;
-          feature_extractor.setInputCloud (cloud_cylinder);
-          feature_extractor.compute ();
-          Eigen::Vector3f mass_center;
-          feature_extractor.getMassCenter (mass_center);
-          Eigen::Vector3f koo_masscenter_world (mass_center (0), mass_center (1), mass_center (2));
-
-          std::vector<float> cylinder_position = calculateCylinder(koo_zylaxis_world, koo_zylaxispoint_world, aufpunkt_ebene_eigen, cyl_radius,koo_masscenter_world);
-
-          // RCLCPP_INFO(this->get_logger(),"Cylinder-Message wird erstellt");
-
-          message.object_type = "Cylinder";
-          message.radius = cyl_radius;
-          message.length = cyl_height;
-          message.mid_x = cylinder_position[0];
-          message.mid_y = cylinder_position[1];
-          message.mid_z = cylinder_position[2];
-          message.axis_x = cylinder_position[3];
-          message.axis_y = cylinder_position[4];
-          message.axis_z = cylinder_position[5];
-
-          pose_publisher_->publish(message);
-          number_cylinders++;
-        }
-
-        else{
-          // std::cout << "Circle in Cloud gefunden"<< std::endl;
-          float cir_mid_x = coefficients_circle->values[0];
-          float cir_mid_y = coefficients_circle->values[1];
-          float cir_mid_z = coefficients_circle->values[2];
-
-          pcl::MomentOfInertiaEstimation <PointClNormal> feature_extractor;
-          feature_extractor.setInputCloud (cloud_cylinder);
-          feature_extractor.compute ();
-          std::vector <float> moment_of_inertia;
-          std::vector <float> eccentricity;
-
-          Eigen::Vector3f major_vector, middle_vector, minor_vector;
-          Eigen::Vector3f mass_center;
-
-          feature_extractor.getMomentOfInertia (moment_of_inertia);
-          feature_extractor.getEccentricity (eccentricity);
-          feature_extractor.getMassCenter (mass_center);
-          feature_extractor.getEigenVectors (major_vector, middle_vector, minor_vector);
-
-          //Aktuelle Cloud wird in Vektor gespeichert
-          // auto cloud_copy = pcl::make_shared<pcl::PointCloud<PointClNormal>>(*cloud_cylinder);
-          // object_vec.push_back(cloud_copy);
-
-          Eigen::Vector3f koo_kreismittelp_world(cir_mid_x, cir_mid_y, cir_mid_z);
-          
-          Eigen::Vector3f koo_masscenter_world (mass_center (0), mass_center (1), mass_center (2));
-
-          // RCLCPP_INFO(this->get_logger(),"X_Circle_mid: %f \n Y_Circle_mid: %f \n Z_Circle_mid: %f \n ", koo_kreismittelp_world[0], koo_kreismittelp_world[1] ,koo_kreismittelp_world[2]);
-          // RCLCPP_INFO(this->get_logger(),"X_Cyl_axis_pt: %f \n Y_Cyl_axis_pt: %f \n Z_Cyl_axis_pt: %f \n ", koo_zylaxispoint_world[0], koo_zylaxispoint_world[1] ,koo_zylaxispoint_world[2]);
-          // RCLCPP_INFO(this->get_logger(),"X_Cyl_axis_vec: %f \n Y_Cyl_axis_vec: %f \n Z_Cyl_axis_vec: %f \n ", koo_zylaxis_world[0], koo_zylaxis_world[1] ,koo_zylaxis_world[2]);
-          // RCLCPP_INFO(this->get_logger(),"X_Cyl_axis_pt: %f \n Y_Cyl_axis_pt: %f \n Z_Cyl_axis_pt: %f \n ", cyl_axis_point_x, cyl_axis_point_y, cyl_axis_point_z);
-          // RCLCPP_INFO(this->get_logger(),"X_Cyl_axis_vec: %f \n Y_Cyl_axis_vec: %f \n Z_Cyl_axis_vec: %f \n ", cyl_axis_x, cyl_axis_y, cyl_axis_z);
-
-          //Point Cloud wird zur Visualisierung hinzugefügt
-
-          std::string visu_name = "cylinder_cloud_" + std::to_string(number_cylinders); 
-
-          // std::cout << "Transformation:" << std::endl;
-          // std::cout << transform_3.matrix() << std::endl;
-
-          // std::cout << "Masscenter:" << std::endl;
-          // std::cout << koo_masscenter_world[0] << std::endl;
-          // std::cout << koo_masscenter_world[1] << std::endl;
-          // std::cout << koo_masscenter_world[2] << std::endl;
-
-          pcl::PointXYZ y_axis (major_vector (0) + mass_center (0), major_vector (1) + mass_center (1), major_vector (2) + mass_center (2));
-
-          // RCLCPP_INFO(this->get_logger(),"Number Cylinder: %i", number_cylinders);
-          // pcl::visualization::PCLVisualizer visu_ransac("Cylinder-Segmentation");
-          // visu_ransac.addPointCloud (scene_before_downsampling, ColorHandlerNormal (scene_before_downsampling, 50.0, 50.0, 50.0), "scene");
-          // visu_ransac.addPointCloud (cloud_cylinder, ColorHandlerNormal (cloud_cylinder, 0.0, 255.0, 0.0), visu_name);
-          // visu_ransac.addPointCloud (cloud_cylinder_end, ColorHandlerNormal (cloud_cylinder_end, 0.0, 0.0, 255.0), visu_name+"_");
-          // visu_ransac.addCoordinateSystem(0.2);
-
-          // RCLCPP_INFO(this->get_logger(),"Calculate Cylinder wird aufgerufen");
-
-          std::vector<float> cylinder_position = calculateCylinder(koo_zylaxis_world,koo_zylaxispoint_world,koo_kreismittelp_world,cyl_radius, koo_masscenter_world);
-
-          // RCLCPP_INFO(this->get_logger(),"Cylinder-Message wird erstellt");
-
-          message.object_type = "Cylinder";
-
-          message.radius = cyl_radius;
-          message.length = cyl_height;
-
-          message.mid_x = cylinder_position[0];
-          message.mid_y = cylinder_position[1];
-          message.mid_z = cylinder_position[2];
-          message.axis_x = cylinder_position[3];
-          message.axis_y = cylinder_position[4];
-          message.axis_z = cylinder_position[5];
-
-          pose_publisher_->publish(message);
-
-          number_cylinders++;
-        }
-      } //Ende Else falls Cylinder gefunden wird
+    return;
   }
 
-  //Feedback für Action Client MasterNode
-  auto result = std::make_shared<MtcAction::Result>();
+  else{
+    scene_before_downsampling->clear();
 
-  result->object_count_result = cluster_counter ;
-  result->success = true;
+    // std::cout<<"Filtering abgeschlossen"<< std::endl;
 
-  goal_handle->succeed(result);
-  // RCLCPP_INFO(this->get_logger(),"For_Schleife ist beendet");
-  message.object_type = "END";
-  pose_publisher_->publish(message);
+    //Cluster returnde Vector mit einzelnen Clustern aus Scene
+    std::vector<std::shared_ptr<PointCloudN>> cluster_vec = clusterPointCloud();
 
-  //Visualisierung-----------------------------------------------------------------------------------------------------------------------------
-  //visu_ransac.spin ();
+    // std::cout<<"Vektor-Size: "<< cluster_vec.size() << " Elements" << std::endl;
+
+    pcl::search::KdTree<PointClNormal>::Ptr tree (new pcl::search::KdTree<PointClNormal> ());
+
+    float vx = 0, vy = 0 , vz = 0;
+    int number_cylinders = 0;
+    int number_cubes = 0;
+
+    auto pose_vec_msg = robot_interfaces::msg::ObjectMsg();
+
+    pcl::PointCloud<PointClNormal>::Ptr copy_cloud (new pcl::PointCloud<PointClNormal> ());
+
+    //For Schleife zum bestimmen der Cylinder im Cluster-vector ----------------------------------------------------------------------------------------------
+    
+    //
+    int cluster_counter = 0;
+
+      //Feedback für Action Client MasterNode
+      std::cout<<"Sending Feedback"<< std::endl;
+      auto feedback = std::make_shared<MtcAction::Feedback>();
+
+      feedback->object_count_feedback =  cluster_vec.size();
+
+      goal_handle->publish_feedback(feedback);
+      std::cout<<"Sending Feedback successfully"<< std::endl;
+
+    std::cout<<"Starte For - Schleife"<< std::endl;
+
+    for(auto& cluster_pt : cluster_vec){
+
+      cluster_counter++;
+
+      *copy_cloud = *cluster_pt;
+      bool clusterempty = false;
+      bool found_cylinder = false;
+      // Estimate normals for scene
+      //pcl::console::print_highlight ("Estimating scene normals...\n");
+      
+      pcl::NormalEstimationOMP<PointClNormal,PointClNormal> nest;
+      nest.setSearchMethod (tree);
+      nest.setKSearch(10);
+      nest.setViewPoint(vx,vy,vz);
+      nest.setInputCloud (cluster_pt);
+      nest.compute (*cluster_pt);
+
+      //Cylinder Pointer Objekte
+      pcl::PointCloud<PointClNormal>::Ptr cloud_cylinder (new pcl::PointCloud<PointClNormal> ());
+      pcl::PointIndices::Ptr inliers_cylinder (new pcl::PointIndices);
+      pcl::PointIndices::Ptr inliers_circle_plane (new pcl::PointIndices);
+      pcl::ModelCoefficients::Ptr coefficients_cylinder (new pcl::ModelCoefficients);
+      pcl::ModelCoefficients::Ptr coefficients_circle (new pcl::ModelCoefficients);
+      pcl::ExtractIndices<PointClNormal> extract;
+
+      //Erste Ebene
+      pcl::PointCloud<PointClNormal>::Ptr cloud_cube (new pcl::PointCloud<PointClNormal> ());
+      pcl::PointIndices::Ptr inliers_cube_plane (new pcl::PointIndices);
+      pcl::ModelCoefficients::Ptr coefficients_plane (new pcl::ModelCoefficients);
+      pcl::ExtractIndices<PointClNormal> extract_cube;
+
+      //Erste rechtwinklige Ebene
+      pcl::PointIndices::Ptr inliers_cube_plane_perpend (new pcl::PointIndices);
+      pcl::ModelCoefficients::Ptr coefficients_plane_perpend (new pcl::ModelCoefficients);
+      pcl::PointCloud<PointClNormal>::Ptr cloud_cube_perpend (new pcl::PointCloud<PointClNormal> ());
+
+      std::size_t rows = sizeof(list_cylinder_arten) / sizeof(list_cylinder_arten[0]);
+
+      // std::cout << "ROWS: " << rows << "--------------------------------------------------------------------" <<std::endl;
+
+      pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg;
+
+      int row_count = 0;
+      for (; row_count < rows; row_count++){
+
+        cyl_radius = list_cylinder_arten[row_count][2];
+          cyl_height = list_cylinder_arten[row_count][3];
+
+        // Create the segmentation object for cylinder segmentation and set all the parameters
+        
+        seg.setOptimizeCoefficients (true);
+        seg.setModelType (pcl::SACMODEL_CYLINDER);
+        seg.setMethodType (pcl::SAC_RANSAC);
+        seg.setNormalDistanceWeight (0.5);
+        seg.setMaxIterations (10000);
+        seg.setDistanceThreshold (0.005);
+        seg.setRadiusLimits (list_cylinder_arten[row_count][0], list_cylinder_arten[row_count][1]);
+        seg.setInputCloud (cluster_pt);
+        seg.setInputNormals (cluster_pt);
+        seg.segment (*inliers_cylinder, *coefficients_cylinder);
+
+        // std::cout << "---------------------------------------------------------------------------------------------------------" <<  std::endl;
+        // std::cout << "Inputs: " << list_cylinder_arten[row_count][0] << " / " << list_cylinder_arten[row_count][1] << std::endl;
+        // std::cout << "Inliers in Schleife: " << inliers_cylinder->indices.size() << std::endl;
+        // std::cout << "ROW-Count: " << row_count << std::endl;
+        // std::cout << "---------------------------------------------------------------------------------------------------------" <<  std::endl;
+
+        //Stopp der inneren Schleife
+        if (inliers_cylinder->indices.size () >= 600) {
+
+          found_cylinder = true;
+          break; 
+        } 
+      }
+        //Cube Berechnung --------------------------------------------------------------------------------------------------------
+        if (found_cylinder == false) { 
+          
+          // std::cout << "Cluster had no Cylinder in it, Checking for Cubes" << std::endl;
+
+          //std::string visu_name = "plane_cloud_" + std::to_string(number_cylinders);
+
+          pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg_cube;
+          seg_cube.setOptimizeCoefficients (true);
+          seg_cube.setModelType (pcl::SACMODEL_PLANE);
+          seg_cube.setMethodType (pcl::SAC_RANSAC);
+          seg_cube.setNormalDistanceWeight (0.3);
+          seg_cube.setMaxIterations (10000);
+          seg_cube.setDistanceThreshold (0.002);
+          seg_cube.setInputCloud (cluster_pt);
+          seg_cube.setInputNormals (cluster_pt);
+          seg_cube.segment (*inliers_cube_plane, *coefficients_plane);
+          
+          // std::cout << "Axis Normal to Plane:" << std::endl;
+          // std::cout << coefficients_plane->values[0]<< std::endl;
+          // std::cout << coefficients_plane->values[1]<< std::endl;
+          // std::cout << coefficients_plane->values[2]<< std::endl;
+
+          Eigen::Vector3f plane_normal (coefficients_plane->values[0],coefficients_plane->values[1],coefficients_plane->values[2]);
+          Eigen::Vector4f first_plane_coeff (0.0, 0.0, 0.0, 0.0);
+
+          first_plane_coeff[0] = coefficients_plane->values[0];
+          first_plane_coeff[1] = coefficients_plane->values[1];
+          first_plane_coeff[2] = coefficients_plane->values[2];
+          first_plane_coeff[3] = coefficients_plane->values[3];
+          
+          if (inliers_cube_plane->indices.size () <= 50) { 
+            // std::cout << "Cluster had no Cube in it" << std::endl;
+          }
+
+          else{
+
+            // std::cout << "Indices-Size -----------------------------------------------------------------------------------------" << std::endl;
+            // std::cout<< inliers_cube_plane->indices.size ()<< std::endl;
+            //edgeDetection(cluster_pt);
+
+            // pcl::visualization::PCLVisualizer visu_cluster("Cluster_Scene");
+            // visu_cluster.addPointCloud (cluster_pt, ColorHandlerNormal(cluster_pt, 255.0, 0.0, 0.0), "Visu_Plane_Cloud");
+            // visu_cluster.spin();
+
+            std::vector<Eigen::Vector4f> cube_plane_vectors;
+            cube_plane_vectors.push_back(first_plane_coeff);
+
+            //extrahiertes Objekt
+            extract_cube.setInputCloud (cluster_pt);
+            extract_cube.setIndices (inliers_cube_plane);
+            extract_cube.setNegative (false);
+            extract_cube.filter (*cloud_cube); //gefundene Plane Points in cloud_cube schreiben
+            extract_cube.setNegative (true); //Ausschneiden der gefundenen Plane aus gesamter Clusterwolke
+            extract_cube.filter(*cluster_pt); 
+
+            //visu_ransac.addPointCloud (cloud_cube, ColorHandlerNormal (cloud_cube, 0.0, 255.0, 255.0), visu_name);
+            //Suchen aller rechtwinkliger Seitenflächen in For-Schleife bis ClusterCloud leer ist
+            int counter_perpend_planes = 0;          
+            for(int i = 0; clusterempty == false; i++){
+
+              pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg_cube_perpend;
+              seg_cube_perpend.setOptimizeCoefficients (true);
+              seg_cube_perpend.setModelType (pcl::SACMODEL_PERPENDICULAR_PLANE);
+              seg_cube_perpend.setMethodType (pcl::SAC_RANSAC);
+              seg_cube_perpend.setAxis(plane_normal);
+              seg_cube_perpend.setNormalDistanceWeight (0.3);
+              seg_cube_perpend.setMaxIterations (10000);
+              seg_cube_perpend.setDistanceThreshold (0.002);
+              seg_cube_perpend.setInputCloud (cluster_pt);
+              seg_cube_perpend.setInputNormals (cluster_pt);
+              seg_cube_perpend.segment (*inliers_cube_plane_perpend, *coefficients_plane_perpend);
+
+              if (inliers_cube_plane_perpend->indices.size () <= 20) { 
+
+                // std::cout << "Cluster had no/no more perpendicular Plane in it" << std::endl; 
+                // std::cout << "Inliers Perpendicular Cube plane: " << inliers_cube_plane_perpend->indices.size () <<std::endl;
+                clusterempty = true;
+              }
+
+              else{
+
+                // std::cout << "Found perpendicular Plane with Number: " << i << std::endl;
+                Eigen::Vector4f perpend_plane_coeff (coefficients_plane_perpend->values[0], coefficients_plane_perpend->values[1], coefficients_plane_perpend->values[2], coefficients_plane_perpend->values[3]);
+
+                cube_plane_vectors.push_back(perpend_plane_coeff); //Neue Plane Vektor für Coeffizienten werden in übergeordneten Vektor des Würfels geschrieben
+
+                plane_normal[0] = coefficients_plane_perpend->values[0];
+                plane_normal[1] = coefficients_plane_perpend->values[1];
+                plane_normal[2] = coefficients_plane_perpend->values[2];
+
+                extract_cube.setInputCloud (cluster_pt);
+                extract_cube.setIndices (inliers_cube_plane_perpend);
+                extract_cube.setNegative (false);
+                extract_cube.filter (*cloud_cube_perpend); 
+                extract_cube.setNegative (true); //Ausschneiden der gefundenen Plane aus gesamter Clusterwolke
+                extract_cube.filter(*cluster_pt); 
+                
+                //visu_ransac.addPointCloud (cloud_cube_perpend, ColorHandlerNormal (cloud_cube_perpend, 0.0, 0.0, 255.0), "ClusterNumber_"+ std::to_string(number_cylinders)+ " / PerpendPlane Number: " + std::to_string(i));
+                number_cylinders++;
+                counter_perpend_planes++;
+              }
+            }
+            //Alle rechtwinklinge Planes wurden zur ersten Plane gefunden und in Vektor cube_plane_vektors geschrieben
+
+            //Cube wird nur berechnet wenn mehr mindestens zwei Seiten gefunden wurden
+            if (counter_perpend_planes>=1){ 
+
+              std::vector<float> cube_position = calculateCube(cube_plane_vectors, copy_cloud);
+              // std::cout << "Cube plane Vector size: " << cube_plane_vectors.size() <<std::endl;
+
+              // std::cout << "Sending pose_msg for Cube " << std::endl;
+              auto pose_msg = robot_interfaces::msg::ObjectPose();
+
+              pose_msg.object_type = "Cube";
+              pose_msg.mid_x = cube_position[0];
+              pose_msg.mid_y = cube_position[1];
+              pose_msg.mid_z = cube_position[2];
+              pose_msg.q_x = cube_position[3];
+              pose_msg.q_y = cube_position[4];
+              pose_msg.q_z = cube_position[5];
+              pose_msg.q_w = cube_position[6];
+              pose_msg.length = cube_position[7];
+
+              pose_vec_msg.array.push_back(pose_msg);
+
+              //pose_publisher_->publish(pose_msg);
+            }
+            //Nachdem Würfel-Position und Orientierung berechnend wurde kann MSG an ObstaclePlanner geschickt werden
+          }
+        }
+        
+        //Zylinder wurde erkannt und weitere Verarbeitung erfolgt im Else-Zweig---------------------------------------------------
+        else {
+          // std::cout << "Cylinder wurde erkannt"<< std::endl;
+
+          float cyl_axis_point_x = coefficients_cylinder->values[0];
+          float cyl_axis_point_y = coefficients_cylinder->values[1];
+          float cyl_axis_point_z = coefficients_cylinder->values[2];
+
+          float cyl_axis_x = coefficients_cylinder->values[3];
+          float cyl_axis_y = coefficients_cylinder->values[4];
+          float cyl_axis_z = coefficients_cylinder->values[5];
+
+          Eigen::Vector3f koo_zylaxis_world(cyl_axis_x, cyl_axis_y, cyl_axis_z);
+          Eigen::Vector3f koo_zylaxispoint_world(cyl_axis_point_x, cyl_axis_point_y, cyl_axis_point_z);
+
+          //extrahiertes Objekt
+          extract.setInputCloud (cluster_pt);
+          extract.setIndices (inliers_cylinder);
+          extract.setNegative (false);
+          extract.filter (*cloud_cylinder); //Cloud mit Puntken der Cylinderwandung
+          extract.setNegative (true);
+          extract.filter(*cluster_pt); //Hier sind nur noch die Punkte der Stirnseiten des Cylinders enthalten
+
+
+          PointCloudN::Ptr cloud_cylinder_end (new PointCloudN); //Cloud für Stirnseite des Zylinders
+          // std::cout << "Cylinder gefunden"<< std::endl;
+          int counter_cylinder_end = 0;
+          for (const auto& point : *cluster_pt){
+
+            float X = point.x;
+            float Y = point.y;
+            float Z = point.z;
+            float radius_bb = list_cylinder_arten[row_count][1];
+
+            float t = ((X- cyl_axis_point_x) * cyl_axis_x + (Y - cyl_axis_point_y) * cyl_axis_y + (Z- cyl_axis_point_z) * cyl_axis_z)/(pow(cyl_axis_x,2)+pow(cyl_axis_y,2)+pow(cyl_axis_z,2));
+
+            float distance = sqrt(pow(X-(cyl_axis_point_x+t*cyl_axis_x),2) + pow(Y-(cyl_axis_point_y+t*cyl_axis_y),2) + pow(Z-(cyl_axis_point_z+t*cyl_axis_z),2));
+
+            if (distance <= radius_bb){
+
+              cloud_cylinder_end->push_back(point);
+              counter_cylinder_end++;
+            }
+          }
+
+          //For Schleife beendet Suche nach zweitem Zylinder und wechselt danach zu nächstem Cluster 
+          found_cylinder = true;
+
+          // std::cout << "Test_2"<< std::endl;
+          // std::cout << "Is empty: "<< cloud_cylinder_end->points.empty()<< std::endl;
+
+          //if (cloud_cylinder_end->points.empty() == true) { std::cout << "Cloud-Cylinder_End is empty"<< std::endl;}
+
+          //std::cout << "Starte Circle Search"<< std::endl;
+          pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg_2;
+
+          seg_2.setOptimizeCoefficients (true);
+          seg_2.setModelType (pcl::SACMODEL_CIRCLE3D);
+          seg_2.setMethodType (pcl::SAC_RANSAC);
+          seg_2.setNormalDistanceWeight (0.1);
+          seg_2.setMaxIterations (10000);
+          seg_2.setDistanceThreshold (0.002);
+          seg_2.setEpsAngle(pcl::deg2rad (1.0));
+          seg_2.setRadiusLimits (0.0, list_cylinder_arten[row_count][0]);
+          seg_2.setAxis(Eigen::Vector3f (cyl_axis_x, cyl_axis_y, cyl_axis_z));
+          seg_2.setInputCloud (cloud_cylinder_end);
+          seg_2.setInputNormals (cloud_cylinder_end);
+          seg_2.segment (*inliers_circle_plane, *coefficients_circle);
+
+          // std::cout << "Inliers CirclePlane: "<< inliers_circle_plane->indices.size() <<std::endl;
+
+          if(inliers_circle_plane->indices.size() <= 50){
+
+            // std::cout << "Kein Circle in Cloud gefunden"<< std::endl;
+
+            //Aufruf der Funktion zum Berechnen des Zylinderanfangs wenn keine Stirnseite gefunden wurde (parallele Lage zur Kamera)
+            Eigen::Vector3f aufpunkt_ebene_eigen = {0.0, 0.0, 0.0};
+            
+            std::vector<float> aufpunkt_ebene = calculateCylinderEnd(cloud_cylinder, koo_zylaxis_world, koo_zylaxispoint_world);
+
+            aufpunkt_ebene_eigen[0] = aufpunkt_ebene[0];
+            aufpunkt_ebene_eigen[1] = aufpunkt_ebene[1];
+            aufpunkt_ebene_eigen[2] = aufpunkt_ebene[2];
+
+            //Massenzentrum berechnen
+            pcl::MomentOfInertiaEstimation <PointClNormal> feature_extractor;
+            feature_extractor.setInputCloud (cloud_cylinder);
+            feature_extractor.compute ();
+            Eigen::Vector3f mass_center;
+            feature_extractor.getMassCenter (mass_center);
+            Eigen::Vector3f koo_masscenter_world (mass_center (0), mass_center (1), mass_center (2));
+
+            std::vector<float> cylinder_position = calculateCylinder(koo_zylaxis_world, koo_zylaxispoint_world, aufpunkt_ebene_eigen, cyl_radius,koo_masscenter_world);
+
+            // RCLCPP_INFO(this->get_logger(),"Cylinder-pose_msg wird erstellt");
+            auto pose_msg = robot_interfaces::msg::ObjectPose();
+            pose_msg.object_type = "Cylinder";
+            pose_msg.radius = cyl_radius;
+            pose_msg.length = cyl_height;
+            pose_msg.mid_x = cylinder_position[0];
+            pose_msg.mid_y = cylinder_position[1];
+            pose_msg.mid_z = cylinder_position[2];
+            pose_msg.axis_x = cylinder_position[3];
+            pose_msg.axis_y = cylinder_position[4];
+            pose_msg.axis_z = cylinder_position[5];
+            pose_vec_msg.array.push_back(pose_msg);
+            //pose_publisher_->publish(pose_msg);
+            number_cylinders++;
+          }
+
+          else{
+            // std::cout << "Circle in Cloud gefunden"<< std::endl;
+            float cir_mid_x = coefficients_circle->values[0];
+            float cir_mid_y = coefficients_circle->values[1];
+            float cir_mid_z = coefficients_circle->values[2];
+
+            pcl::MomentOfInertiaEstimation <PointClNormal> feature_extractor;
+            feature_extractor.setInputCloud (cloud_cylinder);
+            feature_extractor.compute ();
+            std::vector <float> moment_of_inertia;
+            std::vector <float> eccentricity;
+
+            Eigen::Vector3f major_vector, middle_vector, minor_vector;
+            Eigen::Vector3f mass_center;
+
+            feature_extractor.getMomentOfInertia (moment_of_inertia);
+            feature_extractor.getEccentricity (eccentricity);
+            feature_extractor.getMassCenter (mass_center);
+            feature_extractor.getEigenVectors (major_vector, middle_vector, minor_vector);
+
+            //Aktuelle Cloud wird in Vektor gespeichert
+            // auto cloud_copy = pcl::make_shared<pcl::PointCloud<PointClNormal>>(*cloud_cylinder);
+            // object_vec.push_back(cloud_copy);
+
+            Eigen::Vector3f koo_kreismittelp_world(cir_mid_x, cir_mid_y, cir_mid_z);
+            
+            Eigen::Vector3f koo_masscenter_world (mass_center (0), mass_center (1), mass_center (2));
+
+            // RCLCPP_INFO(this->get_logger(),"X_Circle_mid: %f \n Y_Circle_mid: %f \n Z_Circle_mid: %f \n ", koo_kreismittelp_world[0], koo_kreismittelp_world[1] ,koo_kreismittelp_world[2]);
+            // RCLCPP_INFO(this->get_logger(),"X_Cyl_axis_pt: %f \n Y_Cyl_axis_pt: %f \n Z_Cyl_axis_pt: %f \n ", koo_zylaxispoint_world[0], koo_zylaxispoint_world[1] ,koo_zylaxispoint_world[2]);
+            // RCLCPP_INFO(this->get_logger(),"X_Cyl_axis_vec: %f \n Y_Cyl_axis_vec: %f \n Z_Cyl_axis_vec: %f \n ", koo_zylaxis_world[0], koo_zylaxis_world[1] ,koo_zylaxis_world[2]);
+            // RCLCPP_INFO(this->get_logger(),"X_Cyl_axis_pt: %f \n Y_Cyl_axis_pt: %f \n Z_Cyl_axis_pt: %f \n ", cyl_axis_point_x, cyl_axis_point_y, cyl_axis_point_z);
+            // RCLCPP_INFO(this->get_logger(),"X_Cyl_axis_vec: %f \n Y_Cyl_axis_vec: %f \n Z_Cyl_axis_vec: %f \n ", cyl_axis_x, cyl_axis_y, cyl_axis_z);
+
+            //Point Cloud wird zur Visualisierung hinzugefügt
+
+            std::string visu_name = "cylinder_cloud_" + std::to_string(number_cylinders); 
+
+            // std::cout << "Transformation:" << std::endl;
+            // std::cout << transform_3.matrix() << std::endl;
+
+            // std::cout << "Masscenter:" << std::endl;
+            // std::cout << koo_masscenter_world[0] << std::endl;
+            // std::cout << koo_masscenter_world[1] << std::endl;
+            // std::cout << koo_masscenter_world[2] << std::endl;
+
+            pcl::PointXYZ y_axis (major_vector (0) + mass_center (0), major_vector (1) + mass_center (1), major_vector (2) + mass_center (2));
+
+            // RCLCPP_INFO(this->get_logger(),"Number Cylinder: %i", number_cylinders);
+            // pcl::visualization::PCLVisualizer visu_ransac("Cylinder-Segmentation");
+            // visu_ransac.addPointCloud (scene_before_downsampling, ColorHandlerNormal (scene_before_downsampling, 50.0, 50.0, 50.0), "scene");
+            // visu_ransac.addPointCloud (cloud_cylinder, ColorHandlerNormal (cloud_cylinder, 0.0, 255.0, 0.0), visu_name);
+            // visu_ransac.addPointCloud (cloud_cylinder_end, ColorHandlerNormal (cloud_cylinder_end, 0.0, 0.0, 255.0), visu_name+"_");
+            // visu_ransac.addCoordinateSystem(0.2);
+
+            // RCLCPP_INFO(this->get_logger(),"Calculate Cylinder wird aufgerufen");
+
+            std::vector<float> cylinder_position = calculateCylinder(koo_zylaxis_world,koo_zylaxispoint_world,koo_kreismittelp_world,cyl_radius, koo_masscenter_world);
+
+            // RCLCPP_INFO(this->get_logger(),"Cylinder-pose_msg wird erstellt");
+            auto pose_msg = robot_interfaces::msg::ObjectPose();
+            pose_msg.object_type = "Cylinder";
+            pose_msg.radius = cyl_radius;
+            pose_msg.length = cyl_height;
+            pose_msg.mid_x = cylinder_position[0];
+            pose_msg.mid_y = cylinder_position[1];
+            pose_msg.mid_z = cylinder_position[2];
+            pose_msg.axis_x = cylinder_position[3];
+            pose_msg.axis_y = cylinder_position[4];
+            pose_msg.axis_z = cylinder_position[5];
+
+            //pose_publisher_->publish(pose_msg);
+            pose_vec_msg.array.push_back(pose_msg);
+            number_cylinders++;
+          }
+        } //Ende Else falls Cylinder gefunden wird
+    }
+
+    //Result für Action Client MasterNode
+    std::cout<<"Sending Result"<< std::endl;
+    auto result = std::make_shared<MtcAction::Result>();
+
+    result->object_count_result = pose_vec_msg.array.size();
+    result->success = true;
+
+    goal_handle->succeed(result);
+    std::cout<<"Sending Result successfully"<< std::endl;
+
+    // RCLCPP_INFO(this->get_logger(),"For_Schleife ist beendet");
+    //pose_msg.object_type = "END";
+    pose_publisher_->publish(pose_vec_msg);
+    pose_vec_msg.array.clear();
+    
+
+    //Visualisierung-----------------------------------------------------------------------------------------------------------------------------
+    //visu_ransac.spin ();
+  }
   return;
 }
 
 void PointCloudProcessor::filterPointCloud(){
 
   pcl::PointCloud<PointClNormal>::Ptr scene_before_filtering (new pcl::PointCloud<PointClNormal>());
-  // pcl::visualization::PCLVisualizer visu_test("Cylinder-Segmentation");
+  
   //pcl::console::print_highlight ("Downsampling...\n");
 
-  const float leaf = 0.005f;
+  const float leaf = 0.003f;
   pcl::VoxelGrid<PointClNormal> grid_2;
   grid_2.setLeafSize (leaf, leaf, leaf);
   grid_2.setInputCloud (scene_before_downsampling);
@@ -901,39 +910,36 @@ void PointCloudProcessor::filterPointCloud(){
   pcl::PassThrough<PointClNormal> pass_x;
   pass_x.setInputCloud (scene_before_filtering);
   pass_x.setFilterFieldName ("x");
-  pass_x.setFilterLimits (-1.1, 0.3);
+  pass_x.setFilterLimits (0.09, 1.29 );
   pass_x.filter (*cloud_filtered_x);
 
   if(cloud_filtered_x->points.empty()){ 
-    // std::cout << "X ist leer"<< std::endl;
+    std::cout << "X ist leer"<< std::endl;
   }
 
   pcl::PointCloud<PointClNormal>::Ptr cloud_filtered_y(new pcl::PointCloud<PointClNormal>());
   pcl::PassThrough<PointClNormal> pass_y;
   pass_y.setInputCloud (cloud_filtered_x);
   pass_y.setFilterFieldName ("y");
-  pass_y.setFilterLimits (-1.3, 0.0);
+  pass_y.setFilterLimits (-1.9, -0.9);
   pass_y.filter (*cloud_filtered_y);
 
   if(cloud_filtered_y->points.empty()){ 
-    // std::cout << "Y ist leer"<< std::endl;
+    std::cout << "Y ist leer"<< std::endl;
   }
 
   pcl::PassThrough<PointClNormal> pass_z;
   pass_z.setInputCloud (cloud_filtered_y);
   pass_z.setFilterFieldName ("z");
-  pass_z.setFilterLimits (0.795, 1.2);
+  pass_z.setFilterLimits (0.795, 1.4);
   pass_z.filter (*scene);
 
-  if(scene->points.empty()){ 
-    // std::cout << "Z ist leer"<< std::endl;
-  }
+  scene_before_filtering->clear();
 
-  
+  // pcl::visualization::PCLVisualizer visu_test("Filtering");
   // visu_test.addPointCloud (scene, ColorHandlerNormal (scene, 0.0, 255.0, 0.0), "test");
   // visu_test.addCoordinateSystem(0.2);
   // visu_test.spin();
-
 }
 
 std::vector<float> PointCloudProcessor::calculateCylinder(Eigen::Vector3f zylaxis,Eigen::Vector3f zylaxispoint,Eigen::Vector3f circlepoint, float radius, Eigen::Vector3f mass_center ){

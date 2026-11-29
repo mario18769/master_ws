@@ -81,6 +81,11 @@ CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/action/d
 CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/action/detail/mtc_action__struct.hpp
 CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/action/detail/mtc_action__traits.hpp
 CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/action/detail/mtc_action__type_support.hpp
+CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/object_msg.hpp
+CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__builder.hpp
+CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__struct.hpp
+CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__traits.hpp
+CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__type_support.hpp
 CMakeFiles/robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
 
 rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: /opt/ros/jazzy/lib/rosidl_generator_cpp/rosidl_generator_cpp
@@ -105,6 +110,7 @@ rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: /opt/ros/jazzy/share/
 rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: rosidl_adapter/robot_interfaces/msg/ObjectPose.idl
 rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: rosidl_adapter/robot_interfaces/msg/DetachMsg.idl
 rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: rosidl_adapter/robot_interfaces/action/MtcAction.idl
+rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: rosidl_adapter/robot_interfaces/msg/ObjectMsg.idl
 rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: /opt/ros/jazzy/share/service_msgs/msg/ServiceEventInfo.idl
 rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: /opt/ros/jazzy/share/builtin_interfaces/msg/Duration.idl
 rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp: /opt/ros/jazzy/share/builtin_interfaces/msg/Time.idl
@@ -158,6 +164,21 @@ rosidl_generator_cpp/robot_interfaces/action/detail/mtc_action__traits.hpp: rosi
 rosidl_generator_cpp/robot_interfaces/action/detail/mtc_action__type_support.hpp: rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/robot_interfaces/action/detail/mtc_action__type_support.hpp
 
+rosidl_generator_cpp/robot_interfaces/msg/object_msg.hpp: rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/robot_interfaces/msg/object_msg.hpp
+
+rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__builder.hpp: rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__builder.hpp
+
+rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__struct.hpp: rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__struct.hpp
+
+rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__traits.hpp: rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__traits.hpp
+
+rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__type_support.hpp: rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp
+	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__type_support.hpp
+
 rosidl_generator_cpp/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp: rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp
 	@$(CMAKE_COMMAND) -E touch_nocreate rosidl_generator_cpp/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
 
@@ -172,10 +193,15 @@ robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/detach_m
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/detach_msg__struct.hpp
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/detach_msg__traits.hpp
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/detach_msg__type_support.hpp
+robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__builder.hpp
+robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__struct.hpp
+robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__traits.hpp
+robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__type_support.hpp
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_pose__builder.hpp
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_pose__struct.hpp
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_pose__traits.hpp
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/detail/object_pose__type_support.hpp
+robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/object_msg.hpp
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp
 robot_interfaces__cpp: rosidl_generator_cpp/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
 robot_interfaces__cpp: CMakeFiles/robot_interfaces__cpp.dir/build.make

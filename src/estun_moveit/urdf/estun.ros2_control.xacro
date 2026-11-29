@@ -1,14 +1,19 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    <xacro:macro name="estun_ros2_control" params="name initial_positions_file">
+    <xacro:macro name="estun_ros2_control" params="name initial_positions_file mode">
         <xacro:property name="initial_positions" value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+        <xacro:property name="modus" value="${mode}"/>
 
         <ros2_control name="${name}" type="system">
             <hardware>
                 <!-- By default, set up controllers for simulation. This won't work on real hardware -->
-                <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+                <xacro:if value="${modus == 'gazebo'}">
+                    <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+                </xacro:if>
+                <xacro:if value="${modus == 'mock'}">
+                 <plugin>mock_components/GenericSystem</plugin>
+                </xacro:if>
 
-                 <!-- <plugin>mock_components/GenericSystem</plugin> -->
                 <!-- <param name="calculate_dynamics">false</param>
                 <param name="custom_interface_with_following_offset"></param>
                 <param name="disable_commands">false</param>

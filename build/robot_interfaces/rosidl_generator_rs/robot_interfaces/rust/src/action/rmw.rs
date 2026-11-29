@@ -110,6 +110,11 @@ pub struct MtcAction_Result {
 
     // This member is not documented.
     #[allow(missing_docs)]
+    pub reason: rosidl_runtime_rs::String,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
     pub success: bool,
 
 }

@@ -372,6 +372,10 @@ extern "C"
 {
 #endif
 
+// already included above
+// #include "rosidl_runtime_c/string.h"  // reason
+// already included above
+// #include "rosidl_runtime_c/string_functions.h"  // reason
 
 // forward declare type support functions
 
@@ -387,6 +391,20 @@ bool cdr_serialize_robot_interfaces__action__MtcAction_Result(
   // Field name: object_count_result
   {
     cdr << ros_message->object_count_result;
+  }
+
+  // Field name: reason
+  {
+    const rosidl_runtime_c__String * str = &ros_message->reason;
+    if (str->capacity == 0 || str->capacity <= str->size) {
+      fprintf(stderr, "string capacity not greater than size\n");
+      return false;
+    }
+    if (str->data[str->size] != '\0') {
+      fprintf(stderr, "string not null-terminated\n");
+      return false;
+    }
+    cdr << str->data;
   }
 
   // Field name: success
@@ -405,6 +423,22 @@ bool cdr_deserialize_robot_interfaces__action__MtcAction_Result(
   // Field name: object_count_result
   {
     cdr >> ros_message->object_count_result;
+  }
+
+  // Field name: reason
+  {
+    std::string tmp;
+    cdr >> tmp;
+    if (!ros_message->reason.data) {
+      rosidl_runtime_c__String__init(&ros_message->reason);
+    }
+    bool succeeded = rosidl_runtime_c__String__assign(
+      &ros_message->reason,
+      tmp.c_str());
+    if (!succeeded) {
+      fprintf(stderr, "failed to assign string into field 'reason'\n");
+      return false;
+    }
   }
 
   // Field name: success
@@ -438,6 +472,11 @@ size_t get_serialized_size_robot_interfaces__action__MtcAction_Result(
     current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
+
+  // Field name: reason
+  current_alignment += padding +
+    eprosima::fastcdr::Cdr::alignment(current_alignment, padding) +
+    (ros_message->reason.size + 1);
 
   // Field name: success
   {
@@ -475,6 +514,18 @@ size_t max_serialized_size_robot_interfaces__action__MtcAction_Result(
     current_alignment += array_size * sizeof(uint8_t);
   }
 
+  // Field name: reason
+  {
+    size_t array_size = 1;
+    full_bounded = false;
+    is_plain = false;
+    for (size_t index = 0; index < array_size; ++index) {
+      current_alignment += padding +
+        eprosima::fastcdr::Cdr::alignment(current_alignment, padding) +
+        1;
+    }
+  }
+
   // Field name: success
   {
     size_t array_size = 1;
@@ -508,6 +559,20 @@ bool cdr_serialize_key_robot_interfaces__action__MtcAction_Result(
     cdr << ros_message->object_count_result;
   }
 
+  // Field name: reason
+  {
+    const rosidl_runtime_c__String * str = &ros_message->reason;
+    if (str->capacity == 0 || str->capacity <= str->size) {
+      fprintf(stderr, "string capacity not greater than size\n");
+      return false;
+    }
+    if (str->data[str->size] != '\0') {
+      fprintf(stderr, "string not null-terminated\n");
+      return false;
+    }
+    cdr << str->data;
+  }
+
   // Field name: success
   {
     cdr << (ros_message->success ? true : false);
@@ -537,6 +602,11 @@ size_t get_serialized_size_key_robot_interfaces__action__MtcAction_Result(
     current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
+
+  // Field name: reason
+  current_alignment += padding +
+    eprosima::fastcdr::Cdr::alignment(current_alignment, padding) +
+    (ros_message->reason.size + 1);
 
   // Field name: success
   {
@@ -570,6 +640,18 @@ size_t max_serialized_size_key_robot_interfaces__action__MtcAction_Result(
     size_t array_size = 1;
     last_member_size = array_size * sizeof(uint8_t);
     current_alignment += array_size * sizeof(uint8_t);
+  }
+
+  // Field name: reason
+  {
+    size_t array_size = 1;
+    full_bounded = false;
+    is_plain = false;
+    for (size_t index = 0; index < array_size; ++index) {
+      current_alignment += padding +
+        eprosima::fastcdr::Cdr::alignment(current_alignment, padding) +
+        1;
+    }
   }
 
   // Field name: success

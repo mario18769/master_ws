@@ -4,9 +4,9 @@
 
 #include <string.h>
 
-#include "robot_interfaces/action/detail/mtc_action__functions.h"
-#include "robot_interfaces/action/detail/mtc_action__type_support.h"
 #include "rosidl_typesupport_interface/macros.h"
+#include "robot_interfaces/action/detail/mtc_action__type_support.h"
+#include "robot_interfaces/action/detail/mtc_action__functions.h"
 #include "robot_interfaces/action/detail/mtc_action__struct.h"
 
 #ifdef __cplusplus

@@ -88,6 +88,7 @@ rosidl_generator_rs/robot_interfaces/rust/src/lib.rs: /opt/ros/jazzy/share/rosid
 rosidl_generator_rs/robot_interfaces/rust/src/lib.rs: rosidl_adapter/robot_interfaces/msg/ObjectPose.idl
 rosidl_generator_rs/robot_interfaces/rust/src/lib.rs: rosidl_adapter/robot_interfaces/msg/DetachMsg.idl
 rosidl_generator_rs/robot_interfaces/rust/src/lib.rs: rosidl_adapter/robot_interfaces/action/MtcAction.idl
+rosidl_generator_rs/robot_interfaces/rust/src/lib.rs: rosidl_adapter/robot_interfaces/msg/ObjectMsg.idl
 rosidl_generator_rs/robot_interfaces/rust/src/lib.rs: /opt/ros/jazzy/share/service_msgs/msg/ServiceEventInfo.idl
 rosidl_generator_rs/robot_interfaces/rust/src/lib.rs: /opt/ros/jazzy/share/builtin_interfaces/msg/Duration.idl
 rosidl_generator_rs/robot_interfaces/rust/src/lib.rs: /opt/ros/jazzy/share/builtin_interfaces/msg/Time.idl

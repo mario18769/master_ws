@@ -245,3 +245,57 @@ impl rosidl_runtime_rs::Message for DetachMsg {
 }
 
 
+// Corresponds to robot_interfaces__msg__ObjectMsg
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct ObjectMsg {
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub array: Vec<super::msg::ObjectPose>,
+
+}
+
+
+
+impl Default for ObjectMsg {
+  fn default() -> Self {
+    <Self as rosidl_runtime_rs::Message>::from_rmw_message(super::msg::rmw::ObjectMsg::default())
+  }
+}
+
+impl rosidl_runtime_rs::Message for ObjectMsg {
+  type RmwMsg = super::msg::rmw::ObjectMsg;
+
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> {
+    match msg_cow {
+      std::borrow::Cow::Owned(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
+        array: msg.array
+          .into_iter()
+          .map(|elem| super::msg::ObjectPose::into_rmw_message(std::borrow::Cow::Owned(elem)).into_owned())
+          .collect(),
+      }),
+      std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
+        array: msg.array
+          .iter()
+          .map(|elem| super::msg::ObjectPose::into_rmw_message(std::borrow::Cow::Borrowed(elem)).into_owned())
+          .collect(),
+      })
+    }
+  }
+
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self {
+    Self {
+      array: msg.array
+          .into_iter()
+          .map(super::msg::ObjectPose::from_rmw_message)
+          .collect(),
+    }
+  }
+}
+
+

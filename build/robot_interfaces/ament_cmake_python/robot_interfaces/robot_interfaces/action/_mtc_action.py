@@ -195,12 +195,14 @@ class MtcAction_Result(metaclass=Metaclass_MtcAction_Result):
 
     __slots__ = [
         '_object_count_result',
+        '_reason',
         '_success',
         '_check_fields',
     ]
 
     _fields_and_field_types = {
         'object_count_result': 'int8',
+        'reason': 'string',
         'success': 'boolean',
     }
 
@@ -208,6 +210,7 @@ class MtcAction_Result(metaclass=Metaclass_MtcAction_Result):
     # related to the data type of each of the components the message.
     SLOT_TYPES = (
         rosidl_parser.definition.BasicType('int8'),  # noqa: E501
+        rosidl_parser.definition.UnboundedString(),  # noqa: E501
         rosidl_parser.definition.BasicType('boolean'),  # noqa: E501
     )
 
@@ -221,6 +224,7 @@ class MtcAction_Result(metaclass=Metaclass_MtcAction_Result):
                 'Invalid arguments passed to constructor: %s' % \
                 ', '.join(sorted(k for k in kwargs.keys() if '_' + k not in self.__slots__))
         self.object_count_result = kwargs.get('object_count_result', int())
+        self.reason = kwargs.get('reason', str())
         self.success = kwargs.get('success', bool())
 
     def __repr__(self):
@@ -255,6 +259,8 @@ class MtcAction_Result(metaclass=Metaclass_MtcAction_Result):
             return False
         if self.object_count_result != other.object_count_result:
             return False
+        if self.reason != other.reason:
+            return False
         if self.success != other.success:
             return False
         return True
@@ -278,6 +284,19 @@ class MtcAction_Result(metaclass=Metaclass_MtcAction_Result):
             assert value >= -128 and value < 128, \
                 "The 'object_count_result' field must be an integer in [-128, 127]"
         self._object_count_result = value
+
+    @builtins.property
+    def reason(self):
+        """Message field 'reason'."""
+        return self._reason
+
+    @reason.setter
+    def reason(self, value):
+        if self._check_fields:
+            assert \
+                isinstance(value, str), \
+                "The 'reason' field must be of type 'str'"
+        self._reason = value
 
     @builtins.property
     def success(self):

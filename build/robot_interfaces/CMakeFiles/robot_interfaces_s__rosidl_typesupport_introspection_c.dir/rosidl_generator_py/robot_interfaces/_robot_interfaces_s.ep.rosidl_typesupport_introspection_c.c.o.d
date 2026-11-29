@@ -236,6 +236,9 @@ CMakeFiles/robot_interfaces_s__rosidl_typesupport_introspection_c.dir/rosidl_gen
  /home/mario/master_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/detach_msg__type_support.h \
  /home/mario/master_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/detach_msg__struct.h \
  /home/mario/master_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/detach_msg__functions.h \
+ /home/mario/master_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/object_msg__type_support.h \
+ /home/mario/master_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/object_msg__struct.h \
+ /home/mario/master_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/msg/detail/object_msg__functions.h \
  /home/mario/master_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/action/detail/mtc_action__type_support.h \
  /home/mario/master_ws/build/robot_interfaces/rosidl_generator_c/robot_interfaces/action/detail/mtc_action__struct.h \
  /opt/ros/jazzy/include/unique_identifier_msgs/unique_identifier_msgs/msg/detail/uuid__struct.h \

@@ -42,10 +42,16 @@ typedef struct robot_interfaces__action__MtcAction_Goal__Sequence
 
 // Constants defined in the message
 
+// Include directives for member types
+// Member 'reason'
+// already included above
+// #include "rosidl_runtime_c/string.h"
+
 /// Struct defined in action/MtcAction in the package robot_interfaces.
 typedef struct robot_interfaces__action__MtcAction_Result
 {
   int8_t object_count_result;
+  rosidl_runtime_c__String reason;
   bool success;
 } robot_interfaces__action__MtcAction_Result;
 

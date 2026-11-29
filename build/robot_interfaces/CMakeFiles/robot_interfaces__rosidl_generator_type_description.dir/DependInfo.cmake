@@ -14,6 +14,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
 set(CMAKE_MULTIPLE_OUTPUT_PAIRS
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_type_description/robot_interfaces/action/MtcAction.json" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_type_description/robot_interfaces/msg/ObjectPose.json"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_type_description/robot_interfaces/msg/DetachMsg.json" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_type_description/robot_interfaces/msg/ObjectPose.json"
+  "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_type_description/robot_interfaces/msg/ObjectMsg.json" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_type_description/robot_interfaces/msg/ObjectPose.json"
   )
 
 

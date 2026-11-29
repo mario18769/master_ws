@@ -2354,3 +2354,227 @@ events:
         
       exitCode: 0
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:567 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:14 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-xO3PSa"
+      binary: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-xO3PSa"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-xO3PSa'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_0d339/fast
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-xO3PSa“ wird betreten
+        /usr/bin/gmake  -f CMakeFiles/cmTC_0d339.dir/build.make CMakeFiles/cmTC_0d339.dir/build
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-xO3PSa“ wird betreten
+        Building C object CMakeFiles/cmTC_0d339.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi  -o CMakeFiles/cmTC_0d339.dir/test_mpi.c.o -c /home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-xO3PSa/test_mpi.c
+        Linking C executable cmTC_0d339
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_0d339.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_0d339.dir/test_mpi.c.o -o cmTC_0d339  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-xO3PSa“ wird verlassen
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-xO3PSa“ wird verlassen
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:567 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:14 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-p6o9ph"
+      binary: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-p6o9ph"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-p6o9ph'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7bc9c/fast
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-p6o9ph“ wird betreten
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7bc9c.dir/build.make CMakeFiles/cmTC_7bc9c.dir/build
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-p6o9ph“ wird betreten
+        Building C object CMakeFiles/cmTC_7bc9c.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi  -o CMakeFiles/cmTC_7bc9c.dir/test_mpi.c.o -c /home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-p6o9ph/test_mpi.c
+        Linking C executable cmTC_7bc9c
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7bc9c.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_7bc9c.dir/test_mpi.c.o -o cmTC_7bc9c  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-p6o9ph“ wird verlassen
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-p6o9ph“ wird verlassen
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:570 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:14 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-smrkLA"
+      binary: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-smrkLA"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-smrkLA'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_cfaff/fast
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-smrkLA“ wird betreten
+        /usr/bin/gmake  -f CMakeFiles/cmTC_cfaff.dir/build.make CMakeFiles/cmTC_cfaff.dir/build
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-smrkLA“ wird betreten
+        Building C object CMakeFiles/cmTC_cfaff.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi  -o CMakeFiles/cmTC_cfaff.dir/test_mpi.c.o -c /home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-smrkLA/test_mpi.c
+        Linking C executable cmTC_cfaff
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cfaff.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_cfaff.dir/test_mpi.c.o -o cmTC_cfaff  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-smrkLA“ wird verlassen
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-smrkLA“ wird verlassen
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:567 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:14 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-tYhmJL"
+      binary: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-tYhmJL"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-tYhmJL'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c61f6/fast
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-tYhmJL“ wird betreten
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c61f6.dir/build.make CMakeFiles/cmTC_c61f6.dir/build
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-tYhmJL“ wird betreten
+        Building C object CMakeFiles/cmTC_c61f6.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi  -o CMakeFiles/cmTC_c61f6.dir/test_mpi.c.o -c /home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-tYhmJL/test_mpi.c
+        Linking C executable cmTC_c61f6
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c61f6.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_c61f6.dir/test_mpi.c.o -o cmTC_c61f6  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-tYhmJL“ wird verlassen
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-tYhmJL“ wird verlassen
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1278 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1322 (_MPI_try_staged_settings)"
+      - "/usr/share/cmake-3.28/Modules/FindMPI.cmake:1645 (_MPI_check_lang_works)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/VTK-vtk-module-find-packages.cmake:397 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/vtk-config.cmake:150 (include)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:275 (find_package)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:324 (find_VTK)"
+      - "/usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:567 (find_external_library)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_conversions/cmake/pcl_conversionsConfig.cmake:41 (include)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/ament_cmake_export_dependencies-extras.cmake:21 (find_package)"
+      - "/opt/ros/jazzy/share/pcl_ros/cmake/pcl_rosConfig.cmake:41 (include)"
+      - "CMakeLists.txt:14 (find_package)"
+    description: "The MPI test test_mpi for C in mode normal"
+    directories:
+      source: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-brvMqM"
+      binary: "/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-brvMqM"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1/patches/99;/usr/lib/x86_64-linux-gnu/cmake/vtk-9.1;/opt/ros/jazzy/share/fastrtps_cmake_module/cmake/Modules;/usr/lib/x86_64-linux-gnu/cmake/pcl/Modules"
+    buildResult:
+      variable: "MPI_RESULT_C_test_mpi_normal"
+      cached: true
+      stdout: |
+        Change Dir: '/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-brvMqM'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_46c19/fast
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-brvMqM“ wird betreten
+        /usr/bin/gmake  -f CMakeFiles/cmTC_46c19.dir/build.make CMakeFiles/cmTC_46c19.dir/build
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-brvMqM“ wird betreten
+        Building C object CMakeFiles/cmTC_46c19.dir/test_mpi.c.o
+        /usr/bin/cc  -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi  -o CMakeFiles/cmTC_46c19.dir/test_mpi.c.o -c /home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-brvMqM/test_mpi.c
+        Linking C executable cmTC_46c19
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_46c19.dir/link.txt --verbose=1
+        /usr/bin/cc -L/usr/lib/x86_64-linux-gnu/openmpi/lib CMakeFiles/cmTC_46c19.dir/test_mpi.c.o -o cmTC_46c19  /usr/lib/x86_64-linux-gnu/libmpi.so 
+        gmake[2]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-brvMqM“ wird verlassen
+        gmake[1]: Verzeichnis „/home/mario/master_ws/build/vision_control/CMakeFiles/CMakeScratch/TryCompile-brvMqM“ wird verlassen
+        
+      exitCode: 0
+...

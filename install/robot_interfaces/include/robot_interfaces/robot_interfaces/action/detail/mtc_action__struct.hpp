@@ -157,17 +157,19 @@ struct MtcAction_Result_
       rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
     {
       this->object_count_result = 0;
+      this->reason = "";
       this->success = false;
     }
   }
 
   explicit MtcAction_Result_(const ContainerAllocator & _alloc, rosidl_runtime_cpp::MessageInitialization _init = rosidl_runtime_cpp::MessageInitialization::ALL)
+  : reason(_alloc)
   {
-    (void)_alloc;
     if (rosidl_runtime_cpp::MessageInitialization::ALL == _init ||
       rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
     {
       this->object_count_result = 0;
+      this->reason = "";
       this->success = false;
     }
   }
@@ -176,6 +178,9 @@ struct MtcAction_Result_
   using _object_count_result_type =
     int8_t;
   _object_count_result_type object_count_result;
+  using _reason_type =
+    std::basic_string<char, std::char_traits<char>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<char>>;
+  _reason_type reason;
   using _success_type =
     bool;
   _success_type success;
@@ -185,6 +190,12 @@ struct MtcAction_Result_
     const int8_t & _arg)
   {
     this->object_count_result = _arg;
+    return *this;
+  }
+  Type & set__reason(
+    const std::basic_string<char, std::char_traits<char>, typename std::allocator_traits<ContainerAllocator>::template rebind_alloc<char>> & _arg)
+  {
+    this->reason = _arg;
     return *this;
   }
   Type & set__success(
@@ -237,6 +248,9 @@ struct MtcAction_Result_
   bool operator==(const MtcAction_Result_ & other) const
   {
     if (this->object_count_result != other.object_count_result) {
+      return false;
+    }
+    if (this->reason != other.reason) {
       return false;
     }
     if (this->success != other.success) {

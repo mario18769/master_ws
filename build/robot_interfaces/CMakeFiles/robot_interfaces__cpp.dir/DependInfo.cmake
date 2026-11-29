@@ -22,10 +22,15 @@ set(CMAKE_MULTIPLE_OUTPUT_PAIRS
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/detach_msg__struct.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/detach_msg__traits.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/detach_msg__type_support.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
+  "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__builder.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
+  "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__struct.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
+  "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__traits.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
+  "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/object_msg__type_support.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/object_pose__builder.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/object_pose__struct.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/object_pose__traits.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/detail/object_pose__type_support.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
+  "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_msg.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
   "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp" "/home/mario/master_ws/build/robot_interfaces/rosidl_generator_cpp/robot_interfaces/msg/object_pose.hpp"
   )
 

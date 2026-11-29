@@ -257,6 +257,11 @@ robot_interfaces__action__MtcAction_Goal__Sequence__copy(
 }
 
 
+// Include directives for member types
+// Member `reason`
+// already included above
+// #include "rosidl_runtime_c/string_functions.h"
+
 bool
 robot_interfaces__action__MtcAction_Result__init(robot_interfaces__action__MtcAction_Result * msg)
 {
@@ -264,6 +269,11 @@ robot_interfaces__action__MtcAction_Result__init(robot_interfaces__action__MtcAc
     return false;
   }
   // object_count_result
+  // reason
+  if (!rosidl_runtime_c__String__init(&msg->reason)) {
+    robot_interfaces__action__MtcAction_Result__fini(msg);
+    return false;
+  }
   // success
   return true;
 }
@@ -275,6 +285,8 @@ robot_interfaces__action__MtcAction_Result__fini(robot_interfaces__action__MtcAc
     return;
   }
   // object_count_result
+  // reason
+  rosidl_runtime_c__String__fini(&msg->reason);
   // success
 }
 
@@ -286,6 +298,12 @@ robot_interfaces__action__MtcAction_Result__are_equal(const robot_interfaces__ac
   }
   // object_count_result
   if (lhs->object_count_result != rhs->object_count_result) {
+    return false;
+  }
+  // reason
+  if (!rosidl_runtime_c__String__are_equal(
+      &(lhs->reason), &(rhs->reason)))
+  {
     return false;
   }
   // success
@@ -305,6 +323,12 @@ robot_interfaces__action__MtcAction_Result__copy(
   }
   // object_count_result
   output->object_count_result = input->object_count_result;
+  // reason
+  if (!rosidl_runtime_c__String__copy(
+      &(input->reason), &(output->reason)))
+  {
+    return false;
+  }
   // success
   output->success = input->success;
   return true;

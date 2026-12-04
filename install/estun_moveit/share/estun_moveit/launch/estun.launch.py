@@ -94,91 +94,85 @@ def setup(context):
     robot_description_ = {"robot_description": robot_description_config}
 
 
-    # controller_config_file = PathJoinSubstitution([FindPackageShare("estun_hardware"),"config", "config/estun_6dof_controllers.yaml"])
-    # sdk_runtime_dir = PathJoinSubstitution([FindPackageShare("estun_libs"),"config"])
+    controller_config_file = PathJoinSubstitution([FindPackageShare("estun_hardware"),"config", "config/estun_6dof_controllers.yaml"])
+    sdk_runtime_dir = PathJoinSubstitution([FindPackageShare("estun_libs"),"config"])
 
-    # try:
+    try:
 
-    #     converger_arguments = [
-    #         "--controller-manager",
-    #         "",
+        converger_arguments = [
+            "--controller-manager",
+            "",
 
-    #         "--joint-state-broadcaster",
-    #         "joint_state_broadcaster",
+            "--joint-state-broadcaster",
+            "joint_state_broadcaster",
 
-    #         "--target-controller",
-    #         "default_controller",
+            "--target-controller",
+            "default_controller",
 
-    #         "--business-controller",
-    #         "estun_arm_controller",
+            "--business-controller",
+            "estun_arm_controller",
 
-    #         "--business-controller",
-    #         "forward_position_controller",
+            "--business-controller",
+            "forward_position_controller",
 
-    #         "--business-controller",
-    #         "cartesian_forward_controller",
+            "--business-controller",
+            "cartesian_forward_controller",
 
-    #         "--timeout-sec",
-    #         "30.0",
+            "--timeout-sec",
+            "30.0",
 
-    #         "--switch-timeout-sec",
-    #         "30.0",
+            "--switch-timeout-sec",
+            "30.0",
 
-    #         "--always-active-controller",
-    #         "estun_state_broadcaster",
+            "--always-active-controller",
+            "estun_state_broadcaster",
 
-    #         "--always-active-controller",
-    #         "estun_do_controller",
-    #     ]
+            "--always-active-controller",
+            "estun_do_controller",
+        ]
 
-    #     reconcile_controller_state = Node(
-    #         package="estun_hardware",
-    #         executable="controller_state_converger.py",
-    #         output="screen",
-    #         arguments=converger_arguments,
-    #     )
+        reconcile_controller_state = Node(
+            package="estun_hardware",
+            executable="controller_state_converger.py",
+            output="screen",
+            arguments=converger_arguments,
+        )
 
-    #     #parameters=[ParameterFile(PathSubstitution(FindPackageShare("estun_moveit"))/ "config"/ "ros2_controllers.yaml",),
+        #parameters=[ParameterFile(PathSubstitution(FindPackageShare("estun_moveit"))/ "config"/ "ros2_controllers.yaml",),
 
-    #     control_node_kwargs = {
-    #         "parameters": [robot_description_],
-    #         "arguments": [
-    #             "--ros-args",
-    #             "--params-file",
-    #             controller_config_file,
-    #         ],
-    #         "output": "both",
-    #         "cwd": sdk_runtime_dir,
-    #     }
+        control_node_kwargs = {
+            "parameters": [robot_description_],
+            "arguments": [
+                "--ros-args",
+                "--params-file",
+                controller_config_file,
+            ],
+            "output": "both",
+            "cwd": sdk_runtime_dir,
+        }
 
-    #     control_node_kwargs["parameters"] = [ #kwargs erlaubt variable anzahl an keyword-agruments in eine dictionary "kwargs" ist Namenskonvention ** erlaubt usage
-    #         robot_description_,
-    #         {"use_logical_control_time": "true"},
-    #         {"enable_control_loop_diag_log": "false"},
-    #     ]
-    #     control_node = Node(
-    #         package="estun_hardware",
-    #         executable="estun_control_node",
-    #         **control_node_kwargs,
-    #     )
+        control_node_kwargs["parameters"] = [ #kwargs erlaubt variable anzahl an keyword-agruments in eine dictionary "kwargs" ist Namenskonvention ** erlaubt usage
+            robot_description_,
+            {"use_logical_control_time": "true"},
+            {"enable_control_loop_diag_log": "false"},
+        ]
+        control_node = Node(
+            package="estun_hardware",
+            executable="estun_control_node",
+            **control_node_kwargs,
+        )
 
-    #     shutdown_on_control_exit = RegisterEventHandler(
-    #         OnProcessExit(
-    #             target_action=control_node,
-    #             on_exit=[
-    #                 EmitEvent(event=Shutdown(reason="control node exited")),
-    #             ],
-    #         )
-    #     )
+        shutdown_on_control_exit = RegisterEventHandler(
+            OnProcessExit(
+                target_action=control_node,
+                on_exit=[
+                    EmitEvent(event=Shutdown(reason="control node exited")),
+                ],
+            )
+        )
 
-    #     nodes_to_launch = [
-    #         control_node,
-    #         shutdown_on_control_exit,
-    #         reconcile_controller_state,
-    #     ]
-
-    # except Exception:
-    #     raise
+    except Exception:
+        raise
 
 
     #use_sim_time = LaunchConfiguration('use_sim_time', default=True)
@@ -189,9 +183,9 @@ def setup(context):
     launch_ros.actions.SetParameter(name='use_sim_time', value=True)
 
     # Get URDF via xacro
-    robot_description_content = Command([PathJoinSubstitution([FindExecutable(name='xacro')]),' ',PathJoinSubstitution([FindPackageShare('estun_moveit'),'urdf', 'estun.urdf.xacro']),])
+    # robot_description_content = Command([PathJoinSubstitution([FindExecutable(name='xacro')]),' ',PathJoinSubstitution([FindPackageShare('estun_moveit'),'urdf', 'estun.urdf.xacro']),])
 
-    robot_description = {'robot_description': robot_description_content}
+    # robot_description = {'robot_description': robot_description_content}
 
 
     moveit_config = (
@@ -222,7 +216,7 @@ def setup(context):
         parameters=[robot_description_,{"use_sim_time": True}]
     )
 
-    ros2_controller_file =PathJoinSubstitution([FindPackageShare("estun_moveit"),'config','ros2_controllers.yaml'])
+    # ros2_controller_file =PathJoinSubstitution([FindPackageShare("estun_moveit"),'config','ros2_controllers.yaml'])
 
     # Get the path to the RViz configuration file
     rviz_config = PathJoinSubstitution([FindPackageShare('estun_description'), 'config', 'display.rviz'])
@@ -347,9 +341,6 @@ def setup(context):
         remappings=[("~/robot_description", "/robot_description"),],
     )
 
-
-    
-
     gazebo_launch = [
 
         (gz_world),
@@ -454,10 +445,10 @@ def setup(context):
 
     esunt_hardware_launch=[
 
-        # (robot_state_publisher_node),
-        # (control_node),
-        # (shutdown_on_control_exit),
-        # (reconcile_controller_state),
+        (robot_state_publisher_node),
+        (control_node),
+        (shutdown_on_control_exit),
+        (reconcile_controller_state),
     ]
 
     mock_launch=[

@@ -1,0 +1,155 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/CalibrateHandEye.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "ensenso_camera_msgs/msg/StereoCalibrationPattern.idl"
+#include "geometry_msgs/msg/Pose.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    module CalibrateHandEye_Goal_Constants {
+      const uint8 RESET = 0;
+      const uint8 CAPTURE_PATTERN = 1;
+      const uint8 START_CALIBRATION = 2;
+      @verbatim (language="comment", text=
+        "Optional for the step START_CALIBRATION:" "\n"        "The underlying robot geometry. By default a 6-DOF robot is assumed. In case" "\n"        "you are calibrating a 4- or 3-DOF robot, some of the axes have to be fixed." "\n"        "We provide configurations for these (most common) robot geometries:" "\n"        "" "\n"        "* 4-DOF robot with XYZ translation and Z rotation:" "\n"        "  You can either fix the camera pose Z-component or the pattern pose" "\n"        "  Z-component in the robot or wrist frame." "\n"        "" "\n"        "* 3-DOF robot with XYZ translation:" "\n"        "  You can either fix the camera pose or the pattern pose in the robot or wrist" "\n"        "  frame." "\n"        "" "\n"        "Other geometries than these need their own configuration. For more information" "\n"        "see https://www.ensenso.com/manual/commands/calibratehandeye.html.")
+      const uint8 DOF6 = 0;
+      const uint8 DOF4_FIX_CAMERA_POSE_Z_COMPONENT = 1;
+      const uint8 DOF4_FIX_PATTERN_POSE_Z_COMPONENT = 2;
+      const uint8 DOF3_FIX_CAMERA_POSE = 3;
+      const uint8 DOF3_FIX_PATTERN_POSE = 4;
+    };
+    @verbatim (language="comment", text=
+      "This action does a hand-eye calibration with the Ensenso SDK. It estimates the" "\n"
+      "position of the camera relative to the robot wrist (for a camera that is" "\n"
+      "mounted on the robot arm) or relative to the robot base (for a fixed camera)." "\n"
+      "" "\n"
+      "The action consists of multiple steps which are indicated by different values" "\n"
+      "for the command parameter." "\n"
+      "" "\n"
+      "* Before starting a calibration, you should call it with command = RESET." "\n"
+      "  This deletes all previous observations of calibration patterns." "\n"
+      "* Move the robot into a position where the calibration pattern is visible" "\n"
+      "  and call it with command = CAPTURE_PATTERN. The corresponding robot pose" "\n"
+      "  is automatically fetched from tf, based on the robot and wrist frame that" "\n"
+      "  are given in the node's parameters." "\n"
+      "  It is important that you do not move the robot until the action is done." "\n"
+      "  Otherwise it is possible that the captured pattern and the corresponding" "\n"
+      "  robot pose are inconsistent." "\n"
+      "* When you collected enough patterns (you will need at least 5), call the" "\n"
+      "  action with command = START_CALIBRATION." "\n"
+      "  This does not clear the memorized patterns and robot poses, so you can" "\n"
+      "  continue to collect more patterns when the resulting calibration is not" "\n"
+      "  precise enough." "\n"
+      "" "\n"
+      "After the calibration is done, the camera's link is automatically updated, so" "\n"
+      "that the transformation between the camera and the robot wrist (or base" "\n"
+      "respectively) is taken into account for all data.")
+    struct CalibrateHandEye_Goal {
+      uint8 command;
+
+      @verbatim (language="comment", text=
+        "Only for the step CAPTURE_PATTERN:" "\n"
+        "The parameter set that is used to capture the image before searching for" "\n"
+        "calibration patterns.")
+      string parameter_set;
+
+      uint8 robot_geometry;
+
+      @verbatim (language="comment", text=
+        "Optional for the step START_CALIBRATION:" "\n"
+        "An initial guess for the position of the camera relative to the robot wrist" "\n"
+        "(for a moving camera) or the robot base (for a fixed camera).")
+      geometry_msgs::msg::Pose link;
+
+      @verbatim (language="comment", text=
+        "Optional for the step START_CALIBRATION:" "\n"
+        "An initial guess for the position of the pattern relative to the robot base" "\n"
+        "(for a moving camera) or the robot wrist (for a fixed camera).")
+      geometry_msgs::msg::Pose pattern_pose;
+
+      @verbatim (language="comment", text=
+        "Optional for the step START_CALIBRATION:" "\n"
+        "A list of robot poses to associate with the captured patterns. By default," "\n"
+        "the poses are automatically memorized while capturing the patterns, but you" "\n"
+        "can override them with this parameter.")
+      sequence<geometry_msgs::msg::Pose> robot_poses;
+
+      @verbatim (language="comment", text=
+        "Optional for the step START_CALIBRATION:" "\n"
+        "A list of pattern observations. By default the observations are automatically" "\n"
+        "memorized while there are captures, but you can override them with this" "\n"
+        "parameter.")
+      sequence<ensenso_camera_msgs::msg::StereoCalibrationPattern> pattern_observations;
+
+      @verbatim (language="comment", text=
+        "Optional for the step START_CALIBRATION:" "\n"
+        "If this flag is set, the resulting link will be written to the camera's EEPROM" "\n"
+        "and can be used after the camera is restarted.")
+      boolean write_calibration_to_eeprom;
+    };
+    struct CalibrateHandEye_Result {
+      @verbatim (language="comment", text=
+        "The command that was executed.")
+      uint8 command;
+
+      @verbatim (language="comment", text=
+        "Only for the step CAPTURE_PATTERN:" "\n"
+        "Whether we actually found a pattern at the current robot position.")
+      boolean found_pattern;
+
+      @verbatim (language="comment", text=
+        "Only for the step CAPTURE_PATTERN:" "\n"
+        "The robot pose in which the pattern was captured.")
+      geometry_msgs::msg::Pose robot_pose;
+
+      @verbatim (language="comment", text=
+        "Only for the step CAPTURE_PATTERN:" "\n"
+        "Information about the pattern that was found." "\n"
+        "Note: In the CAPTURE_PATTERN step the estimated pattern pose in the camera" "\n"
+        "      frame is written to the pattern_pose field below.")
+      ensenso_camera_msgs::msg::StereoCalibrationPattern pattern;
+
+      @verbatim (language="comment", text=
+        "Only for the step START_CALIBRATION:" "\n"
+        "How long the calibration took (in seconds).")
+      double calibration_time;
+
+      @verbatim (language="comment", text=
+        "The number of iterations that were executed.")
+      uint32 number_of_iterations;
+
+      @verbatim (language="comment", text=
+        "The residual after the last iteration.")
+      double residual;
+
+      @verbatim (language="comment", text=
+        "Only for the step START_CALIBRATION:" "\n"
+        "The transformations that were calculated during the calibration.")
+      geometry_msgs::msg::Pose link;
+
+      geometry_msgs::msg::Pose pattern_pose;
+
+      @verbatim (language="comment", text=
+        "Only when the action was aborted: a message that specifies why the calibration" "\n"
+        "step could not be executed successfully. Note that this is only used for" "\n"
+        "errors in the ROS interface. If there is an NxLib exception, it will be stored" "\n"
+        "in the error field below.")
+      string error_message;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occurred while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct CalibrateHandEye_Feedback {
+      @verbatim (language="comment", text=
+        "The number of calibration iterations done so far.")
+      uint32 number_of_iterations;
+
+      @verbatim (language="comment", text=
+        "The residual after the latest iteration.")
+      double residual;
+    };
+  };
+};

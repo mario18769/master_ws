@@ -1,0 +1,54 @@
+// generated from rosidl_generator_c/resource/idl__struct.h.em
+// with input from ensenso_camera_msgs:msg/MonoCalibrationPattern.idl
+// generated code does not contain a copyright notice
+
+// IWYU pragma: private, include "ensenso_camera_msgs/msg/mono_calibration_pattern.h"
+
+
+#ifndef ENSENSO_CAMERA_MSGS__MSG__DETAIL__MONO_CALIBRATION_PATTERN__STRUCT_H_
+#define ENSENSO_CAMERA_MSGS__MSG__DETAIL__MONO_CALIBRATION_PATTERN__STRUCT_H_
+
+#ifdef __cplusplus
+extern "C"
+{
+#endif
+
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+// Constants defined in the message
+
+// Include directives for member types
+// Member 'points'
+#include "ensenso_camera_msgs/msg/detail/image_point__struct.h"
+
+/// Struct defined in msg/MonoCalibrationPattern in the package ensenso_camera_msgs.
+typedef struct ensenso_camera_msgs__msg__MonoCalibrationPattern
+{
+  /// The thickness of the pattern substrate in meters.
+  double thickness;
+  /// The distance between two grid points in meters.
+  double grid_spacing;
+  /// The grid size in x and y direction.
+  int32_t grid_size_x;
+  int32_t grid_size_y;
+  /// The pattern points for a mono camera image
+  ensenso_camera_msgs__msg__ImagePoint__Sequence points;
+} ensenso_camera_msgs__msg__MonoCalibrationPattern;
+
+// Struct for a sequence of ensenso_camera_msgs__msg__MonoCalibrationPattern.
+typedef struct ensenso_camera_msgs__msg__MonoCalibrationPattern__Sequence
+{
+  ensenso_camera_msgs__msg__MonoCalibrationPattern * data;
+  /// The number of valid items in data
+  size_t size;
+  /// The number of allocated items in data
+  size_t capacity;
+} ensenso_camera_msgs__msg__MonoCalibrationPattern__Sequence;
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif  // ENSENSO_CAMERA_MSGS__MSG__DETAIL__MONO_CALIBRATION_PATTERN__STRUCT_H_

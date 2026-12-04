@@ -1,0 +1,25 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from robot_interfaces/action/JointPositions.action
+// generated code does not contain a copyright notice
+
+#include "robot_interfaces/msg/WaypointsAngle.idl"
+
+module robot_interfaces {
+  module action {
+    @verbatim (language="comment", text=
+      "Goal")
+    struct JointPositions_Goal {
+      sequence<robot_interfaces::msg::WaypointsAngle> waypoints;
+    };
+    @verbatim (language="comment", text=
+      "Result")
+    struct JointPositions_Result {
+      boolean success;
+    };
+    @verbatim (language="comment", text=
+      "Feedback")
+    struct JointPositions_Feedback {
+      boolean received;
+    };
+  };
+};

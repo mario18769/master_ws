@@ -1,0 +1,54 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/ProjectPattern.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/ImagePoint.idl"
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "geometry_msgs/msg/Pose.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "The pose of a pattern in the camera's target frame.")
+    struct ProjectPattern_Goal {
+      geometry_msgs::msg::Pose pattern_pose;
+
+      @verbatim (language="comment", text=
+        "The distance between two grid points in meters.")
+      double grid_spacing;
+
+      @verbatim (language="comment", text=
+        "The grid size in x and y direction.")
+      int32 grid_size_x;
+
+      int32 grid_size_y;
+
+      @verbatim (language="comment", text=
+        "Optional:" "\n"
+        "A transformation between the camera frame and the camera's target frame. If" "\n"
+        "this is given, it replaces the transformation that would normally be fetched" "\n"
+        "from tf. This can be used to check whether a pattern would be visible at a" "\n"
+        "hypothetical camera position.")
+      geometry_msgs::msg::Pose target_frame_transformation;
+    };
+    struct ProjectPattern_Result {
+      @verbatim (language="comment", text=
+        "True if all of the projected pattern points are visible in the camera.")
+      boolean pattern_is_visible;
+
+      @verbatim (language="comment", text=
+        "The position of the pattern points projected into the left and right camera" "\n"
+        "respectively.")
+      sequence<ensenso_camera_msgs::msg::ImagePoint> left_points;
+
+      sequence<ensenso_camera_msgs::msg::ImagePoint> right_points;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occured while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct ProjectPattern_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

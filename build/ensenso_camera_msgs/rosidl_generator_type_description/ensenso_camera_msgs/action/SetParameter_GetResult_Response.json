@@ -1,0 +1,232 @@
+{
+  "type_description_msg": {
+    "type_description": {
+      "type_name": "ensenso_camera_msgs/action/SetParameter_GetResult_Response",
+      "fields": [
+        {
+          "name": "status",
+          "type": {
+            "type_id": 2,
+            "capacity": 0,
+            "string_capacity": 0,
+            "nested_type_name": ""
+          },
+          "default_value": ""
+        },
+        {
+          "name": "result",
+          "type": {
+            "type_id": 1,
+            "capacity": 0,
+            "string_capacity": 0,
+            "nested_type_name": "ensenso_camera_msgs/action/SetParameter_Result"
+          },
+          "default_value": ""
+        }
+      ]
+    },
+    "referenced_type_descriptions": [
+      {
+        "type_name": "ensenso_camera_msgs/action/SetParameter_Result",
+        "fields": [
+          {
+            "name": "results",
+            "type": {
+              "type_id": 145,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": "ensenso_camera_msgs/msg/Parameter"
+            },
+            "default_value": ""
+          },
+          {
+            "name": "parameter_file_applied",
+            "type": {
+              "type_id": 15,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "error",
+            "type": {
+              "type_id": 1,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": "ensenso_camera_msgs/msg/NxLibException"
+            },
+            "default_value": ""
+          }
+        ]
+      },
+      {
+        "type_name": "ensenso_camera_msgs/msg/NxLibException",
+        "fields": [
+          {
+            "name": "code",
+            "type": {
+              "type_id": 3,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "message",
+            "type": {
+              "type_id": 17,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          }
+        ]
+      },
+      {
+        "type_name": "ensenso_camera_msgs/msg/Parameter",
+        "fields": [
+          {
+            "name": "key",
+            "type": {
+              "type_id": 17,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "bool_value",
+            "type": {
+              "type_id": 15,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "float_value",
+            "type": {
+              "type_id": 11,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "string_value",
+            "type": {
+              "type_id": 17,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "region_of_interest_value",
+            "type": {
+              "type_id": 1,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": "ensenso_camera_msgs/msg/RegionOfInterest"
+            },
+            "default_value": ""
+          }
+        ]
+      },
+      {
+        "type_name": "ensenso_camera_msgs/msg/RegionOfInterest",
+        "fields": [
+          {
+            "name": "lower",
+            "type": {
+              "type_id": 1,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": "geometry_msgs/msg/Point32"
+            },
+            "default_value": ""
+          },
+          {
+            "name": "upper",
+            "type": {
+              "type_id": 1,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": "geometry_msgs/msg/Point32"
+            },
+            "default_value": ""
+          }
+        ]
+      },
+      {
+        "type_name": "geometry_msgs/msg/Point32",
+        "fields": [
+          {
+            "name": "x",
+            "type": {
+              "type_id": 10,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "y",
+            "type": {
+              "type_id": 10,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          },
+          {
+            "name": "z",
+            "type": {
+              "type_id": 10,
+              "capacity": 0,
+              "string_capacity": 0,
+              "nested_type_name": ""
+            },
+            "default_value": ""
+          }
+        ]
+      }
+    ]
+  },
+  "type_hashes": [
+    {
+      "type_name": "ensenso_camera_msgs/action/SetParameter_GetResult_Response",
+      "hash_string": "RIHS01_e6bb234d4d99e8a84e23008318f32d7495d7753914fdc525e294a4c4dbc9899e"
+    },
+    {
+      "type_name": "ensenso_camera_msgs/action/SetParameter_Result",
+      "hash_string": "RIHS01_f881bfb2f7b1515398ede52f3a4c244130db118f39f324220916d921240afa31"
+    },
+    {
+      "type_name": "ensenso_camera_msgs/msg/NxLibException",
+      "hash_string": "RIHS01_fa153918ccb10de86f88ba8e2053c830f98273f8ea9fb2948ce9b1ab6e8fe452"
+    },
+    {
+      "type_name": "ensenso_camera_msgs/msg/Parameter",
+      "hash_string": "RIHS01_3293fb7ee9c0a1b048c9720528412bc45c5a00f74dfe092373e9a1c9874918cc"
+    },
+    {
+      "type_name": "ensenso_camera_msgs/msg/RegionOfInterest",
+      "hash_string": "RIHS01_38a756f1823974d9c88ed94b4d8948b3c29abd3a4b253682fb2d37de04ab52cc"
+    },
+    {
+      "type_name": "geometry_msgs/msg/Point32",
+      "hash_string": "RIHS01_2fc4db7cae16a4582c79a56b66173a8d48d52c7dc520ddc55a0d4bcf2a4bfdbc"
+    }
+  ]
+}

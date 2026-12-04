@@ -1,0 +1,69 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/AccessTree.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "sensor_msgs/msg/Image.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "This action gives direct access to the NxLib JSON tree. It is meant to be used" "\n"
+      "only when the functionality that is provided by the rest of this package is" "\n"
+      "not enough for your use case." "\n"
+      "" "\n"
+      "The action takes the path to a tree item. It then modifies the item according" "\n"
+      "to the other parameters that are given in the action goal. The default values" "\n"
+      "do not change anything." "\n"
+      "Once all modifications are done, it extracts the current value of the item and" "\n"
+      "returns it in the action's result." "\n"
+      "" "\n"
+      "Note: Be careful when accessing the tree directly. Other actions overwrite" "\n"
+      "      the camera's whole parameter tree when they switch between different" "\n"
+      "      parameter sets.")
+    struct AccessTree_Goal {
+      @verbatim (language="comment", text=
+        "A parameter set that gets loaded before accessing the tree. When the action" "\n"
+        "writes to the JSON tree, the changes will also be saved into this parameter" "\n"
+        "set.")
+      string parameter_set;
+
+      @verbatim (language="comment", text=
+        "The path to the JSON tree item.")
+      string path;
+
+      @verbatim (language="comment", text=
+        "If this flag is set, the item will be removed from the tree.")
+      boolean erase;
+
+      @verbatim (language="comment", text=
+        "If this flag is set, the item will be set to null.")
+      boolean set_null;
+
+      @verbatim (language="comment", text=
+        "Set the content of the tree item to the JSON value specified by this string" "\n"
+        "(only if the string is not empty).")
+      string json_value;
+    };
+    struct AccessTree_Result {
+      @verbatim (language="comment", text=
+        "True if the tree item exists.")
+      boolean exists;
+
+      @verbatim (language="comment", text=
+        "The value of the tree item as a JSON string (only if it exists).")
+      string json_value;
+
+      @verbatim (language="comment", text=
+        "The binary data in the tree item (only if it exists and if it is binary).")
+      sensor_msgs::msg::Image binary_data;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occured while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct AccessTree_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

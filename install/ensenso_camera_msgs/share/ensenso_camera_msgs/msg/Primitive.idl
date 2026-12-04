@@ -1,0 +1,72 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from ensenso_camera_msgs/msg/Primitive.msg
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Point32.idl"
+
+module ensenso_camera_msgs {
+  module msg {
+    module Primitive_Constants {
+      @verbatim (language="comment", text=
+        "Constant types of primitives")
+      const string SPHERE = "Sphere";
+      const string CYLINDER = "Cylinder";
+      const string PLANE = "Plane";
+    };
+    struct Primitive {
+      string type;
+
+      @verbatim (language="comment", text=
+        "Depending of the type, different parameters are going to be used." "\n"
+        "all types")
+      geometry_msgs::msg::Point32 center;
+
+      @verbatim (language="comment", text=
+        "type = type_plane")
+      geometry_msgs::msg::Point32 normal;
+
+      @verbatim (language="comment", text=
+        "type = type_plane")
+      sequence<geometry_msgs::msg::Point32> axes;
+
+      @verbatim (language="comment", text=
+        "type = type_cylinder")
+      geometry_msgs::msg::Point32 axis;
+
+      @verbatim (language="comment", text=
+        "type = type_sphere or type = type_cylinder")
+      double radius;
+
+      @verbatim (language="comment", text=
+        "Primitive parameters" "\n"
+        "Input Parameters" "\n"
+        "If given, these two following parameters will overwrite the global inlier_fraction and inlier_threshold." "\n"
+        "estimated inlier fraction of the primitive to be found")
+      double inlier_fraction_in;
+
+      double inlier_threshold;
+
+      @verbatim (language="comment", text=
+        "Defines the Radius of the Sphere or Cylinder primitive")
+      double min_radius;
+
+      double max_radius;
+
+      @verbatim (language="comment", text=
+        "Specifies how much primitives with the same parameters defined should be fitted. Defaults to one.")
+      int32 count;
+
+      @verbatim (language="comment", text=
+        "Result Parameters")
+      double score;
+
+      int32 ransac_iterations;
+
+      int32 inlier_count;
+
+      @verbatim (language="comment", text=
+        "inlier fraction of the found primitive")
+      double inlier_fraction_out;
+    };
+  };
+};

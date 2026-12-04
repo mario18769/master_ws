@@ -1,3 +1,10 @@
+from robot_interfaces.action._joint_positions import JointPositions  # noqa: F401
+from robot_interfaces.action._joint_positions import JointPositions_GetResult_Event  # noqa: F401
+from robot_interfaces.action._joint_positions import JointPositions_GetResult_Request  # noqa: F401
+from robot_interfaces.action._joint_positions import JointPositions_GetResult_Response  # noqa: F401
+from robot_interfaces.action._joint_positions import JointPositions_SendGoal_Event  # noqa: F401
+from robot_interfaces.action._joint_positions import JointPositions_SendGoal_Request  # noqa: F401
+from robot_interfaces.action._joint_positions import JointPositions_SendGoal_Response  # noqa: F401
 from robot_interfaces.action._mtc_action import MtcAction  # noqa: F401
 from robot_interfaces.action._mtc_action import MtcAction_GetResult_Event  # noqa: F401
 from robot_interfaces.action._mtc_action import MtcAction_GetResult_Request  # noqa: F401

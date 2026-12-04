@@ -1,0 +1,43 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/ExecuteCommand.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "This action allows you to directly execute a command in the NxLib. It is meant" "\n"
+      "to be used only when the functionality that is provided by the rest of this" "\n"
+      "package is not enough for your use case." "\n"
+      "" "\n"
+      "Note: Be careful when accessing the tree directly. Other actions overwrite" "\n"
+      "      the camera's whole parameter tree when they switch between different" "\n"
+      "      parameter sets.")
+    struct ExecuteCommand_Goal {
+      @verbatim (language="comment", text=
+        "A parameter set that gets loaded before executing the command.")
+      string parameter_set;
+
+      @verbatim (language="comment", text=
+        "The name of the NxLib command to execute.")
+      string command;
+
+      @verbatim (language="comment", text=
+        "The command parameters as a JSON string.")
+      string parameters;
+    };
+    struct ExecuteCommand_Result {
+      @verbatim (language="comment", text=
+        "The command result as a JSON string.")
+      string result;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occured while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct ExecuteCommand_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

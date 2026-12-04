@@ -1,0 +1,102 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/RequestData.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "sensor_msgs/msg/CameraInfo.idl"
+#include "sensor_msgs/msg/Image.idl"
+#include "sensor_msgs/msg/PointCloud2.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "The parameter set that is used for capturing the image for this data set.")
+    struct RequestData_Goal {
+      string parameter_set;
+
+      @verbatim (language="comment", text=
+        "Enable these flags for every type of data that you want to request from the" "\n"
+        "camera. If none of the flags is given, the point cloud flag is automatically" "\n"
+        "set. Note that the data is published by default and not included in the result" "\n"
+        "of this action (see below).")
+      boolean request_raw_images;
+
+      boolean request_rectified_images;
+
+      boolean request_disparity_map;
+
+      boolean request_depth_image;
+
+      boolean request_point_cloud;
+
+      boolean request_normals;
+
+      @verbatim (language="comment", text=
+        "When this flag is enabled, the requested data will be published on the" "\n"
+        "corresponding topics (see the documentation of the camera node)." "\n"
+        "Automatically enabled, when publish_results and include_results_in_response" "\n"
+        "are both not given.")
+      boolean publish_results;
+
+      @verbatim (language="comment", text=
+        "When this flag is enabled, the resulting data will be included in the result" "\n"
+        "of this action (see below).")
+      boolean include_results_in_response;
+
+      @verbatim (language="comment", text=
+        "When this flag is enabled, the tf transformation between camera and target" "\n"
+        "frame will not be updated from the tf server, but fetched from a cache. This" "\n"
+        "can be used to save some time when the camera and the target frame did not" "\n"
+        "move since the last data request.")
+      boolean use_cached_transformation;
+    };
+    struct RequestData_Result {
+      @verbatim (language="comment", text=
+        "The resulting point cloud. Also contains the normals when they are requested.")
+      sensor_msgs::msg::PointCloud2 point_cloud;
+
+      @verbatim (language="comment", text=
+        "The disparity map as it is represented in the NxLib.")
+      sensor_msgs::msg::Image disparity_map;
+
+      sensor_msgs::msg::CameraInfo disparity_map_info;
+
+      @verbatim (language="comment", text=
+        "The rectified depth image.")
+      sensor_msgs::msg::Image depth_image;
+
+      sensor_msgs::msg::CameraInfo depth_image_info;
+
+      @verbatim (language="comment", text=
+        "The raw images of the left and right camera respectively. A single image if" "\n"
+        "FlexView is disabled.")
+      sequence<sensor_msgs::msg::Image> left_raw_images;
+
+      sequence<sensor_msgs::msg::Image> right_raw_images;
+
+      sensor_msgs::msg::CameraInfo left_camera_info;
+
+      sensor_msgs::msg::CameraInfo right_camera_info;
+
+      @verbatim (language="comment", text=
+        "The rectified images of the left and right camera respectively. A single image" "\n"
+        "if FlexView is disabled.")
+      sequence<sensor_msgs::msg::Image> left_rectified_images;
+
+      sequence<sensor_msgs::msg::Image> right_rectified_images;
+
+      sensor_msgs::msg::CameraInfo left_rectified_camera_info;
+
+      sensor_msgs::msg::CameraInfo right_rectified_camera_info;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occurred while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct RequestData_Feedback {
+      @verbatim (language="comment", text=
+        "Set to true as soon as the images were captured.")
+      boolean images_acquired;
+    };
+  };
+};

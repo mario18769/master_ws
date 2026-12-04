@@ -1,0 +1,63 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/FitPrimitive.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "ensenso_camera_msgs/msg/Primitive.idl"
+#include "ensenso_camera_msgs/msg/RegionOfInterest.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "In order to use this action, request_data action with atleast request_point_cloud=true or" "\n"
+      "request_normals=true must called beforehand")
+    struct FitPrimitive_Goal {
+      @verbatim (language="comment", text=
+        "Array of primitives to fit.")
+      sequence<ensenso_camera_msgs::msg::Primitive> primitives;
+
+      @verbatim (language="comment", text=
+        "Specifies a scale factor between 0 and 1 by which the point clouds are downsampled before running the primitive search.")
+      float scaling;
+
+      @verbatim (language="comment", text=
+        "Specifies the tolerated failure probability for the RANSAC procedure.")
+      double failure_probability;
+
+      @verbatim (language="comment", text=
+        "Defines the ratio between inliers regarding to outliers. If inlier_fraction is given within primitives_to_fit, this parameter" "\n"
+        "will be ignored.")
+      double inlier_fraction;
+
+      @verbatim (language="comment", text=
+        "Specifies the distance for an inlier for the RANSAC procedure. If inlier_threshold is given within primitives_to_fit, this parameter" "\n"
+        "will be ignored.")
+      double inlier_threshold;
+
+      @verbatim (language="comment", text=
+        "Optional. Specifies the number of iterations to be taken by the RANSAC algorithm." "\n"
+        "If the number of iterations is specified directly the inlier_fraction and failure_probability parameters will be ignored.")
+      int32 ransac_iterations;
+
+      @verbatim (language="comment", text=
+        "Optional. Bounding box, in which the primitives are searched.")
+      ensenso_camera_msgs::msg::RegionOfInterest region_of_interest;
+
+      @verbatim (language="comment", text=
+        "Optional. Specifies the radius of the window in which normals will be computed. A setting of 7 will use 7 pixels in each direction around a point to compute its normal.")
+      int32 normal_radius;
+    };
+    struct FitPrimitive_Result {
+      @verbatim (language="comment", text=
+        "Found Primitives in the point cloud")
+      sequence<ensenso_camera_msgs::msg::Primitive> primitives;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occured while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct FitPrimitive_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

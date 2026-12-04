@@ -77,10 +77,15 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
   /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__traits.hpp \
   /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__type_support.hpp \
   /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/get_solution.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__builder.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__struct.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__traits.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__type_support.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__builder.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__struct.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__traits.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__type_support.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/joint_positions.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/mtc_action.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detach_msg.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/detach_msg__builder.hpp \
@@ -91,8 +96,13 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__struct.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__traits.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__type_support.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__builder.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__struct.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__traits.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__type_support.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/object_pose.hpp \
   /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp \
+  /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/waypoints_angle.hpp \
   /opt/ros/jazzy/include/action_msgs/action_msgs/msg/detail/goal_info__builder.hpp \
   /opt/ros/jazzy/include/action_msgs/action_msgs/msg/detail/goal_info__functions.h \
   /opt/ros/jazzy/include/action_msgs/action_msgs/msg/detail/goal_info__struct.h \
@@ -1920,8 +1930,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /usr/include/eigen3/Eigen/src/misc/Image.h:
 
-/usr/include/eigen3/Eigen/src/StlSupport/details.h:
-
 /usr/include/eigen3/Eigen/src/StlSupport/StdVector.h:
 
 /usr/include/eigen3/Eigen/src/QR/HouseholderQR.h:
@@ -2212,10 +2220,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /usr/include/c++/13/ios:
 
-/usr/include/c++/13/pstl/pstl_config.h:
-
-/usr/include/c++/13/iomanip:
-
 /usr/include/c++/13/initializer_list:
 
 /usr/include/c++/13/functional:
@@ -2454,13 +2458,19 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /usr/include/c++/13/backward/auto_ptr.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__traits.hpp:
+/usr/include/c++/13/array:
 
-/opt/ros/jazzy/include/visualization_msgs/visualization_msgs/msg/detail/marker_array__type_support.hpp:
+/usr/include/boost/utility/enable_if.hpp:
 
-/opt/ros/jazzy/include/class_loader/class_loader/class_loader_core.hpp:
+/usr/include/boost/type_traits/remove_reference.hpp:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter_event.hpp:
+/usr/include/boost/type_traits/remove_extent.hpp:
+
+/usr/include/boost/type_traits/remove_cv.hpp:
+
+/usr/include/boost/type_traits/remove_bounds.hpp:
+
+/usr/include/boost/type_traits/make_unsigned.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/list_parameters_result.hpp:
 
@@ -2499,8 +2509,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/rcl_action/rcl_action/types.h:
 
 /opt/ros/jazzy/include/rcl_action/rcl_action/action_server.h:
-
-/opt/ros/jazzy/include/tf2_msgs/tf2_msgs/srv/detail/frame_graph__struct.hpp:
 
 /opt/ros/jazzy/include/rcl/rcl/wait.h:
 
@@ -2636,8 +2644,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/joint_limits.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/ros_message_intra_process_buffer.hpp:
-
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/set_parameters_atomically.hpp:
 
 /opt/ros/jazzy/include/tf2/tf2/impl/convert.hpp:
@@ -2655,8 +2661,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/planning_scene_world__traits.hpp:
 
 /opt/ros/jazzy/include/pluginlib/pluginlib/class_loader_base.hpp:
-
-/usr/include/c++/13/array:
 
 /opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/planning_scene_interface/planning_scene_interface.h:
 
@@ -2738,6 +2742,8 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/joint_limits__builder.hpp:
 
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/joint_positions.hpp:
+
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/joint_constraint__traits.hpp:
 
 /opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/collector/generate_statistics_message.hpp:
@@ -2749,10 +2755,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /usr/include/boost/type_traits/add_reference.hpp:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/collision_object__builder.hpp:
-
-/usr/include/eigen3/Eigen/src/Core/products/SelfadjointProduct.h:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter_descriptor.hpp:
 
 /opt/ros/jazzy/include/rcl/rcl/init.h:
 
@@ -2810,6 +2812,8 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /usr/include/boost/type_traits/is_integral.hpp:
 
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__builder.hpp:
+
 /opt/ros/jazzy/include/moveit_core/moveit/robot_trajectory/robot_trajectory.hpp:
 
 /opt/ros/jazzy/include/rcl/rcl/event.h:
@@ -2858,6 +2862,8 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/action_msgs/action_msgs/msg/detail/goal_status__traits.hpp:
 
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__builder.hpp:
+
 /usr/include/c++/13/bits/stl_vector.h:
 
 /opt/ros/jazzy/include/urdfdom_headers/urdf_exception/exception.h:
@@ -2875,8 +2881,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/planning_scene__struct.hpp:
 
 /opt/ros/jazzy/include/tf2_ros/tf2_ros/async_buffer_interface.hpp:
-
-/usr/include/boost/type_traits/remove_reference.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/duration.hpp:
 
@@ -2897,6 +2901,10 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/trajectory_constraints__traits.hpp:
 
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/rosidl_generator_c__visibility_control.h:
+
+/usr/include/boost/type_traits/is_volatile.hpp:
+
+/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/transition__type_support.hpp:
 
 /usr/include/boost/config/user.hpp:
 
@@ -2928,14 +2936,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/constants.hpp:
 
-/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/move_it_error_codes__struct.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/set_parameters_result.hpp:
-
-/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/mtc_action.hpp:
-
-/opt/ros/jazzy/include/rclcpp_action/rclcpp_action/client.hpp:
-
 /opt/ros/jazzy/include/moveit_core/moveit/kinematics_base/kinematics_base.hpp:
 
 /opt/ros/jazzy/include/rmw/rmw/discovery_options.h:
@@ -2954,6 +2954,10 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/twist_stamped.hpp:
 
+/opt/ros/jazzy/include/tf2_msgs/tf2_msgs/srv/detail/frame_graph__struct.hpp:
+
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__type_support.hpp:
+
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/transform_stamped.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/errno.h:
@@ -2962,25 +2966,51 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /usr/include/assert.h:
 
-/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/planning_scene_interface/planning_scene_interface.hpp:
+/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
 
-/usr/include/eigen3/Eigen/src/plugins/ArrayCwiseUnaryOps.h:
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/transform.hpp:
 
-/usr/include/boost/type_traits/is_array.hpp:
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
 
-/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/object_color__traits.hpp:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/list_parameters__traits.hpp:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters__traits.hpp:
+/opt/ros/jazzy/include/rcl/rcl/event_callback.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__builder.hpp:
+/opt/ros/jazzy/include/rclcpp/rclcpp/executors/executor_entities_collector.hpp:
 
-/opt/ros/jazzy/include/action_msgs/action_msgs/msg/goal_status_array.hpp:
+/opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/detail/statistic_data_point__struct.hpp:
 
-/usr/include/eigen3/Eigen/src/Core/products/TriangularSolverMatrix.h:
+/opt/ros/jazzy/include/tf2_msgs/tf2_msgs/msg/detail/tf_message__builder.hpp:
 
-/opt/ros/jazzy/include/ament_index_cpp/ament_index_cpp/get_resource.hpp:
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_with_covariance_stamped.hpp:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon_stamped__traits.hpp:
+/usr/include/c++/13/bitset:
+
+/home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__builder.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_wait_set_mask.hpp:
+
+/opt/ros/jazzy/include/moveit_core/moveit/planning_interface/planning_request.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/buffers/buffer_implementation_base.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_with_covariance.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_stamped.hpp:
+
+/opt/ros/jazzy/include/pluginlib/pluginlib/class_desc.hpp:
+
+/usr/include/fmt/core.h:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__struct.hpp:
+
+/opt/ros/jazzy/include/rclcpp_lifecycle/rclcpp_lifecycle/node_interfaces/lifecycle_node_interface.hpp:
+
+/usr/include/eigen3/Eigen/src/Core/arch/Default/Half.h:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_type__type_support.hpp:
 
@@ -2995,18 +3025,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /usr/include/c++/13/bits/locale_conv.h:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/cartesian_point__traits.hpp:
-
-/usr/include/c++/13/stop_token:
-
-/opt/ros/jazzy/include/action_msgs/action_msgs/srv/detail/cancel_goal__functions.h:
-
-/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/transition__traits.hpp:
-
-/usr/include/c++/13/bits/uses_allocator.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_waitables_interface.hpp:
-
-/opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/dynamic_message_type_support_struct.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/siginfo_t.h:
 
@@ -3048,6 +3066,26 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/rcutils/rcutils/types.h:
 
+/usr/include/c++/13/stop_token:
+
+/opt/ros/jazzy/include/action_msgs/action_msgs/srv/detail/cancel_goal__functions.h:
+
+/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/transition__traits.hpp:
+
+/usr/include/c++/13/bits/uses_allocator.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_waitables_interface.hpp:
+
+/opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/dynamic_message_type_support_struct.h:
+
+/usr/include/c++/13/pstl/pstl_config.h:
+
+/usr/include/c++/13/iomanip:
+
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__traits.hpp:
+
+/opt/ros/jazzy/include/rmw/rmw/qos_policy_kind.h:
+
 /opt/ros/jazzy/include/octomap_msgs/octomap_msgs/msg/detail/octomap_with_pose__builder.hpp:
 
 /opt/ros/jazzy/include/moveit_ros_planning/moveit/planning_pipeline_interfaces/stopping_criterion_functions.hpp:
@@ -3059,6 +3097,18 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__traits.hpp:
 
 /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/detach_msg__type_support.hpp:
+
+/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/orientation_constraint__traits.hpp:
+
+/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/robot_trajectory__traits.hpp:
+
+/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/point_stamped.hpp:
+
+/opt/ros/jazzy/include/moveit_core/moveit/planning_interface/planning_response.hpp:
+
+/opt/ros/jazzy/include/rcl/rcl/time.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__type_support.hpp:
 
@@ -3088,10 +3138,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/message_info.hpp:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/list_parameters__traits.hpp:
-
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
 
 /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/mtc_action__builder.hpp:
@@ -3105,14 +3151,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base_interface.hpp:
 
 /opt/ros/jazzy/include/action_msgs/action_msgs/srv/detail/cancel_goal__traits.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_with_covariance_stamped.hpp:
-
-/usr/include/c++/13/bitset:
-
-/home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_statistics__builder.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/subscription_wait_set_mask.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/twist.hpp:
 
@@ -3190,6 +3228,16 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__type_support.hpp:
 
+/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/planning_scene_interface/planning_scene_interface.hpp:
+
+/usr/include/eigen3/Eigen/src/plugins/ArrayCwiseUnaryOps.h:
+
+/usr/include/boost/type_traits/is_array.hpp:
+
+/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/object_color__traits.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/set_parameters__traits.hpp:
+
 /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/trajectory_execution_info__builder.hpp:
 
 /opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/sequence_bound.h:
@@ -3210,6 +3258,12 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/vector3__traits.hpp:
 
+/usr/include/eigen3/Eigen/src/StlSupport/details.h:
+
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__traits.hpp:
+
+/home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/passthrough.h:
+
 /home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/modify_planning_scene.h:
 
 /opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/topic_statistics_collector.hpp:
@@ -3219,8 +3273,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/motion_plan_response__builder.hpp:
 
 /home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/limit_solutions.h:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_stamped.hpp:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/motion_plan_detailed_response__struct.hpp:
 
@@ -3235,10 +3287,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/fixed_state.h:
 
 /usr/include/boost/config/platform/linux.hpp:
-
-/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/robot_trajectory__traits.hpp:
-
-/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/orientation_constraint__traits.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h:
 
@@ -3257,14 +3305,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/rsl/rsl/static_string.hpp:
 
 /opt/ros/jazzy/include/action_msgs/action_msgs/msg/goal_status.hpp:
-
-/opt/ros/jazzy/include/rcl/rcl/event_callback.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/executors/executor_entities_collector.hpp:
-
-/opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/detail/statistic_data_point__struct.hpp:
-
-/opt/ros/jazzy/include/tf2_msgs/tf2_msgs/msg/detail/tf_message__builder.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/velocity_stamped.hpp:
 
@@ -3310,12 +3350,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/action_msgs/action_msgs/msg/detail/goal_info__traits.hpp:
 
-/opt/ros/jazzy/include/std_msgs/std_msgs/msg/color_rgba.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/wrench__struct.hpp:
-
-/home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/connect.h:
-
 /usr/include/eigen3/Eigen/src/SVD/JacobiSVD.h:
 
 /home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/properties.h:
@@ -3336,41 +3370,21 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/tf2/tf2/convert.hpp:
 
-/opt/ros/jazzy/include/moveit_core/moveit/planning_interface/planning_request.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/any_service_callback.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/buffers/buffer_implementation_base.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose_with_covariance.hpp:
-
 /opt/ros/jazzy/include/rsl/rsl/static_vector.hpp:
 
 /opt/ros/jazzy/include/action_msgs/action_msgs/msg/detail/goal_status_array__functions.h:
 
-/home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/passthrough.h:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__builder.hpp:
 
-/usr/include/eigen3/Eigen/src/plugins/ReshapedMethods.h:
+/usr/include/x86_64-linux-gnu/gnu/stubs.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__struct.hpp:
+/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/accel__traits.hpp:
+/usr/include/c++/13/bits/stl_queue.h:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/visibility_control.hpp:
+/opt/ros/jazzy/include/visualization_msgs/visualization_msgs/msg/detail/marker_array__traits.hpp:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/point32__struct.hpp:
-
-/usr/include/eigen3/Eigen/Householder:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/generic_client.hpp:
-
-/opt/ros/jazzy/include/moveit_core/moveit/robot_model/floating_joint_model.hpp:
-
-/usr/include/c++/13/iostream:
-
-/usr/include/c++/13/bits/hash_bytes.h:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__struct.hpp:
+/usr/include/boost/config/no_tr1/cmath.hpp:
 
 /usr/include/c++/13/bits/char_traits.h:
 
@@ -3421,6 +3435,8 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/cost_queue.h:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/move_it_error_codes.hpp:
+
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__struct.hpp:
 
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/transition.hpp:
 
@@ -3492,10 +3508,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/constraints__struct.hpp:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__struct.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__struct.hpp:
-
 /opt/ros/jazzy/include/rcutils/rcutils/types/char_array.h:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/motion_plan_response__type_support.hpp:
@@ -3509,6 +3521,28 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/quaternion_stamped.hpp:
 
 /home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/container.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/visibility_control.hpp:
+
+/usr/include/eigen3/Eigen/src/plugins/ReshapedMethods.h:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__struct.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/accel__traits.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/point32__struct.hpp:
+
+/usr/include/eigen3/Eigen/Householder:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/generic_client.hpp:
+
+/opt/ros/jazzy/include/moveit_core/moveit/robot_model/floating_joint_model.hpp:
+
+/usr/include/c++/13/iostream:
+
+/usr/include/c++/13/bits/hash_bytes.h:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__struct.hpp:
 
 /opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/action_type_support_struct.h:
 
@@ -3558,11 +3592,11 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__traits.hpp:
 
-/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/planning_scene__type_support.hpp:
-
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/transform__builder.hpp:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/bounding_volume__traits.hpp:
+
+/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/planning_scene__type_support.hpp:
 
 /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/srv/detail/get_solution__traits.hpp:
 
@@ -3596,13 +3630,15 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_graph_interface.hpp:
 
-/opt/ros/jazzy/include/moveit_core/moveit/planning_interface/planning_response.hpp:
+/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
 
-/opt/ros/jazzy/include/rcl/rcl/time.h:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter__type_support.hpp:
 
-/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.hpp:
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/polygon_stamped.hpp:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/point_stamped.hpp:
+/home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_trajectory__traits.hpp:
+
+/opt/ros/jazzy/include/tracetools/tracetools/config.h:
 
 /usr/include/c++/13/bits/regex_executor.h:
 
@@ -3654,15 +3690,13 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/stage_description__traits.hpp:
 
-/opt/ros/jazzy/include/parameter_traits/parameter_traits/parameter_traits.hpp:
-
-/usr/include/c++/13/ext/string_conversions.h:
-
-/usr/include/boost/type_traits/is_same.hpp:
-
 /opt/ros/jazzy/include/action_msgs/action_msgs/msg/detail/goal_status_array__builder.hpp:
 
 /opt/ros/jazzy/include/geometric_shapes/geometric_shapes/bodies.h:
+
+/usr/include/boost/version.hpp:
+
+/home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/move_relative.h:
 
 /usr/include/c++/13/tr1/riemann_zeta.tcc:
 
@@ -3673,6 +3707,18 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__builder.hpp:
 
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__builder.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/environments.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/loaned_message.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon__struct.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/twist__struct.hpp:
+
+/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/robot_state__builder.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/accel__type_support.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/wrench_stamped__builder.hpp:
 
@@ -3687,6 +3733,20 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/moving_average_statistics/moving_average.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/quaternion.hpp:
+
+/opt/ros/jazzy/include/parameter_traits/parameter_traits/parameter_traits.hpp:
+
+/usr/include/c++/13/ext/string_conversions.h:
+
+/usr/include/boost/type_traits/is_same.hpp:
+
+/opt/ros/jazzy/include/action_msgs/action_msgs/msg/goal_status_array.hpp:
+
+/usr/include/eigen3/Eigen/src/Core/products/TriangularSolverMatrix.h:
+
+/opt/ros/jazzy/include/ament_index_cpp/ament_index_cpp/get_resource.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon_stamped__traits.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter.hpp:
 
@@ -3735,18 +3795,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:
 
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.h:
-
-/opt/ros/jazzy/include/pluginlib/pluginlib/class_desc.hpp:
-
-/usr/include/fmt/core.h:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__struct.hpp:
-
-/opt/ros/jazzy/include/rclcpp_lifecycle/rclcpp_lifecycle/node_interfaces/lifecycle_node_interface.hpp:
-
-/usr/include/eigen3/Eigen/src/Core/arch/Default/Half.h:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/pose.hpp:
 
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.hpp:
 
@@ -3868,15 +3916,13 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/transform_stamped__builder.hpp:
 
-/usr/include/c++/13/bits/stl_tempbuf.h:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_event__traits.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp:
-
 /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/task_description__type_support.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_event__builder.hpp:
+
+/usr/include/c++/13/algorithm:
+
+/opt/ros/jazzy/include/octomap_msgs/octomap_msgs/msg/detail/octomap__struct.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/point__type_support.hpp:
 
@@ -3896,10 +3942,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose__builder.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter__type_support.hpp:
-
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose__traits.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/waitflags.h:
@@ -3911,6 +3953,12 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/solution_info__struct.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose__type_support.hpp:
+
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__builder.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/velocity_stamped__struct.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__traits.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_event__struct.hpp:
 
@@ -3972,19 +4020,11 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/transform_stamped__struct.hpp:
 
+/opt/ros/jazzy/include/rclcpp/rclcpp/parameter_event_handler.hpp:
+
+/opt/ros/jazzy/include/rcl/rcl/rcl.h:
+
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/transform_stamped__type_support.hpp:
-
-/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/robot_state__builder.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/accel__type_support.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/environments.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/loaned_message.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/polygon__struct.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/twist__struct.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/twist_stamped__builder.hpp:
 
@@ -4036,17 +4076,11 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/tf2_msgs/tf2_msgs/msg/detail/tf_message__type_support.hpp:
 
-/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/object_pose__builder.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose_stamped__traits.hpp:
-
-/opt/ros/jazzy/include/rcl/rcl/rcl.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/parameter_event_handler.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/velocity_stamped__struct.hpp:
-
 /opt/ros/jazzy/include/action_msgs/action_msgs/msg/goal_info.h:
+
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__struct.hpp:
+
+/opt/ros/jazzy/include/class_loader/class_loader/class_loader_core.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/wait_set_policies/sequential_synchronization.hpp:
 
@@ -4058,19 +4092,47 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/point32.hpp:
 
-/home/mario/master_ws/install/moveit_task_constructor_msgs/include/moveit_task_constructor_msgs/moveit_task_constructor_msgs/msg/detail/sub_trajectory__traits.hpp:
+/usr/include/eigen3/Eigen/src/Core/products/SelfadjointProduct.h:
 
-/opt/ros/jazzy/include/tracetools/tracetools/config.h:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter_descriptor.hpp:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/polygon_stamped.hpp:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter_event.hpp:
 
-/opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/type_source__struct.h:
+/usr/include/c++/13/bits/stl_tempbuf.h:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_event__traits.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp:
+
+/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/move_it_error_codes__struct.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/set_parameters_result.hpp:
+
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/mtc_action.hpp:
+
+/opt/ros/jazzy/include/rclcpp_action/rclcpp_action/client.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/wrench__struct.hpp:
+
+/home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/connect.h:
+
+/opt/ros/jazzy/include/std_msgs/std_msgs/msg/color_rgba.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__builder.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__struct.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__struct.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/ros_message_intra_process_buffer.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__traits.hpp:
 
 /usr/include/boost/container_hash/hash_fwd.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
+/opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/type_source__struct.h:
 
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/transform.hpp:
+/opt/ros/jazzy/include/visualization_msgs/visualization_msgs/msg/detail/marker_array__type_support.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/dynamic_typesupport/dynamic_message_type.hpp:
 
@@ -4085,18 +4147,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/collision_object.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__traits.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__builder.hpp:
-
-/usr/include/x86_64-linux-gnu/gnu/stubs.h:
-
-/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
-
-/usr/include/c++/13/bits/stl_queue.h:
-
-/opt/ros/jazzy/include/visualization_msgs/visualization_msgs/msg/detail/marker_array__traits.hpp:
-
-/usr/include/boost/config/no_tr1/cmath.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__traits.hpp:
 
@@ -4228,6 +4278,8 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/visualization_msgs/visualization_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
 
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__type_support.hpp:
+
 /opt/ros/jazzy/include/rclcpp/rclcpp/exceptions.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/exceptions/exceptions.hpp:
@@ -4237,10 +4289,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/rclcpp/rclcpp/executors.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/executors/events_cbg_executor/events_cbg_executor.hpp:
-
-/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/transition__type_support.hpp:
-
-/usr/include/boost/type_traits/is_volatile.hpp:
 
 /opt/ros/jazzy/include/moveit_ros_planning/moveit_planning_pipeline_export.h:
 
@@ -4442,9 +4490,9 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/subscription_traits.hpp:
 
-/opt/ros/jazzy/include/action_msgs/action_msgs/srv/cancel_goal.h:
-
 /usr/include/boost/integer/integer_log2.hpp:
+
+/opt/ros/jazzy/include/action_msgs/action_msgs/srv/cancel_goal.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/timer.hpp:
 
@@ -4626,8 +4674,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /usr/include/boost/config/workaround.hpp:
 
-/opt/ros/jazzy/include/rmw/rmw/qos_policy_kind.h:
-
 /opt/ros/jazzy/include/rmw/rmw/ret_types.h:
 
 /opt/ros/jazzy/include/rmw/rmw/security_options.h:
@@ -4770,9 +4816,9 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/detail/metrics_message__type_support.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/subscription_intra_process_buffer.hpp:
-
 /usr/include/boost/random/detail/enable_warnings.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/experimental/subscription_intra_process_buffer.hpp:
 
 /opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/rosidl_generator_cpp__visibility_control.hpp:
 
@@ -4867,8 +4913,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/tf2_ros/tf2_ros/buffer.h:
 
 /opt/ros/jazzy/include/tf2_ros/tf2_ros/transform_listener.h:
-
-/usr/include/boost/type_traits/make_unsigned.hpp:
 
 /opt/ros/jazzy/include/moveit_core/moveit/kinematic_constraints/kinematic_constraint.hpp:
 
@@ -5064,8 +5108,6 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /usr/include/boost/type_traits/add_const.hpp:
 
-/usr/include/boost/utility/enable_if.hpp:
-
 /usr/lib/gcc/x86_64-linux-gnu/13/include/emmintrin.h:
 
 /usr/include/boost/any/bad_any_cast.hpp:
@@ -5092,6 +5134,8 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 
 /usr/include/c++/13/queue:
 
+/home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/waypoints_angle.hpp:
+
 /opt/ros/jazzy/include/rclcpp/rclcpp/create_generic_publisher.hpp:
 
 /usr/include/boost/type_traits/add_volatile.hpp:
@@ -5115,17 +5159,3 @@ CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o: /home/mario/master_ws/src/estun_co
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_descriptor__traits.hpp:
 
 /usr/include/boost/type_traits/is_rvalue_reference.hpp:
-
-/usr/include/boost/type_traits/remove_bounds.hpp:
-
-/usr/include/boost/type_traits/remove_cv.hpp:
-
-/usr/include/boost/type_traits/remove_extent.hpp:
-
-/home/mario/master_ws/install/moveit_task_constructor_core/include/moveit/task_constructor/stages/move_relative.h:
-
-/usr/include/boost/version.hpp:
-
-/opt/ros/jazzy/include/octomap_msgs/octomap_msgs/msg/detail/octomap__struct.hpp:
-
-/usr/include/c++/13/algorithm:

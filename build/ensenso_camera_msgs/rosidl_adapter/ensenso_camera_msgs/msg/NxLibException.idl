@@ -1,0 +1,21 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from ensenso_camera_msgs/msg/NxLibException.msg
+// generated code does not contain a copyright notice
+
+
+module ensenso_camera_msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "The error code of the exception. For a list of possible codes, see" "\n"
+      "https://www.ensenso.com/manual/index.html?api_return_codes.htm" "\n"
+      "In addition, we use the following error codes to indicate errors from" "\n"
+      "the ROS interface:" "\n"
+      "  100: Unknown exception" "\n"
+      "  101: tf exception")
+    struct NxLibException {
+      uint8 code;
+
+      string message;
+    };
+  };
+};

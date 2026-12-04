@@ -1,0 +1,66 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/LocatePatternMono.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/MonoCalibrationPattern.idl"
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "geometry_msgs/msg/PoseStamped.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "The parameter set that will be used for capturing the image before searching" "\n"
+      "for calibration patterns.")
+    struct LocatePatternMono_Goal {
+      string parameter_set;
+
+      @verbatim (language="comment", text=
+        "Optional. Takes multiple images and averages the position of the calibration" "\n"
+        "pattern. This allows a more precise estimation of the pose." "\n"
+        "Note: When there is more than one visible pattern, the averaging is not" "\n"
+        "supported by the NxLib. In that case, the capturing is canceled after the" "\n"
+        "first shot and the pose of all each pattern is estimated from this single" "\n"
+        "image.")
+      uint32 number_of_shots;
+
+      @verbatim (language="comment", text=
+        "The frame in which the pattern position is calculated. If this is empty, it" "\n"
+        "will be the same frame that is used for the point cloud.")
+      string target_frame;
+
+      @verbatim (language="comment", text=
+        "Publish the pattern pose as tf transformation from the target frame to the" "\n"
+        "frame given here. If this is empty, the pose will not be published on tf." "\n"
+        "Note: When there is more than one visible pattern, it is not clear which pose" "\n"
+        "should be published. In that case, the node will not publish any" "\n"
+        "transformation.")
+      string tf_frame;
+    };
+    struct LocatePatternMono_Result {
+      @verbatim (language="comment", text=
+        "True when we found a pattern in a mono camera image.")
+      boolean found_pattern;
+
+      @verbatim (language="comment", text=
+        "The frame in which the pattern poses are given.")
+      string frame;
+
+      @verbatim (language="comment", text=
+        "The estimated pattern poses.")
+      sequence<geometry_msgs::msg::PoseStamped> mono_pattern_poses;
+
+      @verbatim (language="comment", text=
+        "Information about the patterns taken from the mono camera.")
+      sequence<ensenso_camera_msgs::msg::MonoCalibrationPattern> mono_patterns;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occured while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct LocatePatternMono_Feedback {
+      @verbatim (language="comment", text=
+        "Set to true as soon as the images were captured.")
+      boolean images_acquired;
+    };
+  };
+};

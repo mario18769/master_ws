@@ -299,3 +299,88 @@ impl rosidl_runtime_rs::Message for ObjectMsg {
 }
 
 
+// Corresponds to robot_interfaces__msg__WaypointsAngle
+
+// This struct is not documented.
+#[allow(missing_docs)]
+
+#[cfg_attr(feature = "serde", derive(Deserialize, Serialize))]
+#[derive(Clone, Debug, PartialEq, PartialOrd)]
+pub struct WaypointsAngle {
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub joint_1: f64,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub joint_2: f64,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub joint_3: f64,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub joint_4: f64,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub joint_5: f64,
+
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub joint_6: f64,
+
+}
+
+
+
+impl Default for WaypointsAngle {
+  fn default() -> Self {
+    <Self as rosidl_runtime_rs::Message>::from_rmw_message(super::msg::rmw::WaypointsAngle::default())
+  }
+}
+
+impl rosidl_runtime_rs::Message for WaypointsAngle {
+  type RmwMsg = super::msg::rmw::WaypointsAngle;
+
+  fn into_rmw_message(msg_cow: std::borrow::Cow<'_, Self>) -> std::borrow::Cow<'_, Self::RmwMsg> {
+    match msg_cow {
+      std::borrow::Cow::Owned(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
+        joint_1: msg.joint_1,
+        joint_2: msg.joint_2,
+        joint_3: msg.joint_3,
+        joint_4: msg.joint_4,
+        joint_5: msg.joint_5,
+        joint_6: msg.joint_6,
+      }),
+      std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
+      joint_1: msg.joint_1,
+      joint_2: msg.joint_2,
+      joint_3: msg.joint_3,
+      joint_4: msg.joint_4,
+      joint_5: msg.joint_5,
+      joint_6: msg.joint_6,
+      })
+    }
+  }
+
+  fn from_rmw_message(msg: Self::RmwMsg) -> Self {
+    Self {
+      joint_1: msg.joint_1,
+      joint_2: msg.joint_2,
+      joint_3: msg.joint_3,
+      joint_4: msg.joint_4,
+      joint_5: msg.joint_5,
+      joint_6: msg.joint_6,
+    }
+  }
+}
+
+

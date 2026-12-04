@@ -1,0 +1,48 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/CalibrateWorkspace.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "geometry_msgs/msg/Pose.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "Calibrates the workspace by searching for a calibration pattern and updating" "\n"
+      "the camera link such that this pattern ends up in a specific pose.")
+    struct CalibrateWorkspace_Goal {
+      @verbatim (language="comment", text=
+        "The parameter set that is used to capture the image before searching for" "\n"
+        "calibration patterns.")
+      string parameter_set;
+
+      @verbatim (language="comment", text=
+        "Optional. Takes multiple images and averages the position of the calibration" "\n"
+        "pattern. This allows a more precise pose estimate.")
+      uint32 number_of_shots;
+
+      @verbatim (language="comment", text=
+        "The pose that the calibration pattern should have after the calibration" "\n"
+        "(in the target frame)." "\n"
+        "Will be set to the origin if it is not filled.")
+      geometry_msgs::msg::Pose defined_pattern_pose;
+
+      @verbatim (language="comment", text=
+        "If this flag is set, the resulting link will be written to the camera's EEPROM" "\n"
+        "and can be used after the camera is restarted.")
+      boolean write_calibration_to_eeprom;
+    };
+    struct CalibrateWorkspace_Result {
+      @verbatim (language="comment", text=
+        "Whether we found a pattern and could perform the calibration.")
+      boolean successful;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occured while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct CalibrateWorkspace_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

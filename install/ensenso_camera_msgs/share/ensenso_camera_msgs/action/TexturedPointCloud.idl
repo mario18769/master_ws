@@ -1,0 +1,58 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/TexturedPointCloud.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "sensor_msgs/msg/PointCloud2.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "The mono camera into which the point cloud data will be rendered (and colorized).")
+    struct TexturedPointCloud_Goal {
+      string mono_serial;
+
+      @verbatim (language="comment", text=
+        "Specifies which surfaces (seen by the cameras in serials) should be included in the point cloud." "\n"
+        "If the array is left empty, the point cloud of all opened stereo cameras within the same process" "\n"
+        "(nodelet manager) is used.")
+      sequence<string> serials;
+
+      @verbatim (language="comment", text=
+        "Defines the distance of the near clipping plane from the view point of the mono camera")
+      double near_plane;
+
+      @verbatim (language="comment", text=
+        "Defines the distance of the far clipping plane from the view point of the mono camera")
+      double far_plane;
+
+      @verbatim (language="comment", text=
+        "Defines, if OpenGL is to be used for rendering. Default is true.")
+      boolean use_opengl;
+
+      @verbatim (language="comment", text=
+        "When this flag is enabled, the requested data will be published on the" "\n"
+        "corresponding topics (see the documentation of the camera node)." "\n"
+        "Automatically enabled, when publish_results and include_results_in_response" "\n"
+        "are both not given.")
+      boolean publish_results;
+
+      @verbatim (language="comment", text=
+        "When this flag is enabled, the resulting data will be included in the result" "\n"
+        "of this action (see below).")
+      boolean include_results_in_response;
+    };
+    struct TexturedPointCloud_Result {
+      @verbatim (language="comment", text=
+        "The resulting colorized point cloud.")
+      sensor_msgs::msg::PointCloud2 point_cloud;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occurred while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct TexturedPointCloud_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

@@ -263,7 +263,7 @@ void PointCloudProcessor::getPointCloud(sensor_msgs::msg::PointCloud2 msg){
 
 std::vector<pcl::PointCloud<PointClNormal>::Ptr> PointCloudProcessor::clusterPointCloud(){
 
-  // pcl::visualization::PCLVisualizer visu_cluster("Cluster_Scene");
+  pcl::visualization::PCLVisualizer visu_cluster("Cluster_Scene");
 
   // Creating the KdTree object for the search method of the extraction
   pcl::search::KdTree<PointClNormal>::Ptr tree (new pcl::search::KdTree<PointClNormal>);
@@ -321,15 +321,15 @@ std::vector<pcl::PointCloud<PointClNormal>::Ptr> PointCloudProcessor::clusterPoi
 
       std::string visu_name = "clustered_cloud_" + std::to_string(j); 
 
-      // double r = 0.0, g = 0.0, b = 0.0;
+      double r = 0.0, g = 0.0, b = 0.0;
 
-      // if ((j % 2) == 0){r = 255.0; g = 0.0, b = 0.0;}
+      if ((j % 2) == 0){r = 255.0; g = 0.0, b = 0.0;}
 
-      // if ((j % 3) == 0){r = 0.0; g = 255.0, b = 0.0;}
+      if ((j % 3) == 0){r = 0.0; g = 255.0, b = 0.0;}
 
-      // else{r = 0.0; g = 0.0, b = 255.0;}
+      else{r = 0.0; g = 0.0, b = 255.0;}
 
-      // visu_cluster.addPointCloud (cluster_vec[j], ColorHandlerNormal (cluster_vec[j], r, g, b), visu_name);
+      visu_cluster.addPointCloud (cluster_vec[j], ColorHandlerNormal (cluster_vec[j], r, g, b), visu_name);
 
       //RCLCPP_INFO(this->get_logger(),"Add to Visu erfolgreich"); 
 
@@ -342,7 +342,7 @@ std::vector<pcl::PointCloud<PointClNormal>::Ptr> PointCloudProcessor::clusterPoi
 
   //RCLCPP_INFO(this->get_logger(),"Visu start"); 
   
-  // visu_cluster.spin();
+  visu_cluster.spin();
 
   return cluster_vec;
 }
@@ -436,7 +436,6 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
 
     //For Schleife zum bestimmen der Cylinder im Cluster-vector ----------------------------------------------------------------------------------------------
     
-    //
     int cluster_counter = 0;
 
       //Feedback für Action Client MasterNode

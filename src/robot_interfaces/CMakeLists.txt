@@ -18,7 +18,9 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/ObjectPose.msg"
   "msg/DetachMsg.msg"
   "action/MtcAction.action"
+  "action/JointPositions.action"
   "msg/ObjectMsg.msg"
+  "msg/WaypointsAngle.msg"
 )
 
 ament_export_dependencies(rosidl_default_runtime)

@@ -287,7 +287,7 @@
   <origin xyz="0.0 0.0 0.164" rpy="0 0 0"/>
   <parent link="base_link"/>
   <child link="arm_00_1"/>
-  <axis xyz="-0.0 0.0 1.0"/>
+  <axis xyz="0.0 0.0 -1.0"/>
   <limit effort="100000" velocity="1.0" lower="-3.14" upper="3.14" />
   <dynamics damping="1.0" friction="0.1"/>
 </joint>
@@ -296,7 +296,7 @@
   <origin xyz="0.232577 -0.181359 0.386" rpy="0 0 0"/>
   <parent link="arm_00_1"/>
   <child link="arm_01_1"/>
-  <axis xyz="0.014084 -0.999901 0.0"/>
+  <axis xyz="-0.014084 0.999901 0.0"/>
   <limit effort="100000" velocity="1.0" lower="-2.356" upper="1.570" />
   <dynamics damping="1.0" friction="0.1"/>
 </joint>
@@ -314,7 +314,7 @@
   <origin xyz="0.24548 0.178375 0.170046" rpy="0 0 0"/>
   <parent link="arm_02_1"/>
   <child link="arm_03_1"/>
-  <axis xyz="0.999901 0.014084 0.000187"/>
+  <axis xyz="-0.999901 -0.014084 -0.000187"/>
   <limit effort="100000" velocity="1.0" lower="-3.490" upper="3.490" />
   <dynamics damping="1.0" friction="0.1"/>
 </joint>
@@ -323,7 +323,7 @@
   <origin xyz="0.962031 0.075557 0.00018" rpy="0 0 0"/>
   <parent link="arm_03_1"/>
   <child link="arm_04_1"/>
-  <axis xyz="0.014084 -0.999901 0.0"/>
+  <axis xyz="-0.014084 0.999901 0.0"/>
   <limit effort="100000" velocity="1.0" lower="-2.268" upper="2.268" />
   <dynamics damping="1.0" friction="0.1"/>
 </joint>

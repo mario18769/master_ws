@@ -27,9 +27,6 @@ find_package(rclcpp_action REQUIRED)
 find_package(lifecycle_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 
-
-
-
 add_executable( master_node src/master_node.cpp ) 
 ament_target_dependencies(
   master_node 
@@ -70,6 +67,16 @@ ament_target_dependencies(
   rclcpp_action
 )
 
+add_executable(estun_tcp_driver src/estun_tcp_driver.cpp)
+ament_target_dependencies(
+  estun_tcp_driver 
+  moveit_task_constructor_core 
+  rclcpp 
+  robot_interfaces 
+  rclcpp_lifecycle
+  rclcpp_action
+)
+
 target_include_directories(mtc_estun PUBLIC
 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 $<INSTALL_INTERFACE:include>)
@@ -93,6 +100,10 @@ install(TARGETS master_node
 )
 
 install(TARGETS obstacle_planner
+  RUNTIME DESTINATION lib/${PROJECT_NAME}
+)
+
+install(TARGETS estun_tcp_driver
   RUNTIME DESTINATION lib/${PROJECT_NAME}
 )
 

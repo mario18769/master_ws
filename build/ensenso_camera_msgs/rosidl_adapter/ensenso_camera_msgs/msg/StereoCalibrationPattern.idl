@@ -1,0 +1,34 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from ensenso_camera_msgs/msg/StereoCalibrationPattern.msg
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/ImagePoint.idl"
+
+module ensenso_camera_msgs {
+  module msg {
+    struct StereoCalibrationPattern {
+      @verbatim (language="comment", text=
+        "The thickness of the pattern substrate in meters.")
+      double thickness;
+
+      @verbatim (language="comment", text=
+        "The distance between two grid points in meters.")
+      double grid_spacing;
+
+      @verbatim (language="comment", text=
+        "The grid size in x and y direction.")
+      int32 grid_size_x;
+
+      int32 grid_size_y;
+
+      @verbatim (language="comment", text=
+        "The patterns in the left and right image respectively." "\n"
+        "Note that these points are only provided when there is a single pattern in" "\n"
+        "both images. Otherwise we cannot tell which of the patterns belong together" "\n"
+        "without comparing them with the stereo model.")
+      sequence<ensenso_camera_msgs::msg::ImagePoint> left_points;
+
+      sequence<ensenso_camera_msgs::msg::ImagePoint> right_points;
+    };
+  };
+};

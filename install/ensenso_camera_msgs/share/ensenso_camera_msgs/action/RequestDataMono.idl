@@ -1,0 +1,65 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/RequestDataMono.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "sensor_msgs/msg/CameraInfo.idl"
+#include "sensor_msgs/msg/Image.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "The parameter set that is used for capturing the image for this data set.")
+    struct RequestDataMono_Goal {
+      string parameter_set;
+
+      @verbatim (language="comment", text=
+        "Enable these flags for every type of data that you want to receive from the camera." "\n"
+        "If none of the flags is given, the request_rectified_images flag is automatically set.")
+      boolean request_raw_images;
+
+      boolean request_rectified_images;
+
+      @verbatim (language="comment", text=
+        "When this flag is enabled, the requested data will be published on the" "\n"
+        "corresponding topics (see the documentation of the camera node)." "\n"
+        "Automatically enabled, when publish_results and include_results_in_response" "\n"
+        "are both not given.")
+      boolean publish_results;
+
+      @verbatim (language="comment", text=
+        "When this flag is enabled, the resulting data will be included in the result" "\n"
+        "of this action (see below).")
+      boolean include_results_in_response;
+
+      @verbatim (language="comment", text=
+        "When this flag is enabled, the tf transformation between camera and target" "\n"
+        "frame will not be updated from the tf server, but fetched from a cache. This" "\n"
+        "can be used to save some time when the camera and the target frame did not" "\n"
+        "move since the last data request.")
+      boolean use_cached_transformation;
+    };
+    struct RequestDataMono_Result {
+      @verbatim (language="comment", text=
+        "The raw images of the mono camera.")
+      sequence<sensor_msgs::msg::Image> raw_images;
+
+      sensor_msgs::msg::CameraInfo camera_info;
+
+      @verbatim (language="comment", text=
+        "The undistorted (rectified) images of the mono camera.")
+      sequence<sensor_msgs::msg::Image> rectified_images;
+
+      sensor_msgs::msg::CameraInfo rectified_camera_info;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occurred while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct RequestDataMono_Feedback {
+      @verbatim (language="comment", text=
+        "Set to true as soon as the images were captured.")
+      boolean images_acquired;
+    };
+  };
+};

@@ -431,6 +431,78 @@ robot_interfaces__rs/fast:
 	$(MAKE) $(MAKESILENT) -f /home/mario/master_ws/build/robot_interfaces/robot_interfaces__rs/CMakeFiles/robot_interfaces__rs.dir/build.make /home/mario/master_ws/build/robot_interfaces/robot_interfaces__rs/CMakeFiles/robot_interfaces__rs.dir/build
 .PHONY : robot_interfaces__rs/fast
 
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.o: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.o
+
+# target to build an object file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.o
+
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.i: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.i
+
+# target to preprocess a source file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.i
+
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.s: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.s
+
+# target to generate assembly for a file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.c.s
+
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.o: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.o
+
+# target to build an object file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.o
+
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.i: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.i
+
+# target to preprocess a source file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.i
+
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.s: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.s
+
+# target to generate assembly for a file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.c.s
+
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.o: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.o
+
+# target to build an object file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.o
+
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.i: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.i
+
+# target to preprocess a source file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.i
+
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.s: rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.s
+
+# target to generate assembly for a file
+rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.c.s
+
 rosidl_generator_c/robot_interfaces/action/detail/mtc_action__description.o: rosidl_generator_c/robot_interfaces/action/detail/mtc_action__description.c.o
 .PHONY : rosidl_generator_c/robot_interfaces/action/detail/mtc_action__description.o
 
@@ -719,6 +791,78 @@ rosidl_generator_c/robot_interfaces/msg/detail/object_pose__type_support.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/object_pose__type_support.c.s
 .PHONY : rosidl_generator_c/robot_interfaces/msg/detail/object_pose__type_support.c.s
 
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.o: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.o
+
+# target to build an object file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.o
+
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.i: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.i
+
+# target to preprocess a source file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.i
+
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.s: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.s
+
+# target to generate assembly for a file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.c.s
+
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.o: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.o
+
+# target to build an object file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.o
+
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.i: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.i
+
+# target to preprocess a source file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.i
+
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.s: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.s
+
+# target to generate assembly for a file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.c.s
+
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.o: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.o
+
+# target to build an object file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.o
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.o
+
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.i: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.i
+
+# target to preprocess a source file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.i
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.i
+
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.s: rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.s
+
+# target to generate assembly for a file
+rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.s
+.PHONY : rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.s
+
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.o: rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.c.o
 .PHONY : rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.o
 
@@ -790,6 +934,30 @@ rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_i
 rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces_s__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/robot_interfaces_s__rosidl_typesupport_introspection_c.dir/rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c.s
 .PHONY : rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c.s
+
+rosidl_generator_py/robot_interfaces/action/_joint_positions_s.o: rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.o
+.PHONY : rosidl_generator_py/robot_interfaces/action/_joint_positions_s.o
+
+# target to build an object file
+rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_py.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.o
+.PHONY : rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.o
+
+rosidl_generator_py/robot_interfaces/action/_joint_positions_s.i: rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.i
+.PHONY : rosidl_generator_py/robot_interfaces/action/_joint_positions_s.i
+
+# target to preprocess a source file
+rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_py.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.i
+.PHONY : rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.i
+
+rosidl_generator_py/robot_interfaces/action/_joint_positions_s.s: rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.s
+.PHONY : rosidl_generator_py/robot_interfaces/action/_joint_positions_s.s
+
+# target to generate assembly for a file
+rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_py.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.s
+.PHONY : rosidl_generator_py/robot_interfaces/action/_joint_positions_s.c.s
 
 rosidl_generator_py/robot_interfaces/action/_mtc_action_s.o: rosidl_generator_py/robot_interfaces/action/_mtc_action_s.c.o
 .PHONY : rosidl_generator_py/robot_interfaces/action/_mtc_action_s.o
@@ -887,6 +1055,54 @@ rosidl_generator_py/robot_interfaces/msg/_object_pose_s.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_py.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_object_pose_s.c.s
 .PHONY : rosidl_generator_py/robot_interfaces/msg/_object_pose_s.c.s
 
+rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.o: rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.o
+.PHONY : rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.o
+
+# target to build an object file
+rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_py.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.o
+.PHONY : rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.o
+
+rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.i: rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.i
+.PHONY : rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.i
+
+# target to preprocess a source file
+rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_py.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.i
+.PHONY : rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.i
+
+rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.s: rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.s
+.PHONY : rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.s
+
+# target to generate assembly for a file
+rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_generator_py.dir/build.make CMakeFiles/robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.s
+.PHONY : rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.c.s
+
+rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.o: rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.o
+.PHONY : rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.o
+
+# target to build an object file
+rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.o
+.PHONY : rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.o
+
+rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.i: rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.i
+.PHONY : rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.i
+.PHONY : rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.i
+
+rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.s: rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.s
+.PHONY : rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.s
+.PHONY : rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.cpp.s
+
 rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.o: rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.cpp.o
 .PHONY : rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.o
 
@@ -982,6 +1198,54 @@ rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.s: rosidl_ty
 rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp.s
 .PHONY : rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.cpp.s
+
+rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.o: rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.o
+.PHONY : rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.o
+
+# target to build an object file
+rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.o
+.PHONY : rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.o
+
+rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.i: rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.i
+.PHONY : rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.i
+.PHONY : rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.i
+
+rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.s: rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.s
+.PHONY : rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.s
+.PHONY : rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.cpp.s
+
+rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.o: rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.o
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.o
+
+# target to build an object file
+rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.o
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.o
+
+rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.i: rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.i
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.i
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.i
+
+rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.s: rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.s
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.s
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.cpp.s
 
 rosidl_typesupport_cpp/robot_interfaces/action/mtc_action__type_support.o: rosidl_typesupport_cpp/robot_interfaces/action/mtc_action__type_support.cpp.o
 .PHONY : rosidl_typesupport_cpp/robot_interfaces/action/mtc_action__type_support.o
@@ -1079,6 +1343,54 @@ rosidl_typesupport_cpp/robot_interfaces/msg/object_pose__type_support.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/object_pose__type_support.cpp.s
 .PHONY : rosidl_typesupport_cpp/robot_interfaces/msg/object_pose__type_support.cpp.s
 
+rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.o: rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.o
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.o
+
+# target to build an object file
+rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.o
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.o
+
+rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.i: rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.i
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.i
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.i
+
+rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.s: rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.s
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.s
+.PHONY : rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.cpp.s
+
+rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.o: rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.o
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.o
+
+# target to build an object file
+rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.o
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.o
+
+rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.i: rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.i
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.i
+
+# target to preprocess a source file
+rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.i
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.i
+
+rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.s: rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.s
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.s
+
+# target to generate assembly for a file
+rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.s
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.cpp.s
+
 rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/mtc_action__type_support_c.o: rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/mtc_action__type_support_c.cpp.o
 .PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/mtc_action__type_support_c.o
 
@@ -1174,6 +1486,54 @@ rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/object_pose__type_supp
 rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/object_pose__type_support_c.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/object_pose__type_support_c.cpp.s
 .PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/object_pose__type_support_c.cpp.s
+
+rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.o: rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.o
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.o
+
+# target to build an object file
+rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.o
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.o
+
+rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.i: rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.i
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.i
+
+# target to preprocess a source file
+rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.i
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.i
+
+rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.s: rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.s
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.s
+
+# target to generate assembly for a file
+rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.s
+.PHONY : rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.cpp.s
+
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.o: rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.o
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.o
+
+# target to build an object file
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.o
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.o
+
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.i: rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.i
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.i
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.i
+
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.s: rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.s
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.s
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.cpp.s
 
 rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/mtc_action__type_support.o: rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/mtc_action__type_support.cpp.o
 .PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/mtc_action__type_support.o
@@ -1271,6 +1631,54 @@ rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/object_
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/object_pose__type_support.cpp.s
 .PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/object_pose__type_support.cpp.s
 
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.o: rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.o
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.o
+
+# target to build an object file
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.o
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.o
+
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.i: rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.i
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.i
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.i
+
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.s: rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.s
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.s
+.PHONY : rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.cpp.s
+
+rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.o: rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.o
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.o
+
+# target to build an object file
+rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.o
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.o
+
+rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.i: rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.i
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.i
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.i
+
+rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.s: rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.s
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.s
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.c.s
+
 rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.o: rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.c.o
 .PHONY : rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.o
 
@@ -1366,6 +1774,54 @@ rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type
 rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.s
 .PHONY : rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.c.s
+
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.o: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.o
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.o
+
+# target to build an object file
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.o
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.o
+
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.i: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.i
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.i
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.i
+
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.s: rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.s
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.s
+.PHONY : rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.c.s
+
+rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.o: rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.o
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.o
+
+# target to build an object file
+rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.o
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.o
+
+rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.i: rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.i
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.i
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.i
+
+rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.s: rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.s
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.s
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.cpp.s
 
 rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/mtc_action__type_support.o: rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/mtc_action__type_support.cpp.o
 .PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/mtc_action__type_support.o
@@ -1463,6 +1919,30 @@ rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/object_pose__ty
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/object_pose__type_support.cpp.s
 .PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/object_pose__type_support.cpp.s
 
+rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.o: rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.o
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.o
+
+# target to build an object file
+rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.o
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.o
+
+rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.i: rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.i
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.i
+
+# target to preprocess a source file
+rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.i
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.i
+
+rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.s: rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.s
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.s
+
+# target to generate assembly for a file
+rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/build.make CMakeFiles/robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.s
+.PHONY : rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -1496,6 +1976,15 @@ help:
 	@echo "... robot_interfaces_s__rosidl_typesupport_c"
 	@echo "... robot_interfaces_s__rosidl_typesupport_fastrtps_c"
 	@echo "... robot_interfaces_s__rosidl_typesupport_introspection_c"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.o"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.i"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__description.s"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.o"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.i"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__functions.s"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.o"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.i"
+	@echo "... rosidl_generator_c/robot_interfaces/action/detail/joint_positions__type_support.s"
 	@echo "... rosidl_generator_c/robot_interfaces/action/detail/mtc_action__description.o"
 	@echo "... rosidl_generator_c/robot_interfaces/action/detail/mtc_action__description.i"
 	@echo "... rosidl_generator_c/robot_interfaces/action/detail/mtc_action__description.s"
@@ -1532,6 +2021,15 @@ help:
 	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/object_pose__type_support.o"
 	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/object_pose__type_support.i"
 	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/object_pose__type_support.s"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.o"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.i"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__description.s"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.o"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.i"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__functions.s"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.o"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.i"
+	@echo "... rosidl_generator_c/robot_interfaces/msg/detail/waypoints_angle__type_support.s"
 	@echo "... rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.o"
 	@echo "... rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.i"
 	@echo "... rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_c.s"
@@ -1541,6 +2039,9 @@ help:
 	@echo "... rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.o"
 	@echo "... rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.i"
 	@echo "... rosidl_generator_py/robot_interfaces/_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.s"
+	@echo "... rosidl_generator_py/robot_interfaces/action/_joint_positions_s.o"
+	@echo "... rosidl_generator_py/robot_interfaces/action/_joint_positions_s.i"
+	@echo "... rosidl_generator_py/robot_interfaces/action/_joint_positions_s.s"
 	@echo "... rosidl_generator_py/robot_interfaces/action/_mtc_action_s.o"
 	@echo "... rosidl_generator_py/robot_interfaces/action/_mtc_action_s.i"
 	@echo "... rosidl_generator_py/robot_interfaces/action/_mtc_action_s.s"
@@ -1553,6 +2054,12 @@ help:
 	@echo "... rosidl_generator_py/robot_interfaces/msg/_object_pose_s.o"
 	@echo "... rosidl_generator_py/robot_interfaces/msg/_object_pose_s.i"
 	@echo "... rosidl_generator_py/robot_interfaces/msg/_object_pose_s.s"
+	@echo "... rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.o"
+	@echo "... rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.i"
+	@echo "... rosidl_generator_py/robot_interfaces/msg/_waypoints_angle_s.s"
+	@echo "... rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.o"
+	@echo "... rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.i"
+	@echo "... rosidl_typesupport_c/robot_interfaces/action/joint_positions__type_support.s"
 	@echo "... rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.o"
 	@echo "... rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.i"
 	@echo "... rosidl_typesupport_c/robot_interfaces/action/mtc_action__type_support.s"
@@ -1565,6 +2072,12 @@ help:
 	@echo "... rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.o"
 	@echo "... rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.i"
 	@echo "... rosidl_typesupport_c/robot_interfaces/msg/object_pose__type_support.s"
+	@echo "... rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.o"
+	@echo "... rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.i"
+	@echo "... rosidl_typesupport_c/robot_interfaces/msg/waypoints_angle__type_support.s"
+	@echo "... rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.o"
+	@echo "... rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.i"
+	@echo "... rosidl_typesupport_cpp/robot_interfaces/action/joint_positions__type_support.s"
 	@echo "... rosidl_typesupport_cpp/robot_interfaces/action/mtc_action__type_support.o"
 	@echo "... rosidl_typesupport_cpp/robot_interfaces/action/mtc_action__type_support.i"
 	@echo "... rosidl_typesupport_cpp/robot_interfaces/action/mtc_action__type_support.s"
@@ -1577,6 +2090,12 @@ help:
 	@echo "... rosidl_typesupport_cpp/robot_interfaces/msg/object_pose__type_support.o"
 	@echo "... rosidl_typesupport_cpp/robot_interfaces/msg/object_pose__type_support.i"
 	@echo "... rosidl_typesupport_cpp/robot_interfaces/msg/object_pose__type_support.s"
+	@echo "... rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.o"
+	@echo "... rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.i"
+	@echo "... rosidl_typesupport_cpp/robot_interfaces/msg/waypoints_angle__type_support.s"
+	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.o"
+	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.i"
+	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/joint_positions__type_support_c.s"
 	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/mtc_action__type_support_c.o"
 	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/mtc_action__type_support_c.i"
 	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/action/detail/mtc_action__type_support_c.s"
@@ -1589,6 +2108,12 @@ help:
 	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/object_pose__type_support_c.o"
 	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/object_pose__type_support_c.i"
 	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/object_pose__type_support_c.s"
+	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.o"
+	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.i"
+	@echo "... rosidl_typesupport_fastrtps_c/robot_interfaces/msg/detail/waypoints_angle__type_support_c.s"
+	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.o"
+	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.i"
+	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/joint_positions__type_support.s"
 	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/mtc_action__type_support.o"
 	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/mtc_action__type_support.i"
 	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/action/detail/dds_fastrtps/mtc_action__type_support.s"
@@ -1601,6 +2126,12 @@ help:
 	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/object_pose__type_support.o"
 	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/object_pose__type_support.i"
 	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/object_pose__type_support.s"
+	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.o"
+	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.i"
+	@echo "... rosidl_typesupport_fastrtps_cpp/robot_interfaces/msg/detail/dds_fastrtps/waypoints_angle__type_support.s"
+	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.o"
+	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.i"
+	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/action/detail/joint_positions__type_support.s"
 	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.o"
 	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.i"
 	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/action/detail/mtc_action__type_support.s"
@@ -1613,6 +2144,12 @@ help:
 	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.o"
 	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.i"
 	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/object_pose__type_support.s"
+	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.o"
+	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.i"
+	@echo "... rosidl_typesupport_introspection_c/robot_interfaces/msg/detail/waypoints_angle__type_support.s"
+	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.o"
+	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.i"
+	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/joint_positions__type_support.s"
 	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/mtc_action__type_support.o"
 	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/mtc_action__type_support.i"
 	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/action/detail/mtc_action__type_support.s"
@@ -1625,6 +2162,9 @@ help:
 	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/object_pose__type_support.o"
 	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/object_pose__type_support.i"
 	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/object_pose__type_support.s"
+	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.o"
+	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.i"
+	@echo "... rosidl_typesupport_introspection_cpp/robot_interfaces/msg/detail/waypoints_angle__type_support.s"
 .PHONY : help
 
 

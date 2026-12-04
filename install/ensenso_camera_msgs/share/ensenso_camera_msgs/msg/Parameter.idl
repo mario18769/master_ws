@@ -1,0 +1,111 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from ensenso_camera_msgs/msg/Parameter.msg
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/RegionOfInterest.idl"
+
+module ensenso_camera_msgs {
+  module msg {
+    module Parameter_Constants {
+      @verbatim (language="comment", text=
+        "Capture Parameters" "\n"        "Bool")
+      const string AUTO_EXPOSURE = "AutoExposure";
+      @verbatim (language="comment", text=
+        "Bool")
+      const string AUTO_GAIN = "AutoGain";
+      @verbatim (language="comment", text=
+        "Float")
+      const string BINNING = "Binning";
+      @verbatim (language="comment", text=
+        "Float")
+      const string EXPOSURE = "Exposure";
+      @verbatim (language="comment", text=
+        "Float")
+      const string FLEX_VIEW = "FlexView";
+      @verbatim (language="comment", text=
+        "String")
+      const string FOLLOW_LINK = "FollowLink";
+      @verbatim (language="comment", text=
+        "Bool")
+      const string FRONT_LIGHT = "FrontLight";
+      @verbatim (language="comment", text=
+        "Float")
+      const string GAIN = "Gain";
+      @verbatim (language="comment", text=
+        "Bool")
+      const string GAIN_BOOST = "GainBoost";
+      @verbatim (language="comment", text=
+        "Bool")
+      const string HARDWARE_GAMMA = "HardwareGamma";
+      @verbatim (language="comment", text=
+        "Float")
+      const string MAX_GAIN = "MaxGain";
+      @verbatim (language="comment", text=
+        "Float")
+      const string PIXEL_CLOCK = "PixelClock";
+      @verbatim (language="comment", text=
+        "Bool")
+      const string PROJECTOR = "Projector";
+      @verbatim (language="comment", text=
+        "RegionOfInterest")
+      const string REGION_OF_INTEREST = "RegionOfInterest";
+      @verbatim (language="comment", text=
+        "Float")
+      const string TARGET_BRIGHTNESS = "TargetBrightness";
+      @verbatim (language="comment", text=
+        "Float")
+      const string TRIGGER_DELAY = "TriggerDelay";
+      @verbatim (language="comment", text=
+        "String")
+      const string TRIGGER_MODE = "TriggerMode";
+      @verbatim (language="comment", text=
+        "Matching Parameters" "\n"        "String")
+      const string MATCHING_METHOD = "MatchingMethod";
+      @verbatim (language="comment", text=
+        "Float")
+      const string MINIMUM_DISPARITY = "MinimumDisparity";
+      @verbatim (language="comment", text=
+        "Float")
+      const string NUMBER_OF_DISPARITIES = "NumberOfDisparities";
+      @verbatim (language="comment", text=
+        "Float")
+      const string MEASUREMENT_VOLUME_NEAR = "MeasurementVolumeNear";
+      @verbatim (language="comment", text=
+        "Float")
+      const string MEASUREMENT_VOLUME_FAR = "MeasurementVolumeFar";
+      @verbatim (language="comment", text=
+        "Float")
+      const string UNIQUENESS_RATIO = "UniquenessRatio";
+      @verbatim (language="comment", text=
+        "Float")
+      const string SCALING = "Scaling";
+      @verbatim (language="comment", text=
+        "Bool")
+      const string PADDING = "Padding";
+    };
+    @verbatim (language="comment", text=
+      "Possible parameter keys. Most of the parameters are mapped to parameter nodes" "\n"
+      "in the NxLib. In that case, the strings are derived from the names of these" "\n"
+      "nodes." "\n"
+      "The comment above each key specifies the data type that is used for this" "\n"
+      "parameter (also see the value fields below)." "\n"
+      "See the NxLib documentation for information on what the different parameters do.")
+    struct Parameter {
+      @verbatim (language="comment", text=
+        "The name of the parameter.")
+      string key;
+
+      @verbatim (language="comment", text=
+        "Values of different types. Only one of them is used, depending on the" "\n"
+        "parameter that is specified by the key." "\n"
+        "Integer parameters will use the float value and round it.")
+      boolean bool_value;
+
+      double float_value;
+
+      string string_value;
+
+      ensenso_camera_msgs::msg::RegionOfInterest region_of_interest_value;
+    };
+  };
+};

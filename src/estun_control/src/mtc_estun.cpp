@@ -30,7 +30,10 @@
 #include "rclcpp_lifecycle/lifecycle_node.hpp"
 #include "rclcpp_action/rclcpp_action.hpp"
 #include "../robot_interfaces/robot_interfaces/action/mtc_action.hpp"
+#include "../robot_interfaces/robot_interfaces/action/joint_positions.hpp"
 #include "../robot_interfaces/robot_interfaces/msg/object_pose.hpp"
+#include "../robot_interfaces/robot_interfaces/msg/waypoints_angle.hpp"
+
 
 
 static const rclcpp::Logger LOGGER = rclcpp::get_logger("mtc_estun");
@@ -39,13 +42,16 @@ namespace mtc = moveit::task_constructor;
 class MTCTaskNode
 {
   public:
-
+    using JointPositions = robot_interfaces::action::JointPositions;
+    using GoalHandleJointPositions= rclcpp_action::ClientGoalHandle<JointPositions>;
+    
     using MtcAction = robot_interfaces::action::MtcAction;
     using GoalHandle = rclcpp_action::ServerGoalHandle<MtcAction>;
 
     MTCTaskNode(const rclcpp::NodeOptions& options);
 
     rclcpp::node_interfaces::NodeBaseInterface::SharedPtr getNodeBaseInterface();
+    
 
     bool doTask();
     void setupPlanningScene();
@@ -54,10 +60,9 @@ class MTCTaskNode
     bool doHome();
     void execute(const std::shared_ptr<GoalHandle>);
     void ProbePose(geometry_msgs::msg::Pose, std::string);
+    void getsendTrajPositions();
 
   private:
-
-  friend class MTCPubSub;
 
     std::shared_ptr<tf2_ros::TransformListener> tf_listener_{nullptr};
     std::unique_ptr<tf2_ros::Buffer> tf_buffer_;
@@ -97,6 +102,7 @@ class MTCTaskNode
   mtc::Stage* current_state_ptr = nullptr;
   std_msgs::msg::Empty empty_msg;
   rclcpp_action::Server<robot_interfaces::action::MtcAction>::SharedPtr server_mtc;
+  rclcpp_action::Client<JointPositions>::SharedPtr client_joint_data;
 
   struct pose_struct{
 
@@ -166,6 +172,7 @@ MTCTaskNode::MTCTaskNode(const rclcpp::NodeOptions& options): node_{ std::make_s
   };
 
   server_mtc = rclcpp_action::create_server<MtcAction>(node_,"MtcAction",handle_goal,handle_cancel,handle_accepted);
+  client_joint_data = rclcpp_action::create_client<JointPositions>(node_,"JointPositions");
 
 }
 
@@ -473,7 +480,123 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
   }
 }
 
+void MTCTaskNode::getsendTrajPositions(){
 
+  auto goal_msg = JointPositions::Goal();
+
+  auto solution = task_.solutions().front();
+  moveit_task_constructor_msgs::msg::Solution msg;
+  solution->toMsg(msg, &task_.introspection());
+
+  std::vector<std::vector<double>> waypoint_vec;
+  
+  int sub_traj_count = 0;
+  int waypoints_count = 0;
+
+  for(auto& iterator_1 : msg.sub_trajectory){
+
+    auto& joint_names_array = iterator_1.trajectory.joint_trajectory.joint_names;
+    std::cout << "joint_names_array -Size: " << joint_names_array.size() << std::endl;
+    auto& joint_points_array = iterator_1.trajectory.joint_trajectory.points;
+    std::cout << "joint_points_array -Size : " << joint_points_array.size() << std::endl;
+    int joint_names_size = static_cast<int>(joint_names_array.size());
+    // std::cout << "joint_points_array -Size : " << joint_array_size << std::endl;
+    int count = 0;
+
+    if (joint_names_size != 6){sub_traj_count++; continue;}
+
+    else{
+
+      std::vector<int> joint_name;
+
+      for (auto& iterator_2 : joint_names_array){ //Vector aus JointNames nach richtigen Joint-Names suchen und Position abspeichern
+
+        std::string iterator_2_str= static_cast<std::string>(iterator_2);
+        std::cout<<"Joint-Name: " << iterator_2 << std::endl;
+        std::cout<<"Joint-Name: " << iterator_2_str << std::endl;
+
+        if (iterator_2_str.starts_with("joint_gripper")){
+          std::cout << "ungültiger Joint-Name"<< std::endl;
+          count++; continue;
+        }
+        else{ 
+          std::cout<<"Count: " << count << std::endl;
+          joint_name.push_back(count);
+        }
+        count++;
+      }
+
+      //Joint Points Array ist Array aus einzelnen Waypoints
+      for(auto& iterator_3 : joint_points_array){ //Iterator_3 ist einzelner Wegpunkt
+        std::vector<double> pos_vec;
+        //In jedem Waypoint werden die positions in der Reihenfolge der Joint-Names extrahiert
+        for(auto& iterator_4 : joint_name){
+          pos_vec.push_back(iterator_3.positions[iterator_4]);
+          
+        }
+
+        auto waypoint_angle_msg = robot_interfaces::msg::WaypointsAngle();
+
+        waypoint_angle_msg.joint_1 = pos_vec[0];
+        waypoint_angle_msg.joint_2 = pos_vec[1];
+        waypoint_angle_msg.joint_3 = pos_vec[2];
+        waypoint_angle_msg.joint_4 = pos_vec[3];
+        waypoint_angle_msg.joint_5 = pos_vec[4];
+        waypoint_angle_msg.joint_6 = pos_vec[5];
+
+        goal_msg.waypoints.push_back(waypoint_angle_msg);
+
+        waypoint_vec.push_back(pos_vec);
+        std::cout << "pose_vec-Size: " << pos_vec.size() << std::endl;
+        //std::cout<< pos_vec[0]<< " / " << pos_vec[1]<< " / " << pos_vec[2]<< " / " << pos_vec[3]<< " / " << pos_vec[4]<< " / " << pos_vec[5]<< " / " << std::endl;
+        waypoints_count++;
+      }
+    }
+    sub_traj_count++;
+  }
+  std::cout << "sub_traj_count: " << sub_traj_count << std::endl;
+  std::cout << "waypoint_vec_size: " << waypoint_vec.size() << std::endl;
+  
+  if (!client_joint_data->wait_for_action_server(std::chrono::milliseconds(500))) {
+    RCLCPP_ERROR(node_->get_logger(), "Action server not available after waiting");
+    rclcpp::shutdown();
+  }
+
+  auto send_goal_options = rclcpp_action::Client<JointPositions>::SendGoalOptions();
+
+  send_goal_options.goal_response_callback = [this](const GoalHandleJointPositions::SharedPtr & goal_handle){
+
+    if (!goal_handle) {
+      RCLCPP_ERROR(node_->get_logger(), "Goal was rejected by server");
+    } 
+    else {
+      RCLCPP_INFO(node_->get_logger(), "Goal accepted by server, waiting for result");
+    }
+  };
+
+  send_goal_options.feedback_callback = [this](GoalHandleJointPositions::SharedPtr,const std::shared_ptr<const JointPositions::Feedback> feedback){
+    RCLCPP_INFO(node_->get_logger(), "Feedback: ");
+  };
+
+  send_goal_options.result_callback = [this](const GoalHandleJointPositions::WrappedResult & result){
+    switch (result.code) {
+      case rclcpp_action::ResultCode::SUCCEEDED:
+          RCLCPP_ERROR(node_->get_logger(), "Goal successful");
+        break;
+      case rclcpp_action::ResultCode::ABORTED:
+        RCLCPP_ERROR(node_->get_logger(), "Goal was aborted");
+        return;
+      case rclcpp_action::ResultCode::CANCELED:
+        RCLCPP_ERROR(node_->get_logger(), "Goal was canceled");
+        return;
+      default:
+        RCLCPP_ERROR(node_->get_logger(), "Unknown result code");
+        return;
+    }
+  };
+
+  return;
+}
 
 int MTCTaskNode::testAttach(){
 
@@ -570,6 +693,9 @@ bool MTCTaskNode::doHome(){
   }
   task_.introspection().publishSolution(*task_.solutions().front());
 
+  //Trajektorie an estun_tcp_driver -Node senden
+  getsendTrajPositions();
+
   auto result = task_.execute(*task_.solutions().front());  
     
   if (result.val != moveit_msgs::msg::MoveItErrorCodes::SUCCESS)
@@ -586,7 +712,6 @@ bool MTCTaskNode::doHome(){
 }
 
 bool MTCTaskNode::doTask(){
-
 
   detach_pub_[0]->publish(empty_msg);
   detach_pub_[1]->publish(empty_msg);
@@ -624,6 +749,9 @@ bool MTCTaskNode::doTask(){
     return false;
   }
   task_.introspection().publishSolution(*task_.solutions().front());
+
+  //Trajektorie an estun_tcp_driver -Node senden
+  getsendTrajPositions();
 
   auto result = task_.execute(*task_.solutions().front());
   if (result.val != moveit_msgs::msg::MoveItErrorCodes::SUCCESS)
@@ -681,6 +809,9 @@ bool MTCTaskNode::doTask(){
   }
   task_.introspection().publishSolution(*task_.solutions().front());
 
+  //Trajektorie an estun_tcp_driver -Node senden
+  getsendTrajPositions();
+ 
     result = task_.execute(*task_.solutions().front());
   if (result.val != moveit_msgs::msg::MoveItErrorCodes::SUCCESS)
   {

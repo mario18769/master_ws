@@ -1,0 +1,35 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/GetParameter.action
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "ensenso_camera_msgs/msg/Parameter.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "The parameter set from which we read the values.")
+    struct GetParameter_Goal {
+      string parameter_set;
+
+      @verbatim (language="comment", text=
+        "The names of the parameters to read.")
+      sequence<string> keys;
+    };
+    struct GetParameter_Result {
+      @verbatim (language="comment", text=
+        "The time at which the parameters were read.")
+      builtin_interfaces::msg::Time stamp;
+
+      sequence<ensenso_camera_msgs::msg::Parameter> results;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occured while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct GetParameter_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

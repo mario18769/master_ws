@@ -1,0 +1,41 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from ensenso_camera_msgs/action/SetParameter.action
+// generated code does not contain a copyright notice
+
+#include "ensenso_camera_msgs/msg/NxLibException.idl"
+#include "ensenso_camera_msgs/msg/Parameter.idl"
+
+module ensenso_camera_msgs {
+  module action {
+    @verbatim (language="comment", text=
+      "The parameter set in which we write the values.")
+    struct SetParameter_Goal {
+      string parameter_set;
+
+      @verbatim (language="comment", text=
+        "The path to a JSON file that should be written to the parameter tree.")
+      string parameter_file;
+
+      @verbatim (language="comment", text=
+        "The parameters that should be written." "\n"
+        "If a JSON file is given above, the file gets loaded first, before writing these parameters.")
+      sequence<ensenso_camera_msgs::msg::Parameter> parameters;
+    };
+    struct SetParameter_Result {
+      @verbatim (language="comment", text=
+        "The actual values of the parameters after writing them.")
+      sequence<ensenso_camera_msgs::msg::Parameter> results;
+
+      @verbatim (language="comment", text=
+        "Whether the parameter file was applied successfully.")
+      boolean parameter_file_applied;
+
+      @verbatim (language="comment", text=
+        "A potential NxLib exception that occured while executing the action.")
+      ensenso_camera_msgs::msg::NxLibException error;
+    };
+    struct SetParameter_Feedback {
+      uint8 structure_needs_at_least_one_member;
+    };
+  };
+};

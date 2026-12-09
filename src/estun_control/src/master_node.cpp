@@ -25,6 +25,7 @@ class MasterNode {
     void startPickandPlace();
     void LcPCLRequest(int mtc_state);
     void LcOpRequest(int op_state);
+    void LcDriverRequest(int driver_state);
     void sendMtcGoal();
     void sendPclGoal();
     void sendOpGoal();
@@ -40,6 +41,8 @@ class MasterNode {
     rclcpp::Client<lifecycle_msgs::srv::ChangeState>::SharedPtr client_lc_state_pcl_change;
     rclcpp::Client<lifecycle_msgs::srv::GetState>::SharedPtr client_lc_state_op;
     rclcpp::Client<lifecycle_msgs::srv::ChangeState>::SharedPtr client_lc_state_op_change;
+    rclcpp::Client<lifecycle_msgs::srv::GetState>::SharedPtr client_lc_state_driver;
+    rclcpp::Client<lifecycle_msgs::srv::ChangeState>::SharedPtr client_lc_state_driver_change;
     std::shared_ptr<rclcpp::Node> service_node;
 
     rclcpp_action::Client<MtcAction>::SharedPtr client_mtc;
@@ -54,6 +57,7 @@ class MasterNode {
 
     bool pcl_service;
     bool op_service;
+    bool driver_service;
     int mtc_goal_value = 0;
     int pcl_goal_value = 0;
 
@@ -78,12 +82,13 @@ void MasterNode::startPickandPlace(){
   //Aktiviere OP und PCL
   LcPCLRequest(3);
   LcOpRequest(3);
+  LcDriverRequest(3);
 
-  while((pcl_service == false || op_service == false) && rclcpp::ok()){
+  while((pcl_service == false || op_service == false || driver_service == false) && rclcpp::ok()){
     sleep(0.5);
-    std::cout << "Warte auf positive Antwort des PCL/OP-LC-Servers"<< std::endl;
+    std::cout << "Warte auf positive Antwort der LC-Server"<< std::endl;
   }
-  std::cout << "Succes Transitioning PCL/OP-Node into Aktive-State"<< std::endl;
+  std::cout << "Succes Transitioning LC-Nodes into Aktive-State"<< std::endl;
 
   sleep(0.5);
 
@@ -111,6 +116,7 @@ void MasterNode::startPickandPlace(){
   //Deaktiviere OP und PCL und starte MTC
   LcPCLRequest(4);
   LcOpRequest(4);
+  
 
   //Führe neuen MTC-Cycle aus
   sendMtcGoal();
@@ -141,6 +147,7 @@ bool MasterNode::startUp(){
   //Starte ersten Node 
   LcPCLRequest(1);
   LcOpRequest(1);
+  LcDriverRequest(1);
   while( pcl_service == false && op_service == false){sleep(1);}
   std::cout << "Succes Transitioning PCL/OP-Node into Configure-State"<< std::endl;
   
@@ -180,7 +187,6 @@ void MasterNode::sendMtcGoal(){
     RCLCPP_INFO(node_->get_logger(), "Feedback: %i", feedback->object_count_feedback);
   };
 
-
   send_goal_options.result_callback = [this](const GoalHandleMtcAction::WrappedResult & result)
   {
     switch (result.code) {
@@ -201,7 +207,7 @@ void MasterNode::sendMtcGoal(){
 
     mtc_goal_state = result.result->success;
     mtc_goal_value = result.result->object_count_result;
-    // std::cout << "RESULT Count: " << result.result->object_count_result << std::endl;
+    std::cout << "RESULT Count: " << result.result->object_count_result << std::endl;
     // std::cout << "RESULT Bool: " << result.result->success << std::endl;
 
   };
@@ -470,6 +476,81 @@ void MasterNode::LcOpRequest(int op_state){
     if(fail_count == 3){std::cout << "State Change wasnt possible after 3 attempts"<< std::endl; return;}
 }
 
+void MasterNode::LcDriverRequest(int driver_state){
+  
+
+    //LifecycelMsg Aufbau:
+    // uint8 TRANSITION_CREATE = 0
+    // uint8 TRANSITION_CONFIGURE = 1
+    // uint8 TRANSITION_CLEANUP = 2
+    // uint8 TRANSITION_ACTIVATE = 3
+    // uint8 TRANSITION_DEACTIVATE = 4
+
+    driver_service = false;
+
+    client_lc_state_driver = service_node->create_client<lifecycle_msgs::srv::GetState>("/estun_driver/get_state");
+    client_lc_state_driver_change = service_node->create_client<lifecycle_msgs::srv::ChangeState>("/estun_driver/change_state");
+
+    auto request = std::make_shared<lifecycle_msgs::srv::GetState::Request>();
+    auto request_change = std::make_shared<lifecycle_msgs::srv::ChangeState::Request>();
+
+    //request->structure_needs_at_least_one_member = 0;
+
+    while(!client_lc_state_driver->wait_for_service(std::chrono::milliseconds(500))){
+ 
+        if (!rclcpp::ok()) {
+            RCLCPP_ERROR(rclcpp::get_logger("LcDriverRequest"), "Interrupted while waiting for the service. Exiting.");
+            return;
+        }
+        RCLCPP_INFO(rclcpp::get_logger("LcDriverRequest"), "service not available, waiting again...");
+    }
+
+    auto future_result = client_lc_state_driver->async_send_request(request);
+
+    std::cout << "Waiting for Driver response"<< std::endl;
+
+    if (rclcpp::spin_until_future_complete(service_node, future_result) == rclcpp::FutureReturnCode::SUCCESS){
+
+        RCLCPP_INFO(rclcpp::get_logger("LcDriverRequest"), "Success, state: %s", future_result.get()->current_state.label.c_str());
+        //if(future_result.get()->current_state.id == op_state){return true;}
+        driver_service = true;
+    } 
+    else {
+        RCLCPP_ERROR(rclcpp::get_logger("LcDriverRequest"), "Failed to call service");
+        driver_service = false;
+    }
+
+    int fail_count = 0;
+    while(fail_count < 3){
+
+        request_change->transition.id = driver_state;
+
+        while(!client_lc_state_driver_change->wait_for_service(std::chrono::milliseconds(500))){
+
+            if (!rclcpp::ok()) {
+                RCLCPP_ERROR(rclcpp::get_logger("LcDriverRequest"), "Interrupted while waiting for the service. Exiting.");
+                return;
+            }
+            RCLCPP_INFO(rclcpp::get_logger("LcDriverRequest"), "service not available, waiting again...");
+        }
+
+        auto future_result_change = client_lc_state_driver_change->async_send_request(request_change);
+
+        if (rclcpp::spin_until_future_complete(service_node, future_result_change) == rclcpp::FutureReturnCode::SUCCESS){
+
+            //RCLCPP_INFO(rclcpp::get_logger("LcMtcRequest"), "Transition: %i", future_result_change.get()->success);
+            RCLCPP_INFO(rclcpp::get_logger("LcDriverRequest"), "Success");
+            return;
+        } 
+        else {
+            RCLCPP_ERROR(rclcpp::get_logger("LcDriverRequest"), "Failed to call service");
+            fail_count++;
+        }
+    }
+    if(fail_count == 3){std::cout << "State Change wasnt possible after 3 attempts"<< std::endl; return;}
+}
+
+
 void MasterNode::comCli(){
 
   std::string action;
@@ -500,6 +581,7 @@ void MasterNode::comCli(){
   std::system("clear");
   LcPCLRequest(5);
   LcOpRequest(5);
+  LcDriverRequest(5);
   sleep(2);
   
   std::cout<<"!!  Programm closed !!"<< std::endl;

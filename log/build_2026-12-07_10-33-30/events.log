@@ -1,0 +1,193 @@
+[0.000000] (-) TimerEvent: {}
+[0.000460] (-) JobUnselected: {'identifier': 'ensenso_camera'}
+[0.000508] (-) JobUnselected: {'identifier': 'ensenso_camera_msgs'}
+[0.000546] (-) JobUnselected: {'identifier': 'ensenso_camera_test'}
+[0.000582] (-) JobUnselected: {'identifier': 'ensenso_description'}
+[0.000617] (-) JobUnselected: {'identifier': 'ensenso_driver'}
+[0.000654] (-) JobUnselected: {'identifier': 'estun_controllers'}
+[0.000712] (-) JobUnselected: {'identifier': 'estun_description'}
+[0.000735] (-) JobUnselected: {'identifier': 'estun_dual_arm_example'}
+[0.000754] (-) JobUnselected: {'identifier': 'estun_er_hi_description'}
+[0.000775] (-) JobUnselected: {'identifier': 'estun_hardware'}
+[0.000826] (-) JobUnselected: {'identifier': 'estun_libs'}
+[0.000860] (-) JobUnselected: {'identifier': 'estun_moveit'}
+[0.000885] (-) JobUnselected: {'identifier': 'estun_msgs'}
+[0.000905] (-) JobUnselected: {'identifier': 'moveit_task_constructor_capabilities'}
+[0.000925] (-) JobUnselected: {'identifier': 'moveit_task_constructor_core'}
+[0.000989] (-) JobUnselected: {'identifier': 'moveit_task_constructor_demo'}
+[0.001011] (-) JobUnselected: {'identifier': 'moveit_task_constructor_msgs'}
+[0.001065] (-) JobUnselected: {'identifier': 'moveit_task_constructor_visualization'}
+[0.001098] (-) JobUnselected: {'identifier': 'pick_ik'}
+[0.001125] (-) JobUnselected: {'identifier': 'robot_interfaces'}
+[0.001174] (-) JobUnselected: {'identifier': 'rviz_marker_tools'}
+[0.001195] (-) JobUnselected: {'identifier': 'vision_control'}
+[0.001346] (estun_control) JobQueued: {'identifier': 'estun_control', 'dependencies': OrderedDict({'moveit_task_constructor_msgs': '/home/mario/master_ws/install/moveit_task_constructor_msgs', 'robot_interfaces': '/home/mario/master_ws/install/robot_interfaces', 'rviz_marker_tools': '/home/mario/master_ws/install/rviz_marker_tools', 'moveit_task_constructor_core': '/home/mario/master_ws/install/moveit_task_constructor_core'})}
+[0.001409] (estun_control) JobStarted: {'identifier': 'estun_control'}
+[0.019636] (estun_control) JobProgress: {'identifier': 'estun_control', 'progress': 'cmake'}
+[0.020099] (estun_control) JobProgress: {'identifier': 'estun_control', 'progress': 'build'}
+[0.020662] (estun_control) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/mario/master_ws/build/estun_control', '--', '-j12', '-l12'], 'cwd': '/home/mario/master_ws/build/estun_control', 'env': OrderedDict({'GZ_SIM_SYSTEM_PLUGIN_PATH': '/opt/ros/jazzy/lib', 'GJS_DEBUG_TOPICS': 'JS ERROR;JS LOG', 'XDG_ACTIVATION_TOKEN': 'gnome-shell/Terminator/2639-4-mario-MS-7C37_TIME4134485', 'LESSOPEN': '| /usr/bin/lesspipe %s', 'GZ_SIM_RESOURCE_PATH': '/opt/ros/jazzy/share', 'LANGUAGE': 'de_DE:en', 'USER': 'mario', 'LC_TIME': 'de_DE.UTF-8', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'XDG_SESSION_TYPE': 'x11', 'STM32CubeMX_PATH': '/home/mario/STM32CubeMX', 'CLUTTER_DISABLE_MIPMAPPED_TEXT': '1', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/home/mario/master_ws/install/moveit_task_constructor_core/lib:/home/mario/master_ws/install/rviz_marker_tools/lib:/home/mario/master_ws/install/robot_interfaces/lib:/home/mario/master_ws/install/moveit_task_constructor_msgs/lib:/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/mario', 'OLDPWD': '/home/mario', 'DESKTOP_SESSION': 'ubuntu', 'GIO_LAUNCHED_DESKTOP_FILE': '/usr/share/applications/terminator.desktop', 'ROS_PYTHON_VERSION': '3', 'GNOME_SHELL_SESSION_MODE': 'ubuntu', 'GTK_MODULES': 'gail:atk-bridge', 'LC_MONETARY': 'de_DE.UTF-8', 'MANAGERPID': '2279', 'SYSTEMD_EXEC_PID': '2639', 'GSM_SKIP_SSH_AGENT_WORKAROUND': 'true', 'ENSENSO_INSTALL': '/opt/ensenso', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'TERMINATOR_DBUS_NAME': 'net.tenshu.Terminator23558193cd9818af7fe4d2c2f5bd9d00f', 'GIO_LAUNCHED_DESKTOP_FILE_PID': '12781', 'DEBUGINFOD_URLS': 'https://debuginfod.ubuntu.com', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'mario', 'JOURNAL_STREAM': '10:24900', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'MEMORY_PRESSURE_WATCH': '/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/org.gnome.Shell@x11.service/memory.pressure', 'XDG_SESSION_CLASS': 'user', 'USERNAME': 'mario', 'TERM': 'xterm-256color', 'GNOME_DESKTOP_SESSION_ID': 'this-is-deprecated', 'WINDOWPATH': '2', 'PATH': '/home/mario/.local/bin:/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/home/mario/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'SESSION_MANAGER': 'local/mario-MS-7C37:@/tmp/.ICE-unix/2596,unix/mario-MS-7C37:/tmp/.ICE-unix/2596', 'INVOCATION_ID': '7de673ba59a348719b1ad6f5b3c4af5a', 'PAPERSIZE': 'a4', 'XDG_MENU_PREFIX': 'gnome-', 'LC_ADDRESS': 'de_DE.UTF-8', 'XDG_RUNTIME_DIR': '/run/user/1000', 'DISPLAY': ':1', 'TERMINATOR_DBUS_PATH': '/net/tenshu/Terminator2', 'LANG': 'de_DE.UTF-8', 'XDG_CURRENT_DESKTOP': 'ubuntu:GNOME', 'LC_TELEPHONE': 'de_DE.UTF-8', 'XMODIFIERS': '@im=ibus', 'XDG_SESSION_DESKTOP': 'ubuntu', 'XAUTHORITY': '/run/user/1000/gdm/Xauthority', 'LS_COLORS': 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=00:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.avif=01;35:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:*~=00;90:*#=00;90:*.bak=00;90:*.crdownload=00;90:*.dpkg-dist=00;90:*.dpkg-new=00;90:*.dpkg-old=00;90:*.dpkg-tmp=00;90:*.old=00;90:*.orig=00;90:*.part=00;90:*.rej=00;90:*.rpmnew=00;90:*.rpmorig=00;90:*.rpmsave=00;90:*.swp=00;90:*.tmp=00;90:*.ucf-dist=00;90:*.ucf-new=00;90:*.ucf-old=00;90:', 'SSH_AUTH_SOCK': '/run/user/1000/keyring/ssh', 'AMENT_PREFIX_PATH': '/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/moveit_task_constructor_msgs:/opt/ros/jazzy', 'SHELL': '/bin/bash', 'LC_NAME': 'de_DE.UTF-8', 'TERMINATOR_UUID': 'urn:uuid:0ee2b51a-6ecf-45d9-ba1f-78fb9cf30668', 'QT_ACCESSIBILITY': '1', 'GDMSESSION': 'ubuntu', 'LESSCLOSE': '/usr/bin/lesspipe %s %s', 'LC_MEASUREMENT': 'de_DE.UTF-8', 'GPG_AGENT_INFO': '/run/user/1000/gnupg/S.gpg-agent:0:1', 'GJS_DEBUG_OUTPUT': 'stderr', 'LC_IDENTIFICATION': 'de_DE.UTF-8', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'QT_IM_MODULE': 'ibus', 'PWD': '/home/mario/master_ws/build/estun_control', 'XDG_CONFIG_DIRS': '/etc/xdg/xdg-ubuntu:/etc/xdg', 'XDG_DATA_DIRS': '/usr/share/ubuntu:/usr/share/gnome:/home/mario/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share/:/usr/share/:/var/lib/snapd/desktop', 'PYTHONPATH': '/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:/home/mario/master_ws/install/robot_interfaces/lib/python3.12/site-packages:/home/mario/master_ws/install/moveit_task_constructor_msgs/lib/python3.12/site-packages:/opt/ros/jazzy/opt/gz_sim_vendor/lib/python:/opt/ros/jazzy/opt/sdformat_vendor/lib/python:/opt/ros/jazzy/opt/gz_transport_vendor/lib/python:/opt/ros/jazzy/opt/gz_msgs_vendor/lib/python:/opt/ros/jazzy/opt/gz_math_vendor/lib/python:/opt/ros/jazzy/lib/python3.12/site-packages', 'LC_NUMERIC': 'en_US.UTF-8', 'LC_PAPER': 'de_DE.UTF-8', 'COLCON': '1', 'MEMORY_PRESSURE_WRITE': 'c29tZSAyMDAwMDAgMjAwMDAwMAA=', 'GENICAM_GENTL64_PATH': '/opt/ensenso/lib/cti', 'VTE_VERSION': '7600', 'CMAKE_PREFIX_PATH': '/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/moveit_task_constructor_msgs:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy'}), 'shell': False}
+[0.089518] (estun_control) StdoutLine: {'line': b'[ 25%] Built target master_node\n'}
+[0.089766] (estun_control) StdoutLine: {'line': b'[ 50%] Built target mtc_estun\n'}
+[0.097963] (estun_control) StdoutLine: {'line': b'[ 75%] Built target obstacle_planner\n'}
+[0.099825] (-) TimerEvent: {}
+[0.108267] (estun_control) StdoutLine: {'line': b'[ 87%] \x1b[32mBuilding CXX object CMakeFiles/estun_tcp_driver.dir/src/estun_tcp_driver.cpp.o\x1b[0m\n'}
+[0.199928] (-) TimerEvent: {}
+[0.300189] (-) TimerEvent: {}
+[0.400514] (-) TimerEvent: {}
+[0.500799] (-) TimerEvent: {}
+[0.601077] (-) TimerEvent: {}
+[0.701388] (-) TimerEvent: {}
+[0.801703] (-) TimerEvent: {}
+[0.901992] (-) TimerEvent: {}
+[1.002303] (-) TimerEvent: {}
+[1.102603] (-) TimerEvent: {}
+[1.202886] (-) TimerEvent: {}
+[1.303178] (-) TimerEvent: {}
+[1.403486] (-) TimerEvent: {}
+[1.503793] (-) TimerEvent: {}
+[1.604103] (-) TimerEvent: {}
+[1.704447] (-) TimerEvent: {}
+[1.804740] (-) TimerEvent: {}
+[1.905028] (-) TimerEvent: {}
+[2.005343] (-) TimerEvent: {}
+[2.105641] (-) TimerEvent: {}
+[2.205927] (-) TimerEvent: {}
+[2.306239] (-) TimerEvent: {}
+[2.406560] (-) TimerEvent: {}
+[2.506887] (-) TimerEvent: {}
+[2.607215] (-) TimerEvent: {}
+[2.707517] (-) TimerEvent: {}
+[2.807796] (-) TimerEvent: {}
+[2.908081] (-) TimerEvent: {}
+[3.008413] (-) TimerEvent: {}
+[3.108698] (-) TimerEvent: {}
+[3.208972] (-) TimerEvent: {}
+[3.309241] (-) TimerEvent: {}
+[3.409502] (-) TimerEvent: {}
+[3.509763] (-) TimerEvent: {}
+[3.610025] (-) TimerEvent: {}
+[3.710310] (-) TimerEvent: {}
+[3.810623] (-) TimerEvent: {}
+[3.910938] (-) TimerEvent: {}
+[4.011264] (-) TimerEvent: {}
+[4.111572] (-) TimerEvent: {}
+[4.211884] (-) TimerEvent: {}
+[4.312191] (-) TimerEvent: {}
+[4.412515] (-) TimerEvent: {}
+[4.512817] (-) TimerEvent: {}
+[4.613118] (-) TimerEvent: {}
+[4.713439] (-) TimerEvent: {}
+[4.813741] (-) TimerEvent: {}
+[4.914042] (-) TimerEvent: {}
+[5.014343] (-) TimerEvent: {}
+[5.114645] (-) TimerEvent: {}
+[5.214957] (-) TimerEvent: {}
+[5.257733] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:\x1b[m\x1b[K In lambda function:\n'}
+[5.257957] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:25:115:\x1b[m\x1b[K \x1b[01;35m\x1b[Kwarning: \x1b[m\x1b[Kunused parameter \xe2\x80\x98\x1b[01m\x1b[Kgoal\x1b[m\x1b[K\xe2\x80\x99 [\x1b[01;35m\x1b[K\x1b]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter\x07-Wunused-parameter\x1b]8;;\x07\x1b[m\x1b[K]\n'}
+[5.258047] (estun_control) StderrLine: {'line': b'   25 |       auto handle_goal = [this](const rclcpp_action::GoalUUID & uuid, \x1b[01;35m\x1b[Kstd::shared_ptr<const JointPositions::Goal> goal\x1b[m\x1b[K){\n'}
+[5.258130] (estun_control) StderrLine: {'line': b'      |                                                                       \x1b[01;35m\x1b[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~\x1b[m\x1b[K\n'}
+[5.265780] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:\x1b[m\x1b[K In constructor \xe2\x80\x98\x1b[01m\x1b[KestunDriver::\x1b[01;32m\x1b[KestunDriver\x1b[m\x1b[K()\x1b[m\x1b[K\xe2\x80\x99:\n'}
+[5.265988] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:31:57:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[K\xe2\x80\x98\x1b[01m\x1b[KGoalHandle\x1b[m\x1b[K\xe2\x80\x99 was not declared in this scope\n'}
+[5.266097] (estun_control) StderrLine: {'line': b'   31 |       auto handle_cancel = [this](const std::shared_ptr<\x1b[01;31m\x1b[KGoalHandle\x1b[m\x1b[K> goal_handle){\n'}
+[5.266202] (estun_control) StderrLine: {'line': b'      |                                                         \x1b[01;31m\x1b[K^~~~~~~~~~\x1b[m\x1b[K\n'}
+[5.266317] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:31:67:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Ktemplate argument 1 is invalid\n'}
+[5.266425] (estun_control) StderrLine: {'line': b'   31 |       auto handle_cancel = [this](const std::shared_ptr<GoalHandle\x1b[01;31m\x1b[K>\x1b[m\x1b[K goal_handle){\n'}
+[5.266534] (estun_control) StderrLine: {'line': b'      |                                                                   \x1b[01;31m\x1b[K^\x1b[m\x1b[K\n'}
+[5.266637] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:31:46:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[K\xe2\x80\x98\x1b[01m\x1b[K<expression error>\x1b[m\x1b[K\xe2\x80\x99 in namespace \xe2\x80\x98\x1b[01m\x1b[Kstd\x1b[m\x1b[K\xe2\x80\x99 does not name a type\n'}
+[5.266748] (estun_control) StderrLine: {'line': b'   31 |       auto handle_cancel = [this](const std::\x1b[01;31m\x1b[Kshared_ptr<GoalHandle>\x1b[m\x1b[K goal_handle){\n'}
+[5.266851] (estun_control) StderrLine: {'line': b'      |                                              \x1b[01;31m\x1b[K^~~~~~~~~~~~~~~~~~~~~~\x1b[m\x1b[K\n'}
+[5.266964] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:35:8:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Kexpected \xe2\x80\x98\x1b[01m\x1b[K)\x1b[m\x1b[K\xe2\x80\x99 before \xe2\x80\x98\x1b[01m\x1b[K;\x1b[m\x1b[K\xe2\x80\x99 token\n'}
+[5.267075] (estun_control) StderrLine: {'line': b'   35 |       }\x1b[01;31m\x1b[K;\x1b[m\x1b[K\n'}
+[5.267178] (estun_control) StderrLine: {'line': b'      |        \x1b[01;31m\x1b[K^\x1b[m\x1b[K\n'}
+[5.267292] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:31:34:\x1b[m\x1b[K \x1b[01;36m\x1b[Knote: \x1b[m\x1b[Kto match this \xe2\x80\x98\x1b[01m\x1b[K(\x1b[m\x1b[K\xe2\x80\x99\n'}
+[5.267417] (estun_control) StderrLine: {'line': b'   31 |       auto handle_cancel = [this]\x1b[01;36m\x1b[K(\x1b[m\x1b[Kconst std::shared_ptr<GoalHandle> goal_handle){\n'}
+[5.267520] (estun_control) StderrLine: {'line': b'      |                                  \x1b[01;36m\x1b[K^\x1b[m\x1b[K\n'}
+[5.267619] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:\x1b[m\x1b[K In lambda function:\n'}
+[5.267718] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:35:8:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Kexpected \xe2\x80\x98\x1b[01m\x1b[K{\x1b[m\x1b[K\xe2\x80\x99 before \xe2\x80\x98\x1b[01m\x1b[K;\x1b[m\x1b[K\xe2\x80\x99 token\n'}
+[5.267898] (estun_control) StderrLine: {'line': b'   35 |       }\x1b[01;31m\x1b[K;\x1b[m\x1b[K\n'}
+[5.268005] (estun_control) StderrLine: {'line': b'      |        \x1b[01;31m\x1b[K^\x1b[m\x1b[K\n'}
+[5.268110] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:\x1b[m\x1b[K In lambda function:\n'}
+[5.268214] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:40:82:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Kno matching function for call to \xe2\x80\x98\x1b[01m\x1b[KestunDriver::sendJointData(const std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >&)\x1b[m\x1b[K\xe2\x80\x99\n'}
+[5.268328] (estun_control) StderrLine: {'line': b'   40 |         auto execute_in_thread = [this, goal_handle](){return \x1b[01;31m\x1b[Kthis->sendJointData(goal_handle)\x1b[m\x1b[K;};\n'}
+[5.268438] (estun_control) StderrLine: {'line': b'      |                                                               \x1b[01;31m\x1b[K~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~\x1b[m\x1b[K\n'}
+[5.268545] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:82:10:\x1b[m\x1b[K \x1b[01;36m\x1b[Knote: \x1b[m\x1b[Kcandidate: \xe2\x80\x98\x1b[01m\x1b[Kvoid estunDriver::\x1b[01;32m\x1b[KsendJointData\x1b[m\x1b[K()\x1b[m\x1b[K\xe2\x80\x99\n'}
+[5.268644] (estun_control) StderrLine: {'line': b'   82 |     void \x1b[01;36m\x1b[KsendJointData\x1b[m\x1b[K();\n'}
+[5.268741] (estun_control) StderrLine: {'line': b'      |          \x1b[01;36m\x1b[K^~~~~~~~~~~~~\x1b[m\x1b[K\n'}
+[5.268836] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:82:10:\x1b[m\x1b[K \x1b[01;36m\x1b[Knote: \x1b[m\x1b[K  candidate expects 0 arguments, 1 provided\n'}
+[5.268985] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:\x1b[m\x1b[K In constructor \xe2\x80\x98\x1b[01m\x1b[KestunDriver::\x1b[01;32m\x1b[KestunDriver\x1b[m\x1b[K()\x1b[m\x1b[K\xe2\x80\x99:\n'}
+[5.269168] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:44:141:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Ka function-definition is not allowed here before \xe2\x80\x98\x1b[01m\x1b[K{\x1b[m\x1b[K\xe2\x80\x99 token\n'}
+[5.269296] (estun_control) StderrLine: {'line': b'   44 |       rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_configure(const rclcpp_lifecycle::State & previous_state)\x1b[01;31m\x1b[K{\x1b[m\x1b[K\n'}
+[5.269404] (estun_control) StderrLine: {'line': b'      |                                                                                                                                             \x1b[01;31m\x1b[K^\x1b[m\x1b[K\n'}
+[5.269511] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:49:140:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Ka function-definition is not allowed here before \xe2\x80\x98\x1b[01m\x1b[K{\x1b[m\x1b[K\xe2\x80\x99 token\n'}
+[5.269621] (estun_control) StderrLine: {'line': b'   49 |       rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_activate(const rclcpp_lifecycle::State & previous_state)\x1b[01;31m\x1b[K{\x1b[m\x1b[K\n'}
+[5.269725] (estun_control) StderrLine: {'line': b'      |                                                                                                                                            \x1b[01;31m\x1b[K^\x1b[m\x1b[K\n'}
+[5.269833] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:56:142:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Ka function-definition is not allowed here before \xe2\x80\x98\x1b[01m\x1b[K{\x1b[m\x1b[K\xe2\x80\x99 token\n'}
+[5.269939] (estun_control) StderrLine: {'line': b'   56 |       rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_deactivate(const rclcpp_lifecycle::State & previous_state)\x1b[01;31m\x1b[K{\x1b[m\x1b[K\n'}
+[5.270044] (estun_control) StderrLine: {'line': b'      |                                                                                                                                              \x1b[01;31m\x1b[K^\x1b[m\x1b[K\n'}
+[5.270148] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:63:139:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Ka function-definition is not allowed here before \xe2\x80\x98\x1b[01m\x1b[K{\x1b[m\x1b[K\xe2\x80\x99 token\n'}
+[5.270269] (estun_control) StderrLine: {'line': b'   63 |       rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_cleanup(const rclcpp_lifecycle::State & previous_state)\x1b[01;31m\x1b[K{\x1b[m\x1b[K\n'}
+[5.270390] (estun_control) StderrLine: {'line': b'      |                                                                                                                                           \x1b[01;31m\x1b[K^\x1b[m\x1b[K\n'}
+[5.270501] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:70:140:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Ka function-definition is not allowed here before \xe2\x80\x98\x1b[01m\x1b[K{\x1b[m\x1b[K\xe2\x80\x99 token\n'}
+[5.270603] (estun_control) StderrLine: {'line': b'   70 |       rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_shutdown(const rclcpp_lifecycle::State & previous_state)\x1b[01;31m\x1b[K{\x1b[m\x1b[K\n'}
+[5.270706] (estun_control) StderrLine: {'line': b'      |                                                                                                                                            \x1b[01;31m\x1b[K^\x1b[m\x1b[K\n'}
+[5.315061] (-) TimerEvent: {}
+[5.415325] (-) TimerEvent: {}
+[5.515594] (-) TimerEvent: {}
+[5.584972] (estun_control) StderrLine: {'line': b'In file included from \x1b[01m\x1b[K/usr/include/c++/13/stop_token:37\x1b[m\x1b[K,\n'}
+[5.585176] (estun_control) StderrLine: {'line': b'                 from \x1b[01m\x1b[K/usr/include/c++/13/condition_variable:49\x1b[m\x1b[K,\n'}
+[5.585298] (estun_control) StderrLine: {'line': b'                 from \x1b[01m\x1b[K/usr/include/c++/13/future:41\x1b[m\x1b[K,\n'}
+[5.585406] (estun_control) StderrLine: {'line': b'                 from \x1b[01m\x1b[K/opt/ros/jazzy/include/rclcpp/rclcpp/client.hpp:20\x1b[m\x1b[K,\n'}
+[5.585519] (estun_control) StderrLine: {'line': b'                 from \x1b[01m\x1b[K/opt/ros/jazzy/include/rclcpp/rclcpp/callback_group.hpp:24\x1b[m\x1b[K,\n'}
+[5.585624] (estun_control) StderrLine: {'line': b'                 from \x1b[01m\x1b[K/opt/ros/jazzy/include/rclcpp_lifecycle/rclcpp_lifecycle/lifecycle_node.hpp:56\x1b[m\x1b[K,\n'}
+[5.585728] (estun_control) StderrLine: {'line': b'                 from \x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:1\x1b[m\x1b[K:\n'}
+[5.585828] (estun_control) StderrLine: {'line': b'/usr/include/c++/13/bits/std_thread.h: In instantiation of \xe2\x80\x98\x1b[01m\x1b[Kstd::thread::\x1b[01;32m\x1b[Kthread\x1b[m\x1b[K(_Callable&&, _Args&& ...) \x1b[35m\x1b[K[with _Callable = estunDriver::estunDriver()::<lambda(std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >)>::<lambda()>&; _Args = {}; <template-parameter-1-3> = void]\x1b[m\x1b[K\x1b[m\x1b[K\xe2\x80\x99:\n'}
+[5.585945] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:41:38:\x1b[m\x1b[K   required from here\n'}
+[5.586047] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/usr/include/c++/13/bits/std_thread.h:157:72:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Kstatic assertion failed: std::thread arguments must be invocable after conversion to rvalues\n'}
+[5.586152] (estun_control) StderrLine: {'line': b'  157 |                                       typename decay<_Args>::type...>::\x1b[01;31m\x1b[Kvalue\x1b[m\x1b[K,\n'}
+[5.586281] (estun_control) StderrLine: {'line': b'      |                                                                        \x1b[01;31m\x1b[K^~~~~\x1b[m\x1b[K\n'}
+[5.586385] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/usr/include/c++/13/bits/std_thread.h:157:72:\x1b[m\x1b[K \x1b[01;36m\x1b[Knote: \x1b[m\x1b[K\xe2\x80\x98\x1b[01m\x1b[Kstd::integral_constant<bool, false>::value\x1b[m\x1b[K\xe2\x80\x99 evaluates to false\n'}
+[5.587430] (estun_control) StderrLine: {'line': b'/usr/include/c++/13/bits/std_thread.h: In instantiation of \xe2\x80\x98\x1b[01m\x1b[Kstruct std::thread::_Invoker<std::tuple<estunDriver::estunDriver()::<lambda(std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >)>::<lambda()> > >\x1b[m\x1b[K\xe2\x80\x99:\n'}
+[5.587556] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/usr/include/c++/13/bits/std_thread.h:236:13:\x1b[m\x1b[K   required from \xe2\x80\x98\x1b[01m\x1b[Kstruct std::thread::_State_impl<std::thread::_Invoker<std::tuple<estunDriver::estunDriver()::<lambda(std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >)>::<lambda()> > > >\x1b[m\x1b[K\xe2\x80\x99\n'}
+[5.587668] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/usr/include/c++/13/bits/std_thread.h:164:29:\x1b[m\x1b[K   required from \xe2\x80\x98\x1b[01m\x1b[Kstd::thread::\x1b[01;32m\x1b[Kthread\x1b[m\x1b[K(_Callable&&, _Args&& ...) \x1b[35m\x1b[K[with _Callable = estunDriver::estunDriver()::<lambda(std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >)>::<lambda()>&; _Args = {}; <template-parameter-1-3> = void]\x1b[m\x1b[K\x1b[m\x1b[K\xe2\x80\x99\n'}
+[5.587787] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:41:38:\x1b[m\x1b[K   required from here\n'}
+[5.587898] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/usr/include/c++/13/bits/std_thread.h:291:11:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Kno type named \xe2\x80\x98\x1b[01m\x1b[Ktype\x1b[m\x1b[K\xe2\x80\x99 in \xe2\x80\x98\x1b[01m\x1b[Kstruct std::thread::_Invoker<std::tuple<estunDriver::estunDriver()::<lambda(std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >)>::<lambda()> > >::__result<std::tuple<estunDriver::estunDriver()::<lambda(std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >)>::<lambda()> > >\x1b[m\x1b[K\xe2\x80\x99\n'}
+[5.588021] (estun_control) StderrLine: {'line': b'  291 |           \x1b[01;31m\x1b[K_M_invoke\x1b[m\x1b[K(_Index_tuple<_Ind...>)\n'}
+[5.588128] (estun_control) StderrLine: {'line': b'      |           \x1b[01;31m\x1b[K^~~~~~~~~\x1b[m\x1b[K\n'}
+[5.588234] (estun_control) StderrLine: {'line': b'\x1b[01m\x1b[K/usr/include/c++/13/bits/std_thread.h:295:9:\x1b[m\x1b[K \x1b[01;31m\x1b[Kerror: \x1b[m\x1b[Kno type named \xe2\x80\x98\x1b[01m\x1b[Ktype\x1b[m\x1b[K\xe2\x80\x99 in \xe2\x80\x98\x1b[01m\x1b[Kstruct std::thread::_Invoker<std::tuple<estunDriver::estunDriver()::<lambda(std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >)>::<lambda()> > >::__result<std::tuple<estunDriver::estunDriver()::<lambda(std::shared_ptr<rclcpp_action::ClientGoalHandle<robot_interfaces::action::JointPositions> >)>::<lambda()> > >\x1b[m\x1b[K\xe2\x80\x99\n'}
+[5.588352] (estun_control) StderrLine: {'line': b'  295 |         \x1b[01;31m\x1b[Koperator\x1b[m\x1b[K()()\n'}
+[5.588455] (estun_control) StderrLine: {'line': b'      |         \x1b[01;31m\x1b[K^~~~~~~~\x1b[m\x1b[K\n'}
+[5.615692] (-) TimerEvent: {}
+[5.715963] (-) TimerEvent: {}
+[5.816265] (-) TimerEvent: {}
+[5.916569] (-) TimerEvent: {}
+[6.016867] (-) TimerEvent: {}
+[6.117160] (-) TimerEvent: {}
+[6.217466] (-) TimerEvent: {}
+[6.317766] (-) TimerEvent: {}
+[6.418077] (-) TimerEvent: {}
+[6.518398] (-) TimerEvent: {}
+[6.618707] (-) TimerEvent: {}
+[6.719014] (-) TimerEvent: {}
+[6.819323] (-) TimerEvent: {}
+[6.919631] (-) TimerEvent: {}
+[7.019922] (-) TimerEvent: {}
+[7.120223] (-) TimerEvent: {}
+[7.220531] (-) TimerEvent: {}
+[7.320832] (-) TimerEvent: {}
+[7.421134] (-) TimerEvent: {}
+[7.521445] (-) TimerEvent: {}
+[7.621733] (-) TimerEvent: {}
+[7.722027] (-) TimerEvent: {}
+[7.822325] (-) TimerEvent: {}
+[7.922621] (-) TimerEvent: {}
+[8.022920] (-) TimerEvent: {}
+[8.123213] (-) TimerEvent: {}
+[8.223529] (-) TimerEvent: {}
+[8.323855] (-) TimerEvent: {}
+[8.424164] (-) TimerEvent: {}
+[8.434660] (estun_control) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/estun_tcp_driver.dir/build.make:76: CMakeFiles/estun_tcp_driver.dir/src/estun_tcp_driver.cpp.o] Fehler 1\n'}
+[8.435259] (estun_control) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:221: CMakeFiles/estun_tcp_driver.dir/all] Fehler 2\n'}
+[8.435634] (estun_control) StderrLine: {'line': b'gmake: *** [Makefile:146: all] Fehler 2\n'}
+[8.438404] (estun_control) CommandEnded: {'returncode': 2}
+[8.446482] (estun_control) JobEnded: {'identifier': 'estun_control', 'rc': 2}
+[8.456856] (-) EventReactorShutdown: {}

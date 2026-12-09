@@ -1576,4 +1576,32 @@ CMakeFiles/estun_tcp_driver.dir/src/estun_tcp_driver.cpp.o: \
  /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/get_node_services_interface.hpp \
  /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_services_interface_traits.hpp \
  /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/get_node_logging_interface.hpp \
- /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_logging_interface_traits.hpp
+ /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_logging_interface_traits.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/joint_positions.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__struct.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__struct.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__builder.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__traits.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__traits.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/action/detail/joint_positions__type_support.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/waypoints_angle.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__builder.hpp \
+ /home/mario/master_ws/install/robot_interfaces/include/robot_interfaces/robot_interfaces/msg/detail/waypoints_angle__type_support.hpp \
+ /usr/include/netinet/in.h /usr/include/x86_64-linux-gnu/sys/socket.h \
+ /usr/include/x86_64-linux-gnu/bits/types/struct_iovec.h \
+ /usr/include/x86_64-linux-gnu/bits/socket.h \
+ /usr/include/x86_64-linux-gnu/bits/socket_type.h \
+ /usr/include/x86_64-linux-gnu/bits/sockaddr.h \
+ /usr/include/x86_64-linux-gnu/asm/socket.h \
+ /usr/include/asm-generic/socket.h /usr/include/linux/posix_types.h \
+ /usr/include/linux/stddef.h \
+ /usr/include/x86_64-linux-gnu/asm/posix_types.h \
+ /usr/include/x86_64-linux-gnu/asm/posix_types_64.h \
+ /usr/include/asm-generic/posix_types.h \
+ /usr/include/x86_64-linux-gnu/asm/bitsperlong.h \
+ /usr/include/asm-generic/bitsperlong.h \
+ /usr/include/x86_64-linux-gnu/asm/sockios.h \
+ /usr/include/asm-generic/sockios.h \
+ /usr/include/x86_64-linux-gnu/bits/types/struct_osockaddr.h \
+ /usr/include/x86_64-linux-gnu/bits/in.h

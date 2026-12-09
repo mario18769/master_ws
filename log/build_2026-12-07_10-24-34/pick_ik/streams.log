@@ -1,0 +1,294 @@
+[0.483s] Invoking command in '/home/mario/master_ws/build/pick_ik': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mario/master_ws/build/pick_ik -- -j12 -l12
+[0.650s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.911s] -- Found ament_cmake_ros: 0.12.1 (/opt/ros/jazzy/share/ament_cmake_ros/cmake)
+[0.914s] -- Found generate_parameter_library: 0.7.6 (/opt/ros/jazzy/share/generate_parameter_library/cmake)
+[0.914s] -- Found rclcpp: 28.1.22 (/opt/ros/jazzy/share/rclcpp/cmake)
+[1.025s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[1.026s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[1.027s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.049s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.051s] -- Found rmw_implementation_cmake: 7.3.3 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[1.051s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[1.134s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.240s] -- Found tcb_span: 1.3.2 (/opt/ros/jazzy/share/tcb_span/cmake)
+[1.240s] -- Found rclcpp_lifecycle: 28.1.22 (/opt/ros/jazzy/share/rclcpp_lifecycle/cmake)
+[1.288s] -- Found parameter_traits: 0.7.6 (/opt/ros/jazzy/share/parameter_traits/cmake)
+[1.294s] -- Found moveit_core: 2.12.4 (/opt/ros/jazzy/share/moveit_core/cmake)
+[1.516s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[2.350s] -- Configuring done (1.8s)
+[2.429s] -- Generating done (0.1s)
+[2.442s] -- Build files have been written to: /home/mario/master_ws/build/pick_ik
+[2.502s] [  2%] Built target pick_ik_parameters
+[2.576s] [  3%] [32mBuilding CXX object CMakeFiles/pick_ik_plugin.dir/src/forward_kinematics.cpp.o[0m
+[2.576s] [  3%] [32mBuilding CXX object CMakeFiles/pick_ik_plugin.dir/src/fk_moveit.cpp.o[0m
+[2.578s] [  4%] [32mBuilding CXX object CMakeFiles/pick_ik_plugin.dir/src/goal.cpp.o[0m
+[2.578s] [  6%] [32mBuilding CXX object CMakeFiles/pick_ik_plugin.dir/src/pick_ik_plugin.cpp.o[0m
+[2.579s] [  6%] [32mBuilding CXX object CMakeFiles/pick_ik_plugin.dir/src/ik_memetic.cpp.o[0m
+[2.580s] [  7%] [32mBuilding CXX object CMakeFiles/pick_ik_plugin.dir/src/ik_gradient.cpp.o[0m
+[2.584s] [  8%] [32mBuilding CXX object CMakeFiles/pick_ik_plugin.dir/src/robot.cpp.o[0m
+[2.631s] [ 93%] Built target Catch2
+[2.673s] [ 95%] Built target Catch2WithMain
+[3.460s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/forward_kinematics.hpp:6[m[K,
+[3.460s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/forward_kinematics.cpp:1[m[K:
+[3.460s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[3.461s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[3.461s]       |                                                                             [01;36m[K^[m[K
+[4.501s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:6[m[K,
+[4.501s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/fk_moveit.cpp:1[m[K:
+[4.501s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[4.501s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[4.501s]       |                                                                       [01;36m[K^[m[K
+[4.501s] 
+[4.790s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:6[m[K,
+[4.791s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:3[m[K,
+[4.791s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/ik_gradient.cpp:1[m[K:
+[4.791s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[4.791s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[4.791s]       |                                                                             [01;36m[K^[m[K
+[5.107s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[5.107s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/robot.cpp:1[m[K:
+[5.107s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[5.107s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[5.107s]       |                                                                             [01;36m[K^[m[K
+[5.214s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:6[m[K,
+[5.215s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:3[m[K,
+[5.215s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/ik_memetic.cpp:1[m[K:
+[5.215s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[5.215s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[5.215s]       |                                                                             [01;36m[K^[m[K
+[5.411s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:6[m[K,
+[5.411s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/pick_ik_plugin.cpp:1[m[K:
+[5.412s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[5.412s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[5.412s]       |                                                                             [01;36m[K^[m[K
+[5.532s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:6[m[K,
+[5.533s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/goal.cpp:1[m[K:
+[5.533s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[5.533s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[5.533s]       |                                                                             [01;36m[K^[m[K
+[5.870s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/forward_kinematics.hpp:7[m[K:
+[5.870s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[5.870s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[5.870s]       |                                                                             [01;36m[K^[m[K
+[6.043s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:7[m[K:
+[6.050s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[6.051s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[6.051s]       |                                                                             [01;36m[K^[m[K
+[13.365s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:7[m[K:
+[13.366s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[13.366s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[13.366s]       |                                                                             [01;36m[K^[m[K
+[13.666s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[13.666s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:4[m[K:
+[13.666s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[13.666s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[13.666s]       |                                                                             [01;36m[K^[m[K
+[13.682s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:8[m[K:
+[13.682s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/kinematics_base/kinematics_base.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[13.682s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[13.682s]       |                                                                             [01;36m[K^[m[K
+[14.383s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:7[m[K:
+[14.402s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[14.422s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[14.435s]       |                                                                       [01;36m[K^[m[K
+[14.447s] 
+[17.317s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/src/fk_moveit.cpp:6[m[K:
+[17.336s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_state/robot_state.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[17.336s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[17.336s]       |                                                                       [01;36m[K^[m[K
+[17.336s] 
+[18.225s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:7[m[K:
+[18.225s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[18.226s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[18.226s]       |                                                                             [01;36m[K^[m[K
+[18.467s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[18.472s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:4[m[K,
+[18.473s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/pick_ik_plugin.cpp:2[m[K:
+[18.473s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[18.473s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[18.473s]       |                                                                             [01;36m[K^[m[K
+[18.477s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:8[m[K:
+[18.478s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/kinematics_base/kinematics_base.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[18.478s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[18.478s]       |                                                                             [01;36m[K^[m[K
+[18.632s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:7[m[K:
+[18.632s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[18.633s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[18.634s]       |                                                                             [01;36m[K^[m[K
+[18.833s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:8[m[K:
+[18.834s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[18.834s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[18.834s]       |                                                                             [01;36m[K^[m[K
+[18.865s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[18.865s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:4[m[K,
+[18.865s]                  from [01m[K/home/mario/master_ws/src/pick_ik/src/goal.cpp:2[m[K:
+[18.866s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[18.866s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[18.866s]       |                                                                             [01;36m[K^[m[K
+[18.876s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:8[m[K:
+[18.877s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/kinematics_base/kinematics_base.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[18.877s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[18.877s]       |                                                                             [01;36m[K^[m[K
+[18.897s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/src/goal.cpp:11[m[K:
+[18.897s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_state/robot_state.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[18.898s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[18.898s]       |                                                                             [01;36m[K^[m[K
+[19.623s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:7[m[K:
+[19.625s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[19.625s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[19.625s]       |                                                                             [01;36m[K^[m[K
+[19.899s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[19.899s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:4[m[K:
+[19.899s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[19.899s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[19.899s]       |                                                                             [01;36m[K^[m[K
+[19.904s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:8[m[K:
+[19.905s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/kinematics_base/kinematics_base.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[19.905s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[19.905s]       |                                                                             [01;36m[K^[m[K
+[31.369s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/src/pick_ik_plugin.cpp:13[m[K:
+[31.374s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_state/robot_state.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[31.374s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[31.374s]       |                                                                             [01;36m[K^[m[K
+[34.841s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/src/robot.cpp:14[m[K:
+[34.845s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_state/robot_state.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[34.846s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[34.846s]       |                                                                             [01;36m[K^[m[K
+[44.709s] [ 95%] [32m[1mLinking CXX shared library libpick_ik_plugin.so[0m
+[45.189s] [ 95%] Built target pick_ik_plugin
+[45.254s] [ 96%] [32mBuilding CXX object tests/CMakeFiles/test-pick_ik.dir/goal_tests.cpp.o[0m
+[45.261s] [ 97%] [32mBuilding CXX object tests/CMakeFiles/test-pick_ik.dir/ik_tests.cpp.o[0m
+[46.854s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:6[m[K,
+[46.854s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:3[m[K,
+[46.854s]                  from [01m[K/home/mario/master_ws/src/pick_ik/tests/goal_tests.cpp:1[m[K:
+[46.854s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[46.854s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[46.855s]       |                                                                       [01;36m[K^[m[K
+[46.855s] 
+[46.870s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:6[m[K,
+[46.870s]                  from [01m[K/home/mario/master_ws/src/pick_ik/tests/ik_tests.cpp:1[m[K:
+[46.870s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[46.870s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[46.870s]       |                                                                             [01;36m[K^[m[K
+[48.359s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:7[m[K:
+[48.359s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[48.359s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[48.360s]       |                                                                             [01;36m[K^[m[K
+[48.422s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[48.422s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:4[m[K,
+[48.422s]                  from [01m[K/home/mario/master_ws/src/pick_ik/tests/ik_tests.cpp:2[m[K:
+[48.423s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[48.423s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[48.423s]       |                                                                             [01;36m[K^[m[K
+[48.426s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:8[m[K:
+[48.426s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/kinematics_base/kinematics_base.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[48.426s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[48.426s]       |                                                                             [01;36m[K^[m[K
+[48.462s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:7[m[K:
+[48.462s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[48.462s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[48.462s]       |                                                                       [01;36m[K^[m[K
+[48.462s] 
+[48.496s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[48.496s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:4[m[K:
+[48.496s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[48.496s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[48.496s]       |                                                                       [01;36m[K^[m[K
+[48.496s] 
+[48.498s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:8[m[K:
+[48.498s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/kinematics_base/kinematics_base.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[48.498s]    50 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[48.498s]       |                                                                       [01;36m[K^[m[K
+[48.498s] 
+[49.495s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/tests/ik_tests.cpp:13[m[K:
+[49.495s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/utils/robot_model_test_utils.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[49.496s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[49.496s]       |                                                                             [01;36m[K^[m[K
+[50.918s] [ 98%] [32mBuilding CXX object tests/CMakeFiles/test-pick_ik.dir/ik_memetic_tests.cpp.o[0m
+[50.921s] [ 99%] [32mBuilding CXX object tests/CMakeFiles/test-pick_ik.dir/robot_tests.cpp.o[0m
+[52.192s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[52.192s]                  from [01m[K/home/mario/master_ws/src/pick_ik/tests/robot_tests.cpp:1[m[K:
+[52.193s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[52.193s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[52.193s]       |                                                                       [01;36m[K^[m[K
+[52.193s] 
+[52.204s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:6[m[K,
+[52.204s]                  from [01m[K/home/mario/master_ws/src/pick_ik/tests/ik_memetic_tests.cpp:1[m[K:
+[52.204s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[52.205s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[52.205s]       |                                                                             [01;36m[K^[m[K
+[52.321s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:7[m[K:
+[52.322s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model_group.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[52.322s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[52.322s]       |                                                                       [01;36m[K^[m[K
+[52.322s] 
+[53.204s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:8[m[K:
+[53.205s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[53.205s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[53.205s]       |                                                                       [01;36m[K^[m[K
+[53.205s] 
+[53.238s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/fk_moveit.hpp:7[m[K:
+[53.238s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/robot_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[53.238s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[53.238s]       |                                                                             [01;36m[K^[m[K
+[53.267s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:6[m[K,
+[53.267s]                  from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:4[m[K,
+[53.267s]                  from [01m[K/home/mario/master_ws/src/pick_ik/tests/ik_memetic_tests.cpp:2[m[K:
+[53.267s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/robot_model/joint_model.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[53.268s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[53.268s]       |                                                                             [01;36m[K^[m[K
+[53.269s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/include/pick_ik/goal.hpp:8[m[K:
+[53.269s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/kinematics_base/kinematics_base.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[53.269s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[53.269s]       |                                                                             [01;36m[K^[m[K
+[54.018s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/tests/robot_tests.cpp:7[m[K:
+[54.018s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/utils/robot_model_test_utils.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[54.018s]    51 | a message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[54.019s]       |                                                                       [01;36m[K^[m[K
+[54.019s] 
+[54.149s] In file included from [01m[K/home/mario/master_ws/src/pick_ik/tests/ik_memetic_tests.cpp:14[m[K:
+[54.149s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/utils/robot_model_test_utils.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[54.149s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[54.149s]       |                                                                             [01;36m[K^[m[K
+[56.022s] [100%] [32m[1mLinking CXX executable test-pick_ik[0m
+[57.350s] [100%] Built target test-pick_ik
+[57.453s] Invoked command in '/home/mario/master_ws/build/pick_ik' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mario/master_ws/build/pick_ik -- -j12 -l12
+[57.483s] Invoking command in '/home/mario/master_ws/build/pick_ik': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/mario/master_ws/build/pick_ik
+[57.513s] -- Install configuration: ""
+[57.514s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik
+[57.514s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik_parameters.hpp
+[57.517s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/pick_ik_kinematics_description.xml
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik/robot.hpp
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik/goal.hpp
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik/ik_memetic.hpp
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik/pick_ik_plugin.hpp
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik/ik_gradient.hpp
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik/fk_moveit.hpp
+[57.518s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/include/pick_ik/pick_ik/forward_kinematics.hpp
+[57.518s] -- Installing: /home/mario/master_ws/install/pick_ik/lib/libpick_ik_plugin.so
+[57.526s] -- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/pick_ik/lib/libpick_ik_plugin.so" to ""
+[57.527s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/environment/library_path.sh
+[57.527s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/environment/library_path.dsv
+[57.528s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/ament_index/resource_index/package_run_dependencies/pick_ik
+[57.528s] -- Installing: /home/mario/master_ws/install/pick_ik/share/ament_index/resource_index/parent_prefix_path/pick_ik
+[57.529s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/environment/ament_prefix_path.sh
+[57.530s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/environment/ament_prefix_path.dsv
+[57.530s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/environment/path.sh
+[57.530s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/environment/path.dsv
+[57.530s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/local_setup.bash
+[57.530s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/local_setup.sh
+[57.530s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/local_setup.zsh
+[57.530s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/local_setup.dsv
+[57.531s] -- Installing: /home/mario/master_ws/install/pick_ik/share/pick_ik/package.dsv
+[57.532s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/ament_index/resource_index/packages/pick_ik
+[57.532s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/ament_index/resource_index/moveit_core__pluginlib__plugin/pick_ik
+[57.533s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/cmake/export_pick_ikExport.cmake
+[57.533s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/cmake/export_pick_ikExport-noconfig.cmake
+[57.536s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/cmake/ament_cmake_export_dependencies-extras.cmake
+[57.536s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/cmake/ament_cmake_export_targets-extras.cmake
+[57.536s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/cmake/pick_ikConfig.cmake
+[57.536s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/cmake/pick_ikConfig-version.cmake
+[57.539s] -- Up-to-date: /home/mario/master_ws/install/pick_ik/share/pick_ik/package.xml
+[57.554s] Invoked command in '/home/mario/master_ws/build/pick_ik' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/mario/master_ws/build/pick_ik

@@ -299,6 +299,14 @@ def setup(context):
         parameters=[{"use_sim_time": True},],
     )
 
+    estun_driver_node = Node(
+    
+        package="estun_control",
+        executable="estun_tcp_driver",
+        output="screen",
+        parameters=[{"use_sim_time": True},],
+    )
+
     master_node = ExecuteProcess(
         cmd=[
             'gnome-terminal',
@@ -438,9 +446,19 @@ def setup(context):
             OnProcessStart(
                 
                 target_action=rviz_node,
+                on_start=[estun_driver_node]
+            )
+        ), 
+
+        RegisterEventHandler(
+            OnProcessStart(
+                
+                target_action=rviz_node,
                 on_start=[master_node]
             )
         ), 
+
+        
     ]
 
     esunt_hardware_launch=[

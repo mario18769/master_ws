@@ -115,6 +115,7 @@ class MTCTaskNode
   std::vector<pose_struct> probe_pose_vec;
 
   bool end_task = false;
+  bool success_send_traj;
 };
 
 rclcpp::node_interfaces::NodeBaseInterface::SharedPtr MTCTaskNode::getNodeBaseInterface() //Getter Funktion um Node-Base Interface in node_ zu bekommen --> zugriff von außerhalb der klasse auf den node_
@@ -393,10 +394,10 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
     else{i++;}
   }
 
-  std::cout << "Prüfe Objektanzahl"<< std::endl;
+  //std::cout << "Prüfe Objektanzahl"<< std::endl;
   if(objects.empty()==true){
 
-    std::cout << "Objektliste ist leer"<< std::endl;
+    //std::cout << "Objektliste ist leer"<< std::endl;
     
     auto result = std::make_shared<MtcAction::Result>();
 
@@ -409,7 +410,7 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
   }
     
   else{
-    std::cout << "Objekte vorhanden"<< std::endl;
+    //std::cout << "Objekte vorhanden"<< std::endl;
     //Feedback für Action Client MasterNode
     auto feedback = std::make_shared<MtcAction::Feedback>();
 
@@ -443,7 +444,7 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
       task = doTask();
     }
     if(j < objects.size() && task == true){
-      std::cout << "Objekt: " <<j<< " erfolgreich gegriffen"<< std::endl;
+      //std::cout << "Objekt: " <<j<< " erfolgreich gegriffen"<< std::endl;
       std::vector<std::string> removeObjects;
       removeObjects.push_back(activeObject);
       psi.removeCollisionObjects(removeObjects);
@@ -482,6 +483,8 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
 
 void MTCTaskNode::getsendTrajPositions(){
 
+  success_send_traj = false;
+
   auto goal_msg = JointPositions::Goal();
 
   auto solution = task_.solutions().front();
@@ -496,9 +499,9 @@ void MTCTaskNode::getsendTrajPositions(){
   for(auto& iterator_1 : msg.sub_trajectory){
 
     auto& joint_names_array = iterator_1.trajectory.joint_trajectory.joint_names;
-    std::cout << "joint_names_array -Size: " << joint_names_array.size() << std::endl;
+    //std::cout << "joint_names_array -Size: " << joint_names_array.size() << std::endl;
     auto& joint_points_array = iterator_1.trajectory.joint_trajectory.points;
-    std::cout << "joint_points_array -Size : " << joint_points_array.size() << std::endl;
+    //std::cout << "joint_points_array -Size : " << joint_points_array.size() << std::endl;
     int joint_names_size = static_cast<int>(joint_names_array.size());
     // std::cout << "joint_points_array -Size : " << joint_array_size << std::endl;
     int count = 0;
@@ -512,15 +515,15 @@ void MTCTaskNode::getsendTrajPositions(){
       for (auto& iterator_2 : joint_names_array){ //Vector aus JointNames nach richtigen Joint-Names suchen und Position abspeichern
 
         std::string iterator_2_str= static_cast<std::string>(iterator_2);
-        std::cout<<"Joint-Name: " << iterator_2 << std::endl;
-        std::cout<<"Joint-Name: " << iterator_2_str << std::endl;
+        //std::cout<<"Joint-Name: " << iterator_2 << std::endl;
+        //std::cout<<"Joint-Name: " << iterator_2_str << std::endl;
 
         if (iterator_2_str.starts_with("joint_gripper")){
           std::cout << "ungültiger Joint-Name"<< std::endl;
           count++; continue;
         }
         else{ 
-          std::cout<<"Count: " << count << std::endl;
+          //std::cout<<"Count: " << count << std::endl;
           joint_name.push_back(count);
         }
         count++;
@@ -547,7 +550,7 @@ void MTCTaskNode::getsendTrajPositions(){
         goal_msg.waypoints.push_back(waypoint_angle_msg);
 
         waypoint_vec.push_back(pos_vec);
-        std::cout << "pose_vec-Size: " << pos_vec.size() << std::endl;
+        //std::cout << "pose_vec-Size: " << pos_vec.size() << std::endl;
         //std::cout<< pos_vec[0]<< " / " << pos_vec[1]<< " / " << pos_vec[2]<< " / " << pos_vec[3]<< " / " << pos_vec[4]<< " / " << pos_vec[5]<< " / " << std::endl;
         waypoints_count++;
       }
@@ -575,13 +578,14 @@ void MTCTaskNode::getsendTrajPositions(){
   };
 
   send_goal_options.feedback_callback = [this](GoalHandleJointPositions::SharedPtr,const std::shared_ptr<const JointPositions::Feedback> feedback){
-    RCLCPP_INFO(node_->get_logger(), "Feedback: ");
+    std::cout << "FEEDBACK: " << feedback->received << std::endl;
   };
 
   send_goal_options.result_callback = [this](const GoalHandleJointPositions::WrappedResult & result){
     switch (result.code) {
       case rclcpp_action::ResultCode::SUCCEEDED:
           RCLCPP_ERROR(node_->get_logger(), "Goal successful");
+          success_send_traj = result.result->success;
         break;
       case rclcpp_action::ResultCode::ABORTED:
         RCLCPP_ERROR(node_->get_logger(), "Goal was aborted");
@@ -594,6 +598,12 @@ void MTCTaskNode::getsendTrajPositions(){
         return;
     }
   };
+
+  RCLCPP_INFO(node_->get_logger(), "Sending goal MTC to Estun-Driver");
+  client_joint_data->async_send_goal(goal_msg, send_goal_options);
+
+  while(success_send_traj == false && rclcpp::ok()){sleep(3);std::cout << "Warte auf Antwort des Driver-Servers"<< std::endl;}
+  std::cout << "Succesfully send Trajektorie "<< std::endl;
 
   return;
 }

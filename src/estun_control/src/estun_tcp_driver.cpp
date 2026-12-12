@@ -112,86 +112,142 @@ void estunDriver::sendJointData(const std::shared_ptr<GoalHandleJointPositions> 
   const auto goal = goal_handle->get_goal();
 
   std::cout << "ACTION-GOAL-VALUE: " << goal->waypoints.size() << std::endl;
-
-
-  std::cout << goal->waypoints.size() << std::endl;
-
+  
   char buffer[1024] = {0};
   bool received = false;
-  char test[1024] = {'r','e','a','d','y'};
+
 
   using namespace std;
+  std::string send_string = "[";
+  cout << "----------------------------------------------START-------------------------------------------------"<< endl;
+  
+  int count_inner_loop = 0;
+  int count_outer_loop = 0;
+  std::vector<std::string> send_string_vec;
 
-    cout << "TEST einlesen über TCP"<< endl;
+  float number = goal->waypoints.size();
+  cout << "Number-Float: " << number << endl;
+  int number_packages = std::ceil(number/10);
 
   for(auto& iterator : goal->waypoints){
 
-    while(1){
+    double wert_1 = (iterator.joint_1/M_PI) * 180;
+    double wert_2 = (iterator.joint_2/M_PI) * 180;
+    double wert_3 = (iterator.joint_3/M_PI) * 180;
+    double wert_4 = (iterator.joint_4/M_PI) * 180;
+    double wert_5 = (iterator.joint_5/M_PI) * 180;
+    double wert_6 = (iterator.joint_6/M_PI) * 180;
 
-      recv(clientSocket, buffer, sizeof(buffer), 0);
-      std::string s(buffer);
+    std::string string_1 = std::to_string(wert_1); 
+    std::string string_2 = std::to_string(wert_2);
+    std::string string_3 = std::to_string(wert_3);
+    std::string string_4 = std::to_string(wert_4);
+    std::string string_5 = std::to_string(wert_5);
+    std::string string_6 = std::to_string(wert_6);
 
-      if(s == "TEST"){ cout << "String: " << s << endl; break;}
-    }
-
-    cout << "Verarbeite Waypoinst to Char-Array" << endl;
+    std::string sub_string = string_1 + "," + string_2 + "," + string_3 + "," + string_4 + "," + string_5 + "," + string_6 + ",";
     
-    char buffer_waypoint[100]={0};
-    int count = 0;
+    send_string = send_string + sub_string;
+    sub_string.clear();
 
-    char buffer_joint_1[10]={0};
-    char buffer_joint_2[10]={0};
-    char buffer_joint_3[10]={0};
-    char buffer_joint_4[10]={0};
-    char buffer_joint_5[10]={0};
-    char buffer_joint_6[10]={0};
+    if(count_inner_loop >= 9){
 
-    int buffer_joint_size_1 = snprintf(buffer_joint_1, sizeof(buffer_joint_1),"%f",iterator.joint_1);
-    int buffer_joint_size_2 = snprintf(buffer_joint_2, sizeof(buffer_joint_2),"%f",iterator.joint_2);
-    int buffer_joint_size_3 = snprintf(buffer_joint_3, sizeof(buffer_joint_3),"%f",iterator.joint_3);
-    int buffer_joint_size_4 = snprintf(buffer_joint_4, sizeof(buffer_joint_4),"%f",iterator.joint_4);
-    int buffer_joint_size_5 = snprintf(buffer_joint_5, sizeof(buffer_joint_5),"%f",iterator.joint_5);
-    int buffer_joint_size_6 = snprintf(buffer_joint_6, sizeof(buffer_joint_6),"%f",iterator.joint_6);
-
-    std::vector<char*> char_vector;
-
-    char_vector.push_back(buffer_joint_1);
-    char_vector.push_back(buffer_joint_2);
-    char_vector.push_back(buffer_joint_3);
-    char_vector.push_back(buffer_joint_4);
-    char_vector.push_back(buffer_joint_5);
-    char_vector.push_back(buffer_joint_6);
-
-    for(int i = 0; i <= 5; i++){
-
-      int count_2 = 0;
-
-      for (int j = count; j<= (count+10); j++){
-
-        buffer_waypoint[j] = char_vector[i][count_2];
-        count_2++;
-      }
+      send_string = send_string + "]";
+      //std::cout<<"Sending String_1: "<< send_string << std::endl;
+      send_string_vec.push_back(send_string);
+      count_inner_loop = 0;
+      send_string.clear();
+      send_string = "[";
+      count_outer_loop++;
+      continue;
+    }
+    else if(count_outer_loop >= (goal->waypoints.size()-1)){
       
-      count=count+10;
-      buffer_waypoint[count] = '/';
-      count++;
+      int rest = (number_packages * 10) - number;
+
+      //Auffüllen des String aus 60 Nummern
+      for (int n = 0; n < rest; n++){
+
+        send_string = send_string + "," + "0.0" + "," + "0.0" + "," + "0.0" + "," + "0.0" + "," +  "0.0" + "," + "0.0";
+      }
+
+      send_string = send_string + "]";
+      //std::cout<<"Sending String_2: "<< send_string << std::endl;
+      send_string_vec.push_back(send_string);
+      send_string.clear();
     }
 
-    cout << "Sende Char-Array" << endl;
-    send(clientSocket, buffer_waypoint,  sizeof(buffer_waypoint), 0 );
+    count_inner_loop++;
+    count_outer_loop++;
   }
+  
+  bool loop_it = true;
+  while(loop_it && rclcpp::ok()){
+    //sleep(2);
+    //cout << "Buffer-TEST" << endl;
+    recv(clientSocket, buffer, sizeof(buffer), 0);
+    std::string s(buffer);
+
+    if(s.starts_with("PackageCount")){ 
+
+      std::string package_count = std::to_string(number_packages);
+      std::string waypoint_count = std::to_string(goal->waypoints.size());
+      std::string proof = "212";
+
+      std::string package_count_send = "[" + proof + "," + package_count + "," + waypoint_count + "]";
+      //cout << "Sende Waypoint-Count: " << package_count_send << endl;
+      send(clientSocket, package_count_send.data(), package_count_send.size(), 0 );
+      for (int i = 0; i <= sizeof(buffer); i++){
+        buffer[i]={0};
+      }
+      s.clear();
+      int count_loop = 0;
+      while( (count_loop <= (number_packages-1)) && rclcpp::ok()){
+
+        recv(clientSocket, buffer, sizeof(buffer), 0);
+        std::string str(buffer);
+
+        //cout<< "STRING-BUFFER: " << str << endl;
+
+        if(str.starts_with("TEST")){ 
+          //cout << "String: " << s << endl;
+          for (int i = 0; i <= sizeof(buffer); i++){
+            buffer[i]={0};
+          }
+          str.clear();
+          send(clientSocket, send_string_vec[count_loop].data(), send_string_vec[count_loop].size(), 0);
+          //cout << "Sending Package-Number: "<< count_loop << endl;
+          count_loop++;
+        }
+        else if (str.starts_with("END")){
+          cout << "END END" << endl;
+          std::string end = "END";
+          send(clientSocket, end.data(), end.size(), 0);
+          loop_it = false;
+          break;
+        }
+        str.clear();
+      }
+    }
+    else{
+      for (int i = 0; i <= sizeof(buffer); i++){
+        buffer[i]={0};
+      }
+      continue;
+    }
+  }
+
   cout << "ENDE DRIVER FUNKTION--------------------" << endl;
 
   //Result für Action Client MasterNode
-  std::cout<<"Sending Result"<< std::endl;
+  //std::cout<<"Sending Result"<< std::endl;
   auto result = std::make_shared<JointPositions::Result>();
 
   result->success = true;
 
   goal_handle->succeed(result);
   std::cout<<"Sending Result successfully"<< std::endl;
-  
-    
+
   //Socket schließen
   // cout << "Schließe Socket"<< endl;
   // close(serverSocket);

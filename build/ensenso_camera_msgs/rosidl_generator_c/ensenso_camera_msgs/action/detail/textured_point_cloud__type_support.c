@@ -4,9 +4,9 @@
 
 #include <string.h>
 
-#include "ensenso_camera_msgs/action/detail/textured_point_cloud__struct.h"
 #include "ensenso_camera_msgs/action/detail/textured_point_cloud__type_support.h"
 #include "ensenso_camera_msgs/action/detail/textured_point_cloud__functions.h"
+#include "ensenso_camera_msgs/action/detail/textured_point_cloud__struct.h"
 #include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus

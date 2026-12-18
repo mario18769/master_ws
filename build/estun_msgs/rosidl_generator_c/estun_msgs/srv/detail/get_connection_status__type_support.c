@@ -5,9 +5,9 @@
 #include <string.h>
 
 #include "estun_msgs/srv/detail/get_connection_status__functions.h"
-#include "estun_msgs/srv/detail/get_connection_status__struct.h"
-#include "estun_msgs/srv/detail/get_connection_status__type_support.h"
 #include "rosidl_typesupport_interface/macros.h"
+#include "estun_msgs/srv/detail/get_connection_status__type_support.h"
+#include "estun_msgs/srv/detail/get_connection_status__struct.h"
 
 #ifdef __cplusplus
 extern "C"

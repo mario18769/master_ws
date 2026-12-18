@@ -5,9 +5,9 @@
 #include <string.h>
 
 #include "estun_msgs/srv/detail/get_cur_err_msg__struct.h"
-#include "estun_msgs/srv/detail/get_cur_err_msg__functions.h"
 #include "estun_msgs/srv/detail/get_cur_err_msg__type_support.h"
 #include "rosidl_typesupport_interface/macros.h"
+#include "estun_msgs/srv/detail/get_cur_err_msg__functions.h"
 
 #ifdef __cplusplus
 extern "C"

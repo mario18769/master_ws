@@ -326,7 +326,7 @@ void MtcAction_Feedback_fini_function(void * message_memory)
   typed_message->~MtcAction_Feedback();
 }
 
-static const ::rosidl_typesupport_introspection_cpp::MessageMember MtcAction_Feedback_message_member_array[1] = {
+static const ::rosidl_typesupport_introspection_cpp::MessageMember MtcAction_Feedback_message_member_array[2] = {
   {
     "object_count_feedback",  // name
     ::rosidl_typesupport_introspection_cpp::ROS_TYPE_INT8,  // type
@@ -344,13 +344,31 @@ static const ::rosidl_typesupport_introspection_cpp::MessageMember MtcAction_Fee
     nullptr,  // fetch(index, &value) function pointer
     nullptr,  // assign(index, value) function pointer
     nullptr  // resize(index) function pointer
+  },
+  {
+    "finished_planning_translate_1",  // name
+    ::rosidl_typesupport_introspection_cpp::ROS_TYPE_BOOLEAN,  // type
+    0,  // upper bound of string
+    nullptr,  // members of sub message
+    false,  // is key
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(robot_interfaces::action::MtcAction_Feedback, finished_planning_translate_1),  // bytes offset in struct
+    nullptr,  // default value
+    nullptr,  // size() function pointer
+    nullptr,  // get_const(index) function pointer
+    nullptr,  // get(index) function pointer
+    nullptr,  // fetch(index, &value) function pointer
+    nullptr,  // assign(index, value) function pointer
+    nullptr  // resize(index) function pointer
   }
 };
 
 static const ::rosidl_typesupport_introspection_cpp::MessageMembers MtcAction_Feedback_message_members = {
   "robot_interfaces::action",  // message namespace
   "MtcAction_Feedback",  // message name
-  1,  // number of fields
+  2,  // number of fields
   sizeof(robot_interfaces::action::MtcAction_Feedback),
   false,  // has_any_key_member_
   MtcAction_Feedback_message_member_array,  // message members

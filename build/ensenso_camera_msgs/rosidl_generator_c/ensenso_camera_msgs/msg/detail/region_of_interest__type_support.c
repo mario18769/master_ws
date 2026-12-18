@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "ensenso_camera_msgs/msg/detail/region_of_interest__functions.h"
+#include "ensenso_camera_msgs/msg/detail/region_of_interest__type_support.h"
 #include "ensenso_camera_msgs/msg/detail/region_of_interest__struct.h"
 #include "rosidl_typesupport_interface/macros.h"
-#include "ensenso_camera_msgs/msg/detail/region_of_interest__type_support.h"
+#include "ensenso_camera_msgs/msg/detail/region_of_interest__functions.h"
 
 #ifdef __cplusplus
 extern "C"

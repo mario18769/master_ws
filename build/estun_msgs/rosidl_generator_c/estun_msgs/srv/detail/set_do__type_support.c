@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "estun_msgs/srv/detail/set_do__functions.h"
+#include "estun_msgs/srv/detail/set_do__struct.h"
 #include "estun_msgs/srv/detail/set_do__type_support.h"
 #include "rosidl_typesupport_interface/macros.h"
-#include "estun_msgs/srv/detail/set_do__struct.h"
+#include "estun_msgs/srv/detail/set_do__functions.h"
 
 #ifdef __cplusplus
 extern "C"

@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "ensenso_camera_msgs/action/detail/telecentric_projection__type_support.h"
-#include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/action/detail/telecentric_projection__struct.h"
 #include "ensenso_camera_msgs/action/detail/telecentric_projection__functions.h"
+#include "ensenso_camera_msgs/action/detail/telecentric_projection__type_support.h"
+#include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus
 extern "C"

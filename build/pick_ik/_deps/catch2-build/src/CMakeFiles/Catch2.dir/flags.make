@@ -6,5 +6,5 @@ CXX_DEFINES = -DCatch2_EXPORTS -DROS_PACKAGE_NAME=\"pick_ik\"
 
 CXX_INCLUDES = -I/home/mario/master_ws/build/pick_ik/_deps/catch2-src/src/catch2/.. -I/home/mario/master_ws/build/pick_ik/_deps/catch2-build/generated-includes
 
-CXX_FLAGS = -fPIC
+CXX_FLAGS = -O3 -DNDEBUG -fPIC
 

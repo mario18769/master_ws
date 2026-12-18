@@ -4,8 +4,8 @@
 
 #include <string.h>
 
-#include "estun_msgs/srv/detail/get_user__struct.h"
 #include "estun_msgs/srv/detail/get_user__type_support.h"
+#include "estun_msgs/srv/detail/get_user__struct.h"
 #include "rosidl_typesupport_interface/macros.h"
 #include "estun_msgs/srv/detail/get_user__functions.h"
 

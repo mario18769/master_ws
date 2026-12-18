@@ -192,6 +192,11 @@ pub struct MtcAction_Feedback {
     #[allow(missing_docs)]
     pub object_count_feedback: i8,
 
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub finished_planning_translate_1: bool,
+
 }
 
 

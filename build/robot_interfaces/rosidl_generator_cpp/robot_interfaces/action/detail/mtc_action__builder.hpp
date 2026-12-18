@@ -140,16 +140,32 @@ namespace action
 namespace builder
 {
 
+class Init_MtcAction_Feedback_finished_planning_translate_1
+{
+public:
+  explicit Init_MtcAction_Feedback_finished_planning_translate_1(::robot_interfaces::action::MtcAction_Feedback & msg)
+  : msg_(msg)
+  {}
+  ::robot_interfaces::action::MtcAction_Feedback finished_planning_translate_1(::robot_interfaces::action::MtcAction_Feedback::_finished_planning_translate_1_type arg)
+  {
+    msg_.finished_planning_translate_1 = std::move(arg);
+    return std::move(msg_);
+  }
+
+private:
+  ::robot_interfaces::action::MtcAction_Feedback msg_;
+};
+
 class Init_MtcAction_Feedback_object_count_feedback
 {
 public:
   Init_MtcAction_Feedback_object_count_feedback()
   : msg_(::rosidl_runtime_cpp::MessageInitialization::SKIP)
   {}
-  ::robot_interfaces::action::MtcAction_Feedback object_count_feedback(::robot_interfaces::action::MtcAction_Feedback::_object_count_feedback_type arg)
+  Init_MtcAction_Feedback_finished_planning_translate_1 object_count_feedback(::robot_interfaces::action::MtcAction_Feedback::_object_count_feedback_type arg)
   {
     msg_.object_count_feedback = std::move(arg);
-    return std::move(msg_);
+    return Init_MtcAction_Feedback_finished_planning_translate_1(msg_);
   }
 
 private:

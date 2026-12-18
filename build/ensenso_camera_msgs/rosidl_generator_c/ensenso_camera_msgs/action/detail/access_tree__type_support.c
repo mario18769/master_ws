@@ -5,8 +5,8 @@
 #include <string.h>
 
 #include "ensenso_camera_msgs/action/detail/access_tree__type_support.h"
-#include "ensenso_camera_msgs/action/detail/access_tree__functions.h"
 #include "ensenso_camera_msgs/action/detail/access_tree__struct.h"
+#include "ensenso_camera_msgs/action/detail/access_tree__functions.h"
 #include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus

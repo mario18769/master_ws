@@ -213,8 +213,8 @@ void ObstaclePlanner::addProbekoerper(std::shared_ptr<GoalHandle> goal_handle){
 
     while(nomessage == true && rclcpp::ok()){
 
-        std::cout<<  "Waiting for Message" << std::endl;
-        sleep(1.0);
+        //std::cout<<  "Waiting for Message" << std::endl;
+        sleep(0.1);
     }
     nomessage = true;
 
@@ -223,10 +223,10 @@ void ObstaclePlanner::addProbekoerper(std::shared_ptr<GoalHandle> goal_handle){
 
     _move_group = new moveit::planning_interface::MoveGroupInterface(_node, "arm");
 
-    RCLCPP_INFO(this->get_logger(),"Probekoerper Message empfangen");
+    //RCLCPP_INFO(this->get_logger(),"Probekoerper Message empfangen");
     
     //Feedback für Action Client MasterNode------------------------------------------------------
-    std::cout<< "Sende OP Feedback"<< std::endl;
+    //std::cout<< "Sende OP Feedback"<< std::endl;
     auto feedback = std::make_shared<MtcAction::Feedback>();
 
     feedback->object_count_feedback = msg.array.size();
@@ -237,7 +237,7 @@ void ObstaclePlanner::addProbekoerper(std::shared_ptr<GoalHandle> goal_handle){
     if(msg.array.size()<=0){
 
         //Result für Action Client MasterNode
-        std::cout<< "Sende OP Result"<< std::endl;
+        //std::cout<< "Sende OP Result"<< std::endl;
         auto result = std::make_shared<MtcAction::Result>();
 
         result->object_count_result = 0;
@@ -245,7 +245,7 @@ void ObstaclePlanner::addProbekoerper(std::shared_ptr<GoalHandle> goal_handle){
 
         goal_handle->succeed(result);
 
-        std::cout<< "Keine Objekte mehr enthalten"<< std::endl;
+        //std::cout<< "Keine Objekte mehr enthalten"<< std::endl;
 
         return;
     }
@@ -392,7 +392,7 @@ void ObstaclePlanner::addProbekoerper(std::shared_ptr<GoalHandle> goal_handle){
         planning_scene_interface.applyCollisionObjects(apply_objects_list);
     
         //Result für Action Client MasterNode
-        std::cout<< "Sende OP Result"<< std::endl;
+        //std::cout<< "Sende OP Result"<< std::endl;
         auto result = std::make_shared<MtcAction::Result>();
 
         result->object_count_result = apply_objects_list.size();
@@ -411,7 +411,7 @@ void ObstaclePlanner::setup_world(){
     moveit::planning_interface::MoveGroupInterface *_move_group;
     moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
 
-    RCLCPP_INFO(this->get_logger(),"SetupWorld wird gestartet");
+    //RCLCPP_INFO(this->get_logger(),"SetupWorld wird gestartet");
 
     _move_group = new moveit::planning_interface::MoveGroupInterface(_node, "arm");
 

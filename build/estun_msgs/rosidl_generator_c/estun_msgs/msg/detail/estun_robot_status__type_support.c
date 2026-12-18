@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "estun_msgs/msg/detail/estun_robot_status__type_support.h"
-#include "estun_msgs/msg/detail/estun_robot_status__struct.h"
 #include "estun_msgs/msg/detail/estun_robot_status__functions.h"
+#include "estun_msgs/msg/detail/estun_robot_status__struct.h"
 #include "rosidl_typesupport_interface/macros.h"
+#include "estun_msgs/msg/detail/estun_robot_status__type_support.h"
 
 #ifdef __cplusplus
 extern "C"

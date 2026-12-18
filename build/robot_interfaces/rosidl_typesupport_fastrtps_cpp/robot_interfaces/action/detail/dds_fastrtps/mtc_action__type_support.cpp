@@ -725,6 +725,9 @@ cdr_serialize(
   // Member: object_count_feedback
   cdr << ros_message.object_count_feedback;
 
+  // Member: finished_planning_translate_1
+  cdr << (ros_message.finished_planning_translate_1 ? true : false);
+
   return true;
 }
 
@@ -736,6 +739,13 @@ cdr_deserialize(
 {
   // Member: object_count_feedback
   cdr >> ros_message.object_count_feedback;
+
+  // Member: finished_planning_translate_1
+  {
+    uint8_t tmp;
+    cdr >> tmp;
+    ros_message.finished_planning_translate_1 = tmp ? true : false;
+  }
 
   return true;
 }  // NOLINT(readability/fn_size)
@@ -757,6 +767,13 @@ get_serialized_size(
   // Member: object_count_feedback
   {
     size_t item_size = sizeof(ros_message.object_count_feedback);
+    current_alignment += item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
+
+  // Member: finished_planning_translate_1
+  {
+    size_t item_size = sizeof(ros_message.finished_planning_translate_1);
     current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
@@ -790,6 +807,12 @@ max_serialized_size_MtcAction_Feedback(
     last_member_size = array_size * sizeof(uint8_t);
     current_alignment += array_size * sizeof(uint8_t);
   }
+  // Member: finished_planning_translate_1
+  {
+    size_t array_size = 1;
+    last_member_size = array_size * sizeof(uint8_t);
+    current_alignment += array_size * sizeof(uint8_t);
+  }
 
   size_t ret_val = current_alignment - initial_alignment;
   if (is_plain) {
@@ -799,7 +822,7 @@ max_serialized_size_MtcAction_Feedback(
     using DataType = robot_interfaces::action::MtcAction_Feedback;
     is_plain =
       (
-      offsetof(DataType, object_count_feedback) +
+      offsetof(DataType, finished_planning_translate_1) +
       last_member_size
       ) == ret_val;
   }
@@ -815,6 +838,9 @@ cdr_serialize_key(
 {
   // Member: object_count_feedback
   cdr << ros_message.object_count_feedback;
+
+  // Member: finished_planning_translate_1
+  cdr << (ros_message.finished_planning_translate_1 ? true : false);
 
   return true;
 }
@@ -835,6 +861,13 @@ get_serialized_size_key(
   // Member: object_count_feedback
   {
     size_t item_size = sizeof(ros_message.object_count_feedback);
+    current_alignment += item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
+
+  // Member: finished_planning_translate_1
+  {
+    size_t item_size = sizeof(ros_message.finished_planning_translate_1);
     current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
@@ -868,6 +901,13 @@ max_serialized_size_key_MtcAction_Feedback(
     current_alignment += array_size * sizeof(uint8_t);
   }
 
+  // Member: finished_planning_translate_1
+  {
+    size_t array_size = 1;
+    last_member_size = array_size * sizeof(uint8_t);
+    current_alignment += array_size * sizeof(uint8_t);
+  }
+
   size_t ret_val = current_alignment - initial_alignment;
   if (is_plain) {
     // All members are plain, and type is not empty.
@@ -876,7 +916,7 @@ max_serialized_size_key_MtcAction_Feedback(
     using DataType = robot_interfaces::action::MtcAction_Feedback;
     is_plain =
       (
-      offsetof(DataType, object_count_feedback) +
+      offsetof(DataType, finished_planning_translate_1) +
       last_member_size
       ) == ret_val;
   }

@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "estun_msgs/srv/detail/get_tool__struct.h"
 #include "estun_msgs/srv/detail/get_tool__functions.h"
-#include "estun_msgs/srv/detail/get_tool__type_support.h"
+#include "estun_msgs/srv/detail/get_tool__struct.h"
 #include "rosidl_typesupport_interface/macros.h"
+#include "estun_msgs/srv/detail/get_tool__type_support.h"
 
 #ifdef __cplusplus
 extern "C"

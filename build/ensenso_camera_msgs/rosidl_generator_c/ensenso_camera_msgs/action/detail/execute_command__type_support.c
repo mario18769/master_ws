@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "ensenso_camera_msgs/action/detail/execute_command__type_support.h"
 #include "ensenso_camera_msgs/action/detail/execute_command__struct.h"
-#include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/action/detail/execute_command__functions.h"
+#include "ensenso_camera_msgs/action/detail/execute_command__type_support.h"
+#include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus
 extern "C"

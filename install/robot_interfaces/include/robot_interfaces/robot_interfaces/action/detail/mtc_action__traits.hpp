@@ -250,6 +250,13 @@ inline void to_flow_style_yaml(
   {
     out << "object_count_feedback: ";
     rosidl_generator_traits::value_to_yaml(msg.object_count_feedback, out);
+    out << ", ";
+  }
+
+  // member: finished_planning_translate_1
+  {
+    out << "finished_planning_translate_1: ";
+    rosidl_generator_traits::value_to_yaml(msg.finished_planning_translate_1, out);
   }
   out << "}";
 }  // NOLINT(readability/fn_size)
@@ -265,6 +272,16 @@ inline void to_block_style_yaml(
     }
     out << "object_count_feedback: ";
     rosidl_generator_traits::value_to_yaml(msg.object_count_feedback, out);
+    out << "\n";
+  }
+
+  // member: finished_planning_translate_1
+  {
+    if (indentation > 0) {
+      out << std::string(indentation, ' ');
+    }
+    out << "finished_planning_translate_1: ";
+    rosidl_generator_traits::value_to_yaml(msg.finished_planning_translate_1, out);
     out << "\n";
   }
 }  // NOLINT(readability/fn_size)

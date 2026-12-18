@@ -26,6 +26,10 @@ find_package(rclcpp_lifecycle REQUIRED)
 find_package(rclcpp_action REQUIRED)
 find_package(lifecycle_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
+find_package(PkgConfig REQUIRED)
+find_package(moveit_ros_planning REQUIRED)
+
+pkg_check_modules(LIBMODBUS REQUIRED IMPORTED_TARGET libmodbus)
 
 add_executable( master_node src/master_node.cpp ) 
 ament_target_dependencies(
@@ -65,6 +69,7 @@ ament_target_dependencies(
   robot_interfaces 
   rclcpp_lifecycle
   rclcpp_action
+  moveit_ros_planning
 )
 
 add_executable(estun_tcp_driver src/estun_tcp_driver.cpp)
@@ -82,6 +87,8 @@ $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 $<INSTALL_INTERFACE:include>)
 
 target_link_libraries(obstacle_planner Boost::thread sdformat14::sdformat14 )
+target_link_libraries(estun_tcp_driver PkgConfig::LIBMODBUS )
+
 target_compile_features(mtc_estun PUBLIC c_std_99 cxx_std_17)  # Require C99 and C++17
 
 install(TARGETS mtc_estun

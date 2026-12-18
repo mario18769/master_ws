@@ -34,6 +34,9 @@
 #include "../robot_interfaces/robot_interfaces/msg/object_pose.hpp"
 #include "../robot_interfaces/robot_interfaces/msg/waypoints_angle.hpp"
 
+#include <chrono>
+#include <moveit/robot_model_loader/robot_model_loader.h>
+
 
 
 static const rclcpp::Logger LOGGER = rclcpp::get_logger("mtc_estun");
@@ -53,7 +56,9 @@ class MTCTaskNode
     rclcpp::node_interfaces::NodeBaseInterface::SharedPtr getNodeBaseInterface();
     
 
-    bool doTask();
+    bool doGrabTask();
+    bool doTranslate1Task();
+    bool doTranslate2Task();
     void setupPlanningScene();
     void getObjects(const std::shared_ptr<GoalHandle>);
     int testAttach();
@@ -86,14 +91,11 @@ class MTCTaskNode
 
     std::vector<rclcpp::Subscription<geometry_msgs::msg::Pose>::SharedPtr> Probe_pose_;
     
-
-  
   // Compose an MTC task from a series of stages.
   mtc::Task createGrabTask();
   mtc::Task createTranslateTask_1();
   mtc::Task createTranslateTask_2();
   mtc::Task createHomeTask();
-  
   
   mtc::Task task_;
   rclcpp::Node::SharedPtr node_;
@@ -115,7 +117,15 @@ class MTCTaskNode
   std::vector<pose_struct> probe_pose_vec;
 
   bool end_task = false;
-  bool success_send_traj;
+  bool success_send_traj = false;
+  bool success_execute_traj = true;
+  int probekoerper_number;
+
+  std::shared_ptr<robot_model_loader::RobotModelLoader> robot_loader;
+  std::shared_ptr<mtc::solvers::PipelinePlanner> sampling_planner;
+  std::shared_ptr<mtc::solvers::JointInterpolationPlanner> interpolation_planner;
+  std::shared_ptr<mtc::solvers::CartesianPath> cartesian_planner;
+  
 };
 
 rclcpp::node_interfaces::NodeBaseInterface::SharedPtr MTCTaskNode::getNodeBaseInterface() //Getter Funktion um Node-Base Interface in node_ zu bekommen --> zugriff von außerhalb der klasse auf den node_
@@ -127,6 +137,12 @@ MTCTaskNode::MTCTaskNode(const rclcpp::NodeOptions& options): node_{ std::make_s
 
   tf_buffer_ = std::make_unique<tf2_ros::Buffer>(node_->get_clock());
   tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
+
+  robot_loader = std::make_shared<robot_model_loader::RobotModelLoader>(node_);
+  sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
+  interpolation_planner = std::make_shared<mtc::solvers::JointInterpolationPlanner>();
+  cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>(); //Kartesian-Planner mit Spezifikationen wird Initialisiert
+  
 
   target_frame_ = node_->declare_parameter<std::string>("world", "tcp");
 
@@ -168,7 +184,9 @@ MTCTaskNode::MTCTaskNode(const rclcpp::NodeOptions& options): node_{ std::make_s
   auto handle_accepted = [this](const std::shared_ptr<GoalHandle> goal_handle){
     // this needs to return quickly to avoid blocking the executor,
     // so we declare a lambda function to be called inside a new thread
-    auto execute_in_thread = [this, goal_handle](){return this->getObjects(goal_handle);};
+    auto execute_in_thread = [this, goal_handle](){
+      return this->getObjects(goal_handle);
+    };
     std::thread{execute_in_thread}.detach();
   };
 
@@ -396,14 +414,11 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
 
   //std::cout << "Prüfe Objektanzahl"<< std::endl;
   if(objects.empty()==true){
-
     //std::cout << "Objektliste ist leer"<< std::endl;
     
     auto result = std::make_shared<MtcAction::Result>();
-
     result->object_count_result = objects.size();
     result->success = doHome();
-
     goal_handle->succeed(result);
      
     return;
@@ -411,23 +426,20 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
     
   else{
     //std::cout << "Objekte vorhanden"<< std::endl;
-    //Feedback für Action Client MasterNode
-    auto feedback = std::make_shared<MtcAction::Feedback>();
-
-    feedback->object_count_feedback = objects.size();
-
-    goal_handle->publish_feedback(feedback);
-
     // std::cout << "Sortieren"<< std::endl;
     sort(objects.begin(), objects.end(),[](struct data a, struct data b){return a.distance < b.distance;} );
 
     //  std::cout << "Starte Task"<< std::endl;
 
     int j = 0;
-
     activeObject = objects[j].name;
+    
+    auto start_grabtask = std::chrono::steady_clock::now();
+    bool task = doGrabTask();
+    auto end_grabtask = std::chrono::steady_clock::now();
 
-    bool task = doTask();
+    std::chrono::duration<double> elapsed_grabtask = end_grabtask - start_grabtask;
+    std::cout << "Elapsed GrabTask: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_grabtask).count() << std::endl;
 
     while (task == false && j < objects.size()){
       // std::cout << "Objekt: " << j << " konnte nicht gegriffen werden, gehe zum nächsten Objekt über"<< std::endl;
@@ -435,14 +447,29 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
       if(j >= objects.size()){
 
         doHome();
-
         break;
       }
       lastactiveObject = activeObject;
       activeObject = objects[j].name;
 
-      task = doTask();
+      task = doGrabTask();
     }
+    //Wenn Grab-Task erfolgreich ist führe Translate -Tasks aus
+      std::cout << "Do TranslateTask1" << std::endl;
+      task = doTranslate1Task();
+
+      if (task == true){
+
+        std::cout << "Do TranslateTask2" << std::endl;
+        task = doTranslate2Task();
+      }
+
+      //Sende Feedback zum Start des OP und PCL - Nodes
+      auto feedback_2 = std::make_shared<MtcAction::Feedback>();
+      feedback_2->finished_planning_translate_1 = true;
+      goal_handle->publish_feedback(feedback_2);
+
+
     if(j < objects.size() && task == true){
       //std::cout << "Objekt: " <<j<< " erfolgreich gegriffen"<< std::endl;
       std::vector<std::string> removeObjects;
@@ -453,8 +480,7 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
       j = 0;
       activeObject = objects[j].name;
     }
-    
-
+  
     //Feedback für Action Client MasterNode
     auto result = std::make_shared<MtcAction::Result>();
 
@@ -483,6 +509,7 @@ void MTCTaskNode::getObjects(const std::shared_ptr<GoalHandle> goal_handle){
 
 void MTCTaskNode::getsendTrajPositions(){
 
+  auto start_send = std::chrono::steady_clock::now();
   success_send_traj = false;
 
   auto goal_msg = JointPositions::Goal();
@@ -557,8 +584,8 @@ void MTCTaskNode::getsendTrajPositions(){
     }
     sub_traj_count++;
   }
-  std::cout << "sub_traj_count: " << sub_traj_count << std::endl;
-  std::cout << "waypoint_vec_size: " << waypoint_vec.size() << std::endl;
+  //std::cout << "sub_traj_count: " << sub_traj_count << std::endl;
+  //std::cout << "waypoint_vec_size: " << waypoint_vec.size() << std::endl;
   
   if (!client_joint_data->wait_for_action_server(std::chrono::milliseconds(500))) {
     RCLCPP_ERROR(node_->get_logger(), "Action server not available after waiting");
@@ -578,14 +605,16 @@ void MTCTaskNode::getsendTrajPositions(){
   };
 
   send_goal_options.feedback_callback = [this](GoalHandleJointPositions::SharedPtr,const std::shared_ptr<const JointPositions::Feedback> feedback){
-    std::cout << "FEEDBACK: " << feedback->received << std::endl;
+    //std::cout << "FEEDBACK: " << feedback->received << std::endl;
+    success_send_traj = feedback->received;
   };
 
   send_goal_options.result_callback = [this](const GoalHandleJointPositions::WrappedResult & result){
     switch (result.code) {
       case rclcpp_action::ResultCode::SUCCEEDED:
-          RCLCPP_ERROR(node_->get_logger(), "Goal successful");
-          success_send_traj = result.result->success;
+          RCLCPP_ERROR(node_->get_logger(), "Goal successful received");
+          success_execute_traj = result.result->success;
+          //std::cout<< "Success_execute_traj: " << success_execute_traj << std::endl;
         break;
       case rclcpp_action::ResultCode::ABORTED:
         RCLCPP_ERROR(node_->get_logger(), "Goal was aborted");
@@ -599,12 +628,18 @@ void MTCTaskNode::getsendTrajPositions(){
     }
   };
 
-  RCLCPP_INFO(node_->get_logger(), "Sending goal MTC to Estun-Driver");
   client_joint_data->async_send_goal(goal_msg, send_goal_options);
+  //RCLCPP_INFO(node_->get_logger(), "Sending goal MTC to Estun-Driver");
+  // while(success_send_traj == false && rclcpp::ok()){
+  //   sleep(1);
+  //   std::cout << "Warte auf Antwort des Driver-Servers"<< std::endl;
+  //   std::cout << "success_send_traj: " << success_send_traj << std::endl;
+  // }
+  // std::cout << "Succesfully send Trajektorie "<< std::endl;
 
-  while(success_send_traj == false && rclcpp::ok()){sleep(3);std::cout << "Warte auf Antwort des Driver-Servers"<< std::endl;}
-  std::cout << "Succesfully send Trajektorie "<< std::endl;
-
+  auto end_send = std::chrono::steady_clock::now();
+  std::chrono::duration<double> elapsed_send = end_send- start_send;
+  std::cout << "Elapsed SendTraj: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_send).count() << std::endl;
   return;
 }
 
@@ -678,7 +713,7 @@ bool MTCTaskNode::doHome(){
     //Home Position Anfahren -----------------------------------------------------------------------------
     try
   {
-    RCLCPP_INFO_STREAM(LOGGER, "try to create Home");
+    RCLCPP_ERROR_STREAM(LOGGER, "try to create Home");
     task_ = createHomeTask();
   }
   catch (mtc::InitStageException& e)
@@ -696,7 +731,7 @@ bool MTCTaskNode::doHome(){
     RCLCPP_ERROR_STREAM(LOGGER, e);
     return false;
   }
-  if (!task_.plan(5))
+  if (!task_.plan(1))
   {
     RCLCPP_ERROR_STREAM(LOGGER, "Task planning failed");
     return false;
@@ -713,7 +748,7 @@ bool MTCTaskNode::doHome(){
     RCLCPP_ERROR_STREAM(LOGGER, "Task execution failed");
     return false;
   }
-  else{RCLCPP_INFO_STREAM(LOGGER, "Task execution HomeTask succeded");
+  else{RCLCPP_ERROR_STREAM(LOGGER, "Task execution HomeTask succeded");
     return true;
   }
 
@@ -721,7 +756,7 @@ bool MTCTaskNode::doHome(){
 
 }
 
-bool MTCTaskNode::doTask(){
+bool MTCTaskNode::doGrabTask(){
 
   detach_pub_[0]->publish(empty_msg);
   detach_pub_[1]->publish(empty_msg);
@@ -735,7 +770,7 @@ bool MTCTaskNode::doTask(){
   //Anfahren des Objektes und schließen des Greifers-----------------------------------------------------------------------------
   try
   {
-    RCLCPP_INFO_STREAM(LOGGER, "try to create GrabTask");
+    RCLCPP_ERROR_STREAM(LOGGER, "try to create GrabTask");
     task_ = createGrabTask();
   }
   catch (mtc::InitStageException& e)
@@ -753,46 +788,70 @@ bool MTCTaskNode::doTask(){
     RCLCPP_ERROR_STREAM(LOGGER, e);
     return false;
   }
-  if (!task_.plan(5))
+
+  auto start_grabplan = std::chrono::steady_clock::now();
+
+  if (!task_.plan(1))
   {
     RCLCPP_ERROR_STREAM(LOGGER, "Task planning failed");
     return false;
   }
   task_.introspection().publishSolution(*task_.solutions().front());
 
+  auto end_grabplan = std::chrono::steady_clock::now();
+  std::chrono::duration<double> elapsed_grabplan = end_grabplan- start_grabplan;
+  std::cout << "Elapsed GrabTask: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_grabplan).count() << std::endl;
+
+  while(success_execute_traj == false && rclcpp::ok()){
+    sleep(1);
+    std::cout << "WAITING for finishing Waypoints-Transfer" << std::endl;
+  }
+  success_execute_traj = false;
   //Trajektorie an estun_tcp_driver -Node senden
   getsendTrajPositions();
-
+  
+  auto start_grabexec= std::chrono::steady_clock::now();
   auto result = task_.execute(*task_.solutions().front());
   if (result.val != moveit_msgs::msg::MoveItErrorCodes::SUCCESS)
   {
     RCLCPP_ERROR_STREAM(LOGGER, "Task execution failed");
     return false;
   }
-  else{RCLCPP_INFO_STREAM(LOGGER, "Task execution GrabTask succeded");
+  else{RCLCPP_ERROR_STREAM(LOGGER, "Task execution GrabTask succeded");
   //return true;
   }
+  auto end_grabexec = std::chrono::steady_clock::now();
+  std::chrono::duration<double> elapsed_exec = end_grabexec- start_grabexec;
+  std::cout << "Elapsed GrabExec: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_exec).count() << std::endl;
   //--------------------------------------------------------------------------------------------------------------------------------------
-
+  
   //Call Gazbeo Attach Object
 
-  int probekoerper_number = testAttach();
+  probekoerper_number = testAttach();
 
   if (probekoerper_number <= 7){
 
     attach_pub_[probekoerper_number]->publish(empty_msg);
 
     RCLCPP_INFO_STREAM(LOGGER, "Attached succesfully");
+
+    return true;
   }
 
   else { 
     RCLCPP_INFO_STREAM(LOGGER, "Could not be Attached"); 
     std::cout << "NUMBER: " <<  probekoerper_number << std::endl;
     
-    return false;}
+    return false;
+  }
+
+  return false;
+}
+
+bool MTCTaskNode::doTranslate1Task(){
 
   //Anheben des Objektes und Absetzen auf Vermessungsstation -----------------------------------------------------------------------------
-    try
+  try
   {
     RCLCPP_INFO_STREAM(LOGGER, "try to create TranslateTask_1");
     task_ = createTranslateTask_1();
@@ -812,66 +871,98 @@ bool MTCTaskNode::doTask(){
     RCLCPP_ERROR_STREAM(LOGGER, e);
     return false;
   }
-  if (!task_.plan(5))
+  if (!task_.plan(1))
   {
     RCLCPP_ERROR_STREAM(LOGGER, "Task planning failed");
     return false;
   }
   task_.introspection().publishSolution(*task_.solutions().front());
 
-  //Trajektorie an estun_tcp_driver -Node senden
+  while(success_execute_traj == false && rclcpp::ok()){
+    sleep(1);
+    std::cout << "WAITING for finishing Waypoints-Transfer" << std::endl;
+  }
+  success_execute_traj = false;
   getsendTrajPositions();
- 
-    result = task_.execute(*task_.solutions().front());
+
+  //std::cout << "getsendTrajPositions finished" << std::endl;
+
+  auto result = task_.execute(*task_.solutions().front());
   if (result.val != moveit_msgs::msg::MoveItErrorCodes::SUCCESS)
   {
     RCLCPP_ERROR_STREAM(LOGGER, "Task execution failed");
+    detach_pub_[probekoerper_number]->publish(empty_msg);
     return false;
   }
   else{RCLCPP_INFO_STREAM(LOGGER, "Task execution GrabTask succeded");
     detach_pub_[probekoerper_number]->publish(empty_msg);
     return true;
   }
-
-  detach_pub_[probekoerper_number]->publish(empty_msg);
-
-  //------------------------------------------------------------------------------------------------------------------------------------------
-
-  // //Execute kompletten Task
-  // std::cout << "Solution Size" << task_.solutions().size() << std::endl;
-
-  // moveit_task_constructor_msgs::msg::Solution msg;
-
-  // (task_.solutions().front())->toMsg(msg);
-
-  // auto id = msg.task_id;
-  // auto sub_solutions_ = msg.sub_solution;
-  // auto sub_trajectory_ = msg.sub_trajectory;
-
-  // auto sub_sol_1 = sub_solutions_[0];
-  // auto sub_traj_1 = sub_trajectory_[0];
-
-  // moveit_task_constructor_msgs::msg::Solution sub_msg;
-
-  // sub_msg.task_id = id;
-  // sub_msg.sub_solution.push_back(sub_sol_1);
-  // sub_msg.sub_trajectory.push_back(sub_traj_1);
-
-  // moveit::task_constructor::SolutionBase BaseSolution;
-
-  // BaseSolution.appendTo(sub_msg);
-
-  // auto result = task_.execute(BaseSolution);
-
   return false;
 }
 
+bool MTCTaskNode::doTranslate2Task(){
+
+  //Anheben des Objektes und Absetzen auf Vermessungsstation -----------------------------------------------------------------------------
+  try
+  {
+    RCLCPP_INFO_STREAM(LOGGER, "try to create TranslateTask_1");
+    task_ = createTranslateTask_2();
+  }
+  catch (mtc::InitStageException& e)
+  {
+    RCLCPP_ERROR_STREAM(LOGGER, e);
+    return false;
+  }
+  try
+  { RCLCPP_INFO_STREAM(LOGGER, "Task Create TranslateTask_1 war erfolgreich, probiere nun task.init");
+    task_.init();
+  }
+  catch (mtc::InitStageException& e)
+  {
+    RCLCPP_ERROR_STREAM(LOGGER, "Fehler bei Initialisierung");
+    RCLCPP_ERROR_STREAM(LOGGER, e);
+    return false;
+  }
+  if (!task_.plan(1))
+  {
+    RCLCPP_ERROR_STREAM(LOGGER, "Task planning failed");
+    return false;
+  }
+  task_.introspection().publishSolution(*task_.solutions().front());
+
+  while(success_execute_traj == false && rclcpp::ok()){
+    sleep(1);
+    std::cout << "WAITING for finishing Waypoints-Transfer" << std::endl;
+  }
+  success_execute_traj = false;
+  getsendTrajPositions();
+
+  //std::cout << "getsendTrajPositions finished" << std::endl;
+
+  auto result = task_.execute(*task_.solutions().front());
+  if (result.val != moveit_msgs::msg::MoveItErrorCodes::SUCCESS)
+  {
+    RCLCPP_ERROR_STREAM(LOGGER, "Task execution failed");
+    detach_pub_[probekoerper_number]->publish(empty_msg);
+    return false;
+  }
+  else{RCLCPP_INFO_STREAM(LOGGER, "Task execution GrabTask succeded");
+    detach_pub_[probekoerper_number]->publish(empty_msg);
+    return true;
+  }
+  return false;
+}
+
+
 mtc::Task MTCTaskNode::createTranslateTask_1(){
 
-  RCLCPP_INFO_STREAM(LOGGER, "CREATE TASK TranslateTask_1 STARTED");
+  //RCLCPP_INFO_STREAM(LOGGER, "CREATE TASK TranslateTask_1 STARTED");
   moveit::task_constructor::Task task;
   task.stages()->setName("demo task");
-  task.loadRobotModel(node_);
+  //task.loadRobotModel(node_);
+
+  task.setRobotModel(robot_loader->getModel());
 
   const auto& arm_group_name = "arm"; //Zuordung der Groups bestehend aus einer Kette von Links --> Definiert in srdf des Robotermodells
   const auto& hand_group_name = "hand"; //Name der Gruppe des Handeffektors
@@ -891,16 +982,16 @@ mtc::Task MTCTaskNode::createTranslateTask_1(){
     task.add(std::move(stage_state_current)); //Objekt wird an task übergeben --> nun ist task Eigentümer des Objekts auf das der Smartpointer gezeigt hat
   }
 
-  auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
+  // auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
   sampling_planner->setPlannerId("ompl","RRTConnectkConfigDefault");
-  sampling_planner->setMaxVelocityScalingFactor(0.5);
-  sampling_planner->setMaxAccelerationScalingFactor(0.5);
+  sampling_planner->setMaxVelocityScalingFactor(1.0);
+  sampling_planner->setMaxAccelerationScalingFactor(1.0);
 
-  auto interpolation_planner = std::make_shared<mtc::solvers::JointInterpolationPlanner>();
-  auto cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>(); //Kartesian-Planner mit Spezifikationen wird Initialisiert
+  // auto interpolation_planner = std::make_shared<mtc::solvers::JointInterpolationPlanner>();
+  // auto cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>(); //Kartesian-Planner mit Spezifikationen wird Initialisiert
   
-  cartesian_planner->setMaxVelocityScalingFactor(0.5);
-  cartesian_planner->setMaxAccelerationScalingFactor(0.5);
+  cartesian_planner->setMaxVelocityScalingFactor(1.0);
+  cartesian_planner->setMaxAccelerationScalingFactor(1.0);
   cartesian_planner->setStepSize(.01);
 
   { //Collision zwischen Greifer und Object erlauben durch Modifizierung der Planning-Scene
@@ -1003,12 +1094,12 @@ mtc::Task MTCTaskNode::createTranslateTask_1(){
       Eigen::AngleAxisd(0, Eigen::Vector3d::UnitZ());
       grasp_frame_transform.linear() = q.matrix();
 
-      std::cout << q.matrix() << std::endl;
+      //std::cout << q.matrix() << std::endl;
       grasp_frame_transform.translation().y() = -0.0;
       
       // Compute IK
       auto wrapper = std::make_unique<mtc::stages::ComputeIK>("grasp pose IK", std::move(stage));
-      wrapper->setMaxIKSolutions(10);
+      wrapper->setMaxIKSolutions(5);
       wrapper->setMinSolutionDistance(0.3);
       wrapper->setIKFrame(grasp_frame_transform, hand_frame); //eigentlich hand_frame
       wrapper->properties().configureInitFrom(mtc::Stage::PARENT, { "eef", "group" });
@@ -1035,19 +1126,21 @@ mtc::Task MTCTaskNode::createTranslateTask_1(){
       place->insert(std::move(stage));
     }
 
+
+
     task.add(std::move(place));
   }
-  
-
-  return(task);
+  return task;
 }
 
 mtc::Task MTCTaskNode::createTranslateTask_2(){
 
-  RCLCPP_INFO_STREAM(LOGGER, "CREATE TASK TranslateTask_1 STARTED");
+  //RCLCPP_INFO_STREAM(LOGGER, "CREATE TASK TranslateTask_1 STARTED");
   moveit::task_constructor::Task task;
   task.stages()->setName("demo task");
-  task.loadRobotModel(node_);
+  //task.loadRobotModel(node_);
+
+  task.setRobotModel(robot_loader->getModel());
 
   const auto& arm_group_name = "arm"; //Zuordung der Groups bestehend aus einer Kette von Links --> Definiert in srdf des Robotermodells
   const auto& hand_group_name = "hand"; //Name der Gruppe des Handeffektors
@@ -1067,16 +1160,16 @@ mtc::Task MTCTaskNode::createTranslateTask_2(){
     task.add(std::move(stage_state_current)); //Objekt wird an task übergeben --> nun ist task Eigentümer des Objekts auf das der Smartpointer gezeigt hat
   }
 
-  auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
+  // auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
   sampling_planner->setPlannerId("ompl","RRTConnectkConfigDefault");
-  sampling_planner->setMaxVelocityScalingFactor(0.5);
-  sampling_planner->setMaxAccelerationScalingFactor(0.5);
+  sampling_planner->setMaxVelocityScalingFactor(1.0);
+  sampling_planner->setMaxAccelerationScalingFactor(1.0);
 
-  auto interpolation_planner = std::make_shared<mtc::solvers::JointInterpolationPlanner>();
-  auto cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>(); //Kartesian-Planner mit Spezifikationen wird Initialisiert
+  // auto interpolation_planner = std::make_shared<mtc::solvers::JointInterpolationPlanner>();
+  // auto cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>(); //Kartesian-Planner mit Spezifikationen wird Initialisiert
   
-  cartesian_planner->setMaxVelocityScalingFactor(0.5);
-  cartesian_planner->setMaxAccelerationScalingFactor(0.5);
+  cartesian_planner->setMaxVelocityScalingFactor(1.0);
+  cartesian_planner->setMaxAccelerationScalingFactor(1.0);
   cartesian_planner->setStepSize(.01);
 
   { //Collision zwischen Greifer und Object erlauben durch Modifizierung der Planning-Scene
@@ -1165,9 +1258,9 @@ mtc::Task MTCTaskNode::createTranslateTask_2(){
       pose.orientation.z = q1[2];
       pose.orientation.w = q1[3];
 
-      pose.position.x = 1.5;
-      pose.position.y = 0.8;
-      pose.position.z = 1.0;
+      pose.position.x = -0.8;
+      pose.position.y = 1.5;
+      pose.position.z = 1.8;
 
       pose_stamped.header.frame_id = "world";
       pose_stamped.pose = pose;
@@ -1179,12 +1272,12 @@ mtc::Task MTCTaskNode::createTranslateTask_2(){
       Eigen::AngleAxisd(0, Eigen::Vector3d::UnitZ());
       grasp_frame_transform.linear() = q.matrix();
 
-      std::cout << q.matrix() << std::endl;
+      //std::cout << q.matrix() << std::endl;
       grasp_frame_transform.translation().y() = -0.0;
       
       // Compute IK
       auto wrapper = std::make_unique<mtc::stages::ComputeIK>("grasp pose IK", std::move(stage));
-      wrapper->setMaxIKSolutions(10);
+      wrapper->setMaxIKSolutions(5);
       wrapper->setMinSolutionDistance(0.3);
       wrapper->setIKFrame(grasp_frame_transform, hand_frame); //eigentlich hand_frame
       wrapper->properties().configureInitFrom(mtc::Stage::PARENT, { "eef", "group" });
@@ -1211,12 +1304,13 @@ mtc::Task MTCTaskNode::createTranslateTask_2(){
       place->insert(std::move(stage));
     }
 
+
+
     task.add(std::move(place));
   }
-  
-
-  return(task);
+  return task;
 }
+
 
 mtc::Task MTCTaskNode::createGrabTask(){
 
@@ -1224,9 +1318,12 @@ mtc::Task MTCTaskNode::createGrabTask(){
   float offset_y = 0.0;
   float offset_z = 0.0;
 
+  //RCLCPP_INFO_STREAM(LOGGER, "CREATE TASK TranslateTask_1 STARTED");
   moveit::task_constructor::Task task;
   task.stages()->setName("demo task");
-  task.loadRobotModel(node_);
+  //task.loadRobotModel(node_);
+
+  task.setRobotModel(robot_loader->getModel());
 
   const auto& arm_group_name = "arm"; //Zuordung der Groups bestehend aus einer Kette von Links --> Definiert in srdf des Robotermodells
   const auto& hand_group_name = "hand"; //Name der Gruppe des Handeffektors
@@ -1240,24 +1337,22 @@ mtc::Task MTCTaskNode::createGrabTask(){
   task.setProperty("eef", eef_name);
   task.setProperty("ik_frame", hand_frame);
 
-  //Generator Stage = CurrentState-----------------------------------------------------------------------------------------------------------------
-  // Forward current_state on to grasp pose generator
-  auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current"); //Speichert aktuelle Position des Roboters in einer CurrentStage
-  current_state_ptr = stage_state_current.get(); //Erzeugt einen Raw-pointer auf Objekt--> dieser beinträchtigt Eigentumsverwaltung des Smart-Pointers nicht, ermöglicht aber lese und schreibzugriff
-  task.add(std::move(stage_state_current)); //Objekt wird an task übergeben --> nun ist task Eigentümer des Objekts auf das der Smartpointer gezeigt hat
+  {
+    //Generator Stage = CurrentState-----------------------------------------------------------------------------------------------------------------
+    // Forward current_state on to grasp pose generator
+    auto stage_state_current = std::make_unique<mtc::stages::CurrentState>("current"); //Speichert aktuelle Position des Roboters in einer CurrentStage
+    current_state_ptr = stage_state_current.get(); //Erzeugt einen Raw-pointer auf Objekt--> dieser beinträchtigt Eigentumsverwaltung des Smart-Pointers nicht, ermöglicht aber lese und schreibzugriff
+    task.add(std::move(stage_state_current)); //Objekt wird an task übergeben --> nun ist task Eigentümer des Objekts auf das der Smartpointer gezeigt hat
+  }
 
-  auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
   sampling_planner->setPlannerId("ompl","RRTConnectkConfigDefault");
-  sampling_planner->setMaxVelocityScalingFactor(0.5);
-  sampling_planner->setMaxAccelerationScalingFactor(0.5);
+  sampling_planner->setMaxVelocityScalingFactor(1.0);
+  sampling_planner->setMaxAccelerationScalingFactor(1.0);
 
-  auto interpolation_planner = std::make_shared<mtc::solvers::JointInterpolationPlanner>();
-
-  auto cartesian_planner = std::make_shared<mtc::solvers::CartesianPath>(); //Kartesian-Planner mit Spezifikationen wird Initialisiert
-  cartesian_planner->setMaxVelocityScalingFactor(0.5);
-  cartesian_planner->setMaxAccelerationScalingFactor(0.5);
+  cartesian_planner->setMaxVelocityScalingFactor(1.0);
+  cartesian_planner->setMaxAccelerationScalingFactor(1.0);
   cartesian_planner->setStepSize(.01);
- 
+
   { 
     //Collision zwischen Greifer und Object erlauben durch Modifizierung der Planning-Scene
     auto stage = std::make_unique<mtc::stages::ModifyPlanningScene>("allow collision (hand,object)");
@@ -1317,7 +1412,7 @@ mtc::Task MTCTaskNode::createGrabTask(){
 
       // Set hand forward direction
       geometry_msgs::msg::Vector3Stamped vec;
-      vec.header.frame_id = approach_frame; //hand_frame als relativer Frame zu dem Bewegung ausgeführt wird
+      vec.header.frame_id = hand_frame; //hand_frame als relativer Frame zu dem Bewegung ausgeführt wird
       vec.vector.y = -1.0;
       //vec.vector.x = 1.0;
       // vec.vector.z = -1.0;
@@ -1354,14 +1449,14 @@ mtc::Task MTCTaskNode::createGrabTask(){
       Eigen::AngleAxisd(yaw, Eigen::Vector3d::UnitZ());
       grasp_frame_transform.linear() = q.matrix();
 
-      std::cout << q.matrix() << std::endl;
+      //std::cout << q.matrix() << std::endl;
       grasp_frame_transform.translation().x() = offset_x;
       grasp_frame_transform.translation().y() = offset_y;
       grasp_frame_transform.translation().z() = offset_z;
       
       // Compute IK
       auto wrapper = std::make_unique<mtc::stages::ComputeIK>("grasp pose IK", std::move(stage));
-      wrapper->setMaxIKSolutions(10);
+      wrapper->setMaxIKSolutions(5);
       wrapper->setMinSolutionDistance(0.1);
       wrapper->setIKFrame(grasp_frame_transform, hand_frame); //eigentlich hand_frame
       wrapper->properties().configureInitFrom(mtc::Stage::PARENT, { "eef", "group" });
@@ -1385,7 +1480,6 @@ mtc::Task MTCTaskNode::createGrabTask(){
 
     task.add(std::move(grasp));
   }
-  
   //Alle Stages werden in Task gespeichert
   return task;
 }
@@ -1394,7 +1488,8 @@ mtc::Task MTCTaskNode::createHomeTask(){
 
   moveit::task_constructor::Task task;
   task.stages()->setName("demo task");
-  task.loadRobotModel(node_);
+  // task.loadRobotModel(node_);
+  task.setRobotModel(robot_loader->getModel());
 
   const auto& arm_group_name = "arm"; //Zuordung der Groups bestehend aus einer Kette von Links --> Definiert in srdf des Robotermodells
   const auto& hand_group_name = "hand"; //Name der Gruppe des Handeffektors
@@ -1406,10 +1501,11 @@ mtc::Task MTCTaskNode::createHomeTask(){
   task.setProperty("eef", eef_name);
   task.setProperty("ik_frame", hand_frame);
 
-  auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
+  // auto sampling_planner = std::make_shared<mtc::solvers::PipelinePlanner>(node_);
   sampling_planner->setPlannerId("ompl","RRTConnectkConfigDefault");
   sampling_planner->setMaxVelocityScalingFactor(0.3);
   sampling_planner->setMaxAccelerationScalingFactor(0.3);
+
 
   //Generator Stage = CurrentState-----------------------------------------------------------------------------------------------------------------
   // Forward current_state on to grasp pose generator
@@ -1424,7 +1520,6 @@ mtc::Task MTCTaskNode::createHomeTask(){
     task.add(std::move(stage));
   }
   return task;
-  
 }
 
 void MTCTaskNode::ProbePose(geometry_msgs::msg::Pose msg, std::string topic){
@@ -1468,76 +1563,20 @@ int main(int argc, char** argv){
   options.automatically_declare_parameters_from_overrides(true);
 
   auto mtc_task_node = std::make_shared<MTCTaskNode>(options);
-
+  
   auto spin_thread = std::make_unique<std::thread>([&executor, &mtc_task_node]() {
     executor.add_node(mtc_task_node->getNodeBaseInterface());
+    //mtc_task_node->innit();
     executor.spin();
     executor.remove_node(mtc_task_node->getNodeBaseInterface());
   });
-
+  
+  
   spin_thread->join();
   rclcpp::shutdown();
   return 0;
 }
 
-// class MTCPubSub : public rclcpp_lifecycle::LifecycleNode {
 
-//   public: MTCPubSub(MTCTaskNode& MTCfriend) : LifecycleNode("MTCPubSub_Node"), MTCfriend_(MTCfriend) {}
-
-//   rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_configure(const rclcpp_lifecycle::State & previous_state){
-
-
-//     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
-//   }
-
-//   rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_activate(const rclcpp_lifecycle::State & previous_state){
-
-//      //MTCfriend_.getObjects();
-
-//     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
-//   }
-
-//   rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_deactivate(const rclcpp_lifecycle::State & previous_state){
-
-    
-//     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
-//   }
-
-//   rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_cleanup(const rclcpp_lifecycle::State & previous_state){
-
-//     int i = 0;
-//     for (auto& iterator : topics){
-
-//       Probe_pose_[i].reset();
-//       i++;
-//     }
-
-//     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
-//   }
-
-//     rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_shutdown(const rclcpp_lifecycle::State & previous_state){
-
-//       int i = 0;
-//       for (auto& iterator : topics){
-
-//       Probe_pose_[i].reset();
-//       i++;
-//     }
-      
-//     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
-//   }
-
-//   protected:
-
-//   private:
-
-//   MTCTaskNode& MTCfriend_;
-
-
-  
-
-  
-//   void ProbePose(geometry_msgs::msg::Pose, std::string);
-// };
 
 

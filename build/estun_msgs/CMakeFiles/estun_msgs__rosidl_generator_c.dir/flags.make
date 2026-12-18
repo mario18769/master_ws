@@ -6,5 +6,5 @@ C_DEFINES = -DROSIDL_GENERATOR_C_BUILDING_DLL_estun_msgs -DROS_PACKAGE_NAME=\"es
 
 C_INCLUDES = -I/home/mario/master_ws/build/estun_msgs/rosidl_generator_c -isystem /opt/ros/jazzy/include/builtin_interfaces -isystem /opt/ros/jazzy/include/rosidl_runtime_c -isystem /opt/ros/jazzy/include/rcutils -isystem /opt/ros/jazzy/include/rosidl_typesupport_interface -isystem /opt/ros/jazzy/include/service_msgs
 
-C_FLAGS = -std=gnu11 -fPIC -Wall
+C_FLAGS = -O3 -DNDEBUG -std=gnu11 -fPIC -Wall
 

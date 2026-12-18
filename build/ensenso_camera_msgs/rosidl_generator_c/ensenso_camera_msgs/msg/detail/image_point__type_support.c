@@ -5,9 +5,9 @@
 #include <string.h>
 
 #include "ensenso_camera_msgs/msg/detail/image_point__functions.h"
-#include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/msg/detail/image_point__struct.h"
 #include "ensenso_camera_msgs/msg/detail/image_point__type_support.h"
+#include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus
 extern "C"

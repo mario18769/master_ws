@@ -19,6 +19,11 @@
 #include <sys/socket.h>
 #include <unistd.h>
 #include <cstdio>
+#include <cstring>
+#include <cerrno>
+#include <modbus/modbus.h>
+#include <cmath>
+#include <bitset>
 
 
 class estunDriver : public rclcpp_lifecycle::LifecycleNode{
@@ -92,41 +97,40 @@ class estunDriver : public rclcpp_lifecycle::LifecycleNode{
   private:
 
     rclcpp_action::Server<JointPositions>::SharedPtr server_joint_data;
-    int clientSocket;
+    int clientSocket = -1;
     int serverSocket;
 };
 
 void estunDriver::sendJointData(const std::shared_ptr<GoalHandleJointPositions> goal_handle){
 
-  std::cout<< "Action Goal from MTC empfangen" << std::endl;
+  //std::cout<< "Action Goal from MTC empfangen" << std::endl;
 
   //Feedback für Action Client MasterNode
-    std::cout<<"Sending Feedback"<< std::endl;
+    //std::cout<<"Sending Feedback"<< std::endl;
     auto feedback = std::make_shared<JointPositions::Feedback>();
 
     feedback->received =  true;
 
     goal_handle->publish_feedback(feedback);
-    std::cout<<"Sending Feedback successfully"<< std::endl;
+    //std::cout<<"Sending Feedback successfully: "<< feedback->received << std::endl;
 
   const auto goal = goal_handle->get_goal();
 
-  std::cout << "ACTION-GOAL-VALUE: " << goal->waypoints.size() << std::endl;
+  //std::cout << "ACTION-GOAL-VALUE: " << goal->waypoints.size() << std::endl;
   
   char buffer[1024] = {0};
   bool received = false;
 
-
   using namespace std;
   std::string send_string = "[";
-  cout << "----------------------------------------------START-------------------------------------------------"<< endl;
+  //cout << "----------------------------------------------START-------------------------------------------------"<< endl;
   
   int count_inner_loop = 0;
   int count_outer_loop = 0;
   std::vector<std::string> send_string_vec;
 
   float number = goal->waypoints.size();
-  cout << "Number-Float: " << number << endl;
+  //cout << "Number-Float: " << number << endl;
   int number_packages = std::ceil(number/10);
 
   for(auto& iterator : goal->waypoints){
@@ -176,18 +180,17 @@ void estunDriver::sendJointData(const std::shared_ptr<GoalHandleJointPositions> 
       send_string_vec.push_back(send_string);
       send_string.clear();
     }
-
     count_inner_loop++;
     count_outer_loop++;
   }
   
   bool loop_it = true;
   while(loop_it && rclcpp::ok()){
-    //sleep(2);
-    //cout << "Buffer-TEST" << endl;
+    // sleep(2);
+    // cout << "In erster While-Loop" << endl;
     recv(clientSocket, buffer, sizeof(buffer), 0);
     std::string s(buffer);
-
+    // cout << "eingelesener Buffer: "<< s << endl;
     if(s.starts_with("PackageCount")){ 
 
       std::string package_count = std::to_string(number_packages);
@@ -195,39 +198,20 @@ void estunDriver::sendJointData(const std::shared_ptr<GoalHandleJointPositions> 
       std::string proof = "212";
 
       std::string package_count_send = "[" + proof + "," + package_count + "," + waypoint_count + "]";
-      //cout << "Sende Waypoint-Count: " << package_count_send << endl;
+      // cout << "Sende Waypoint-Count: " << package_count_send << endl;
       send(clientSocket, package_count_send.data(), package_count_send.size(), 0 );
       for (int i = 0; i <= sizeof(buffer); i++){
         buffer[i]={0};
       }
       s.clear();
-      int count_loop = 0;
-      while( (count_loop <= (number_packages-1)) && rclcpp::ok()){
-
-        recv(clientSocket, buffer, sizeof(buffer), 0);
-        std::string str(buffer);
-
-        //cout<< "STRING-BUFFER: " << str << endl;
-
-        if(str.starts_with("TEST")){ 
-          //cout << "String: " << s << endl;
-          for (int i = 0; i <= sizeof(buffer); i++){
-            buffer[i]={0};
-          }
-          str.clear();
-          send(clientSocket, send_string_vec[count_loop].data(), send_string_vec[count_loop].size(), 0);
-          //cout << "Sending Package-Number: "<< count_loop << endl;
-          count_loop++;
-        }
-        else if (str.starts_with("END")){
-          cout << "END END" << endl;
-          std::string end = "END";
-          send(clientSocket, end.data(), end.size(), 0);
-          loop_it = false;
-          break;
-        }
-        str.clear();
+    }
+    //erste While Schleife beenden
+    else if(s.starts_with("TEST")){ 
+      s.clear();
+      for (int i = 0; i <= sizeof(buffer); i++){
+        buffer[i]={0};
       }
+      loop_it = false;
     }
     else{
       for (int i = 0; i <= sizeof(buffer); i++){
@@ -236,17 +220,43 @@ void estunDriver::sendJointData(const std::shared_ptr<GoalHandleJointPositions> 
       continue;
     }
   }
+  for (int i = 0; i <= sizeof(buffer); i++){
+    buffer[i]={0};
+  }
+  int count_loop = 0;
 
-  cout << "ENDE DRIVER FUNKTION--------------------" << endl;
+  while( 1 && rclcpp::ok()){
+    
+    recv(clientSocket, buffer, sizeof(buffer), 0);
+    std::string str(buffer);
 
+    // cout<< "STRING-BUFFER: " << str << endl;
+    if(str.starts_with("TEST")){ 
+      for (int i = 0; i <= sizeof(buffer); i++){
+        buffer[i]={0};
+      }
+      str.clear();
+      send(clientSocket, send_string_vec[count_loop].data(), send_string_vec[count_loop].size(), 0);
+      // cout << "Sending Package-Number: "<< count_loop << endl;
+      count_loop++;
+    }
+    else if (str.starts_with("END")){
+      //cout << "END" << endl;
+      std::string end = "END";
+      std::string end_string = "[" + end + "]";
+      send(clientSocket, end.data(), end.size(), 0);
+      loop_it = false;
+      break;
+    }
+    str.clear();
+  }
+  //cout << "------------------------ENDE DRIVER FUNKTION--------------------" << endl;
   //Result für Action Client MasterNode
-  //std::cout<<"Sending Result"<< std::endl;
-  auto result = std::make_shared<JointPositions::Result>();
-
-  result->success = true;
-
-  goal_handle->succeed(result);
-  std::cout<<"Sending Result successfully"<< std::endl;
+    //std::cout<<"Sending Result"<< std::endl;
+    auto result = std::make_shared<JointPositions::Result>();
+    result->success = true;
+    goal_handle->succeed(result);
+    //std::cout<<"Sending Result successfully"<< std::endl;
 
   //Socket schließen
   // cout << "Schließe Socket"<< endl;
@@ -274,10 +284,153 @@ void estunDriver::startServer(){
   listen(serverSocket, 5);
 
   //Connectin mit Client aktzeptieren
-  clientSocket = accept(serverSocket, nullptr, nullptr);
-
+  
+  while(clientSocket == -1){
+    clientSocket = accept(serverSocket, nullptr, nullptr);
+    sleep(1);
+    std::cout<< "Waiting for Client-Connection" << std::endl;
+    std::cout<< "Client status: "<< clientSocket << std::endl;
+  }
+  //std::cout<< "Client is connected: "<< clientSocket << std::endl;
 }
 
+/*
+void estunDriver::sendJointData(const std::shared_ptr<GoalHandleJointPositions> goal_handle){
+
+  std::cout<< "Action Goal from MTC empfangen" << std::endl;
+
+  //Feedback für Action Client MasterNode
+    std::cout<<"Sending Feedback"<< std::endl;
+    auto feedback = std::make_shared<JointPositions::Feedback>();
+
+    feedback->received =  true;
+
+    goal_handle->publish_feedback(feedback);
+    std::cout<<"Sending Feedback successfully: "<< feedback->received << std::endl;
+
+  const auto goal = goal_handle->get_goal();
+
+  std::cout << "ACTION-GOAL-VALUE: " << goal->waypoints.size() << std::endl;
+  
+  float number = goal->waypoints.size();
+  std::cout << "Number-Float: " << number << std::endl;
+  int number_packages = std::ceil(number/10);
+
+  //Faktor für übertragung der Winkelwerte (Achse 6 +-360°) --> bei 16 Bit Modbusregister : Wertebereich von -32.768 bis + 32.768 (2^16 /2) --> Winkelwert 359,99 mit Faktor 100 --> 35999 ist zu groß
+  // daraus folgt nicht Faktor 100 sondern 90 --> 359,99 * 90 ~ 32400
+
+  const char* ip       = "192.168.137.70";
+  const int   port     = 502;
+  const int   slave_id = 1;
+
+  modbus_t* ctx = modbus_new_tcp(ip, port);
+  if (!ctx) {
+      std::cerr << "modbus_new_tcp failed: " << modbus_strerror(errno) << '\n';
+      return;
+  }
+
+  modbus_set_slave(ctx, slave_id);            // Unit ID
+  modbus_set_response_timeout(ctx, 0, 500000); // 500 ms total
+  modbus_set_byte_timeout(ctx, 0, 200000);     // 200 ms inter-byte
+
+  if (modbus_connect(ctx) == -1) {
+      std::cerr << "Connect failed: " << modbus_strerror(errno) << '\n';
+      modbus_free(ctx);
+      return;
+  }
+
+  // //Read Modbus Status
+  // std::vector<uint16_t> regs(10);
+  // int rc = modbus_read_registers(ctx, 0, 10, regs.data());
+  // if (rc == -1) {
+  //     std::cerr << "Read failed: " << modbus_strerror(errno) << '\n';
+  // } else {
+  //     std::cout << "Read " << rc << " registers:";
+  //     for (uint16_t r : regs) std::cout << ' '<< r;
+  //     std::cout << '\n';
+  // }
+  
+
+  // Write a single register: 0xBEEF at address 100
+  int start_reg = 102;
+  int end_reg = 1500;
+  int command_execute_status_word = 19;
+  int control_word = 52;
+  int factor = 90;
+
+  //Read Modbus Status
+  std::vector<uint16_t> regs(1);
+  int rc = modbus_read_registers(ctx, command_execute_status_word, 1, regs.data());
+  if (rc == -1) {
+      std::cerr << "Read failed: " << modbus_strerror(errno) << '\n';
+  } else {
+      std::cout << "Read " << rc << " registers:";
+      for (uint16_t r : regs) std::cout << ' '<< r;
+      std::cout << '\n';
+      std::bitset<16> bits(regs[0]);
+      std::cout << "AUS BITS: " << bits.to_string() << std::endl;
+  }
+
+  std::vector<uint16_t> test(1);
+  rc = modbus_read_registers(ctx, 200, 1, test.data());
+  if (rc == -1) {
+      std::cerr << "Read failed: " << modbus_strerror(errno) << '\n';
+  }else {
+      std::cout << "Read: " << test[0] << std::endl;
+  }
+
+  //Waypoint-Count in erstes Register schreiben, * 6 für gesamte Werteanzahl
+  rc = modbus_write_register(ctx, 101, number * 6 );
+
+  std::vector<int16_t> joint_values = {0, 0, 0, 0, 0, 0};
+  int reg_number = start_reg;
+  for(auto& iterator : goal->waypoints){
+
+    joint_values[0] = std::round((iterator.joint_1/M_PI) * 180 * factor);
+    joint_values[1] = std::round((iterator.joint_1/M_PI) * 180 * factor);
+    joint_values[2] = std::round((iterator.joint_1/M_PI) * 180 * factor);
+    joint_values[3] = std::round((iterator.joint_1/M_PI) * 180 * factor);
+    joint_values[4] = std::round((iterator.joint_1/M_PI) * 180 * factor);
+    joint_values[5] = std::round((iterator.joint_1/M_PI) * 180 * factor);
+
+    std::cout << "JOINT-0: " << (iterator.joint_1/M_PI) * 180 << std::endl;
+    std::cout << "JOINT-0-converted: " << joint_values[0] << std::endl;
+
+    for (auto& iterator : joint_values){
+
+      rc = modbus_write_register(ctx, reg_number, iterator);
+      if (rc == -1) {
+          std::cerr << "Write failed: " << modbus_strerror(errno) << " at register: " << reg_number << '\n';
+      }
+      reg_number++;
+    }
+    reg_number++;
+  }
+
+  rc = modbus_read_registers(ctx, 200, 1, test.data());
+  if (rc == -1) {
+      std::cerr << "Read failed: " << modbus_strerror(errno) << '\n';
+  }else {
+      std::cout << "Read_2: " << test[0] << std::endl;
+  }
+  
+  modbus_close(ctx);
+  modbus_free(ctx);
+
+  std::cout << "------------------------ENDE DRIVER FUNKTION--------------------" << std::endl;
+
+  //Result für Action Client MasterNode
+    std::cout<<"Sending Result"<< std::endl;
+    auto result = std::make_shared<JointPositions::Result>();
+
+    result->success = true;
+
+    goal_handle->succeed(result);
+    std::cout<<"Sending Result successfully"<< std::endl;
+
+  return;
+}
+*/
 
 int main(int argc, char * argv[]) { 
 

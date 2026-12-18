@@ -6,8 +6,8 @@
 
 #include "ensenso_camera_msgs/action/detail/set_parameter__functions.h"
 #include "ensenso_camera_msgs/action/detail/set_parameter__struct.h"
-#include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/action/detail/set_parameter__type_support.h"
+#include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus
 extern "C"

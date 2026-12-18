@@ -5,8 +5,8 @@
 #include <string.h>
 
 #include "ensenso_camera_msgs/action/detail/request_data__type_support.h"
-#include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/action/detail/request_data__struct.h"
+#include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/action/detail/request_data__functions.h"
 
 #ifdef __cplusplus

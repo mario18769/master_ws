@@ -46,8 +46,6 @@ from launch.substitutions import (
     PythonExpression
 )
 
-
-
 def setup(context):
 
     use_hardware = LaunchConfiguration("use_hardware").perform(context)
@@ -352,9 +350,14 @@ def setup(context):
     gazebo_launch = [
 
         (gz_world),
+        
         (robot_state_publisher_node),
-
-        RegisterEventHandler(
+        # (ros_gz_bridge),
+        # (run_move_group_node),
+        # (pose_estimation_node),
+        # (obstacle_planner_node),
+        
+        RegisterEventHandler( 
             OnProcessIO(
                 
                 target_action=robot_state_publisher_node,
@@ -389,7 +392,7 @@ def setup(context):
         RegisterEventHandler(
             OnExecutionComplete(
                 
-                target_action=load_joint_state_broadcaster,
+                target_action=load_arm_controller,
                 on_completion=[LogInfo(msg='Starte Hand Controller \n'), load_hand_controller]
             )
         ),

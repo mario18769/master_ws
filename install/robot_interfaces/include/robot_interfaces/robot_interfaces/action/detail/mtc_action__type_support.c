@@ -262,7 +262,7 @@ void robot_interfaces__action__MtcAction_Feedback__rosidl_typesupport_introspect
   robot_interfaces__action__MtcAction_Feedback__fini(message_memory);
 }
 
-static rosidl_typesupport_introspection_c__MessageMember robot_interfaces__action__MtcAction_Feedback__rosidl_typesupport_introspection_c__MtcAction_Feedback_message_member_array[1] = {
+static rosidl_typesupport_introspection_c__MessageMember robot_interfaces__action__MtcAction_Feedback__rosidl_typesupport_introspection_c__MtcAction_Feedback_message_member_array[2] = {
   {
     "object_count_feedback",  // name
     rosidl_typesupport_introspection_c__ROS_TYPE_INT8,  // type
@@ -280,13 +280,31 @@ static rosidl_typesupport_introspection_c__MessageMember robot_interfaces__actio
     NULL,  // fetch(index, &value) function pointer
     NULL,  // assign(index, value) function pointer
     NULL  // resize(index) function pointer
+  },
+  {
+    "finished_planning_translate_1",  // name
+    rosidl_typesupport_introspection_c__ROS_TYPE_BOOLEAN,  // type
+    0,  // upper bound of string
+    NULL,  // members of sub message
+    false,  // is key
+    false,  // is array
+    0,  // array size
+    false,  // is upper bound
+    offsetof(robot_interfaces__action__MtcAction_Feedback, finished_planning_translate_1),  // bytes offset in struct
+    NULL,  // default value
+    NULL,  // size() function pointer
+    NULL,  // get_const(index) function pointer
+    NULL,  // get(index) function pointer
+    NULL,  // fetch(index, &value) function pointer
+    NULL,  // assign(index, value) function pointer
+    NULL  // resize(index) function pointer
   }
 };
 
 static const rosidl_typesupport_introspection_c__MessageMembers robot_interfaces__action__MtcAction_Feedback__rosidl_typesupport_introspection_c__MtcAction_Feedback_message_members = {
   "robot_interfaces__action",  // message namespace
   "MtcAction_Feedback",  // message name
-  1,  // number of fields
+  2,  // number of fields
   sizeof(robot_interfaces__action__MtcAction_Feedback),
   false,  // has_any_key_member_
   robot_interfaces__action__MtcAction_Feedback__rosidl_typesupport_introspection_c__MtcAction_Feedback_message_member_array,  // message members

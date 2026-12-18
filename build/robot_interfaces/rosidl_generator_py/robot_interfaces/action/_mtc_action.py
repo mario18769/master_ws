@@ -367,17 +367,20 @@ class MtcAction_Feedback(metaclass=Metaclass_MtcAction_Feedback):
 
     __slots__ = [
         '_object_count_feedback',
+        '_finished_planning_translate_1',
         '_check_fields',
     ]
 
     _fields_and_field_types = {
         'object_count_feedback': 'int8',
+        'finished_planning_translate_1': 'boolean',
     }
 
     # This attribute is used to store an rosidl_parser.definition variable
     # related to the data type of each of the components the message.
     SLOT_TYPES = (
         rosidl_parser.definition.BasicType('int8'),  # noqa: E501
+        rosidl_parser.definition.BasicType('boolean'),  # noqa: E501
     )
 
     def __init__(self, **kwargs):
@@ -390,6 +393,7 @@ class MtcAction_Feedback(metaclass=Metaclass_MtcAction_Feedback):
                 'Invalid arguments passed to constructor: %s' % \
                 ', '.join(sorted(k for k in kwargs.keys() if '_' + k not in self.__slots__))
         self.object_count_feedback = kwargs.get('object_count_feedback', int())
+        self.finished_planning_translate_1 = kwargs.get('finished_planning_translate_1', bool())
 
     def __repr__(self):
         typename = self.__class__.__module__.split('.')
@@ -423,6 +427,8 @@ class MtcAction_Feedback(metaclass=Metaclass_MtcAction_Feedback):
             return False
         if self.object_count_feedback != other.object_count_feedback:
             return False
+        if self.finished_planning_translate_1 != other.finished_planning_translate_1:
+            return False
         return True
 
     @classmethod
@@ -444,6 +450,19 @@ class MtcAction_Feedback(metaclass=Metaclass_MtcAction_Feedback):
             assert value >= -128 and value < 128, \
                 "The 'object_count_feedback' field must be an integer in [-128, 127]"
         self._object_count_feedback = value
+
+    @builtins.property
+    def finished_planning_translate_1(self):
+        """Message field 'finished_planning_translate_1'."""
+        return self._finished_planning_translate_1
+
+    @finished_planning_translate_1.setter
+    def finished_planning_translate_1(self, value):
+        if self._check_fields:
+            assert \
+                isinstance(value, bool), \
+                "The 'finished_planning_translate_1' field must be of type 'bool'"
+        self._finished_planning_translate_1 = value
 
 
 # Import statements for member types

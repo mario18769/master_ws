@@ -941,13 +941,22 @@ tests/CMakeFiles/test-pick_ik.dir/goal_tests.cpp.o: /home/mario/master_ws/src/pi
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -983,10 +992,14 @@ tests/CMakeFiles/test-pick_ik.dir/goal_tests.cpp.o: /home/mario/master_ws/src/pi
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -2152,7 +2165,9 @@ tests/CMakeFiles/test-pick_ik.dir/ik_memetic_tests.cpp.o: /home/mario/master_ws/
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -2170,8 +2185,15 @@ tests/CMakeFiles/test-pick_ik.dir/ik_memetic_tests.cpp.o: /home/mario/master_ws/
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -2214,10 +2236,14 @@ tests/CMakeFiles/test-pick_ik.dir/ik_memetic_tests.cpp.o: /home/mario/master_ws/
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -3380,7 +3406,9 @@ tests/CMakeFiles/test-pick_ik.dir/ik_tests.cpp.o: /home/mario/master_ws/src/pick
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -3398,8 +3426,15 @@ tests/CMakeFiles/test-pick_ik.dir/ik_tests.cpp.o: /home/mario/master_ws/src/pick
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -3442,10 +3477,14 @@ tests/CMakeFiles/test-pick_ik.dir/ik_tests.cpp.o: /home/mario/master_ws/src/pick
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -4603,7 +4642,9 @@ tests/CMakeFiles/test-pick_ik.dir/robot_tests.cpp.o: /home/mario/master_ws/src/p
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -4621,8 +4662,15 @@ tests/CMakeFiles/test-pick_ik.dir/robot_tests.cpp.o: /home/mario/master_ws/src/p
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -4665,10 +4713,14 @@ tests/CMakeFiles/test-pick_ik.dir/robot_tests.cpp.o: /home/mario/master_ws/src/p
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -4887,7 +4939,15 @@ tests/CMakeFiles/test-pick_ik.dir/robot_tests.cpp.o: /home/mario/master_ws/src/p
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__traits.hpp:
 
-/usr/include/c++/13/bits/this_thread_sleep.h:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__traits.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__builder.hpp:
+
+/opt/ros/jazzy/include/moveit_core/moveit/utils/robot_model_test_utils.h:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/wrench_stamped.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/vector3_stamped.hpp:
 
 /opt/ros/jazzy/include/service_msgs/service_msgs/msg/detail/service_event_info__traits.hpp:
 
@@ -4938,6 +4998,8 @@ tests/CMakeFiles/test-pick_ik.dir/robot_tests.cpp.o: /home/mario/master_ws/src/p
 /usr/include/boost/random/uniform_int.hpp:
 
 /usr/include/boost/utility/enable_if.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter__builder.hpp:
 
@@ -5097,15 +5159,11 @@ _deps/catch2-src/src/catch2/internal/catch_compare_traits.hpp:
 
 /opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/type_source__struct.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__traits.hpp:
-
 /usr/include/eigen3/Eigen/src/Core/util/ReshapedHelper.h:
 
 /opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/type_description/field_type__struct.h:
 
 /opt/ros/jazzy/include/rosidl_runtime_c/rosidl_runtime_c/string.h:
-
-/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/move_it_error_codes__traits.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__struct.hpp:
 
@@ -5138,8 +5196,6 @@ _deps/catch2-src/src/catch2/internal/catch_compare_traits.hpp:
 /opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/api/serialization_support_interface.h:
 
 /opt/ros/jazzy/include/rosidl_dynamic_typesupport/rosidl_dynamic_typesupport/api/serialization_support.h:
-
-/opt/ros/jazzy/include/rmw/rmw/subscription_options.h:
 
 /usr/include/c++/13/bits/cpp_type_traits.h:
 
@@ -5282,6 +5338,10 @@ _deps/catch2-src/src/catch2/internal/catch_compare_traits.hpp:
 /opt/ros/jazzy/include/rclcpp/rclcpp/detail/resolve_enable_topic_statistics.hpp:
 
 _deps/catch2-src/src/catch2/catch_approx.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__struct.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__struct.hpp:
 
 /opt/ros/jazzy/include/rmw/rmw/names_and_types.h:
 
@@ -5507,6 +5567,8 @@ _deps/catch2-src/src/catch2/internal/catch_void_type.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_descriptor__struct.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
+
 /opt/ros/jazzy/include/rmw/rmw/visibility_control.h:
 
 /usr/include/eigen3/Eigen/src/LU/Determinant.h:
@@ -5518,8 +5580,6 @@ _deps/catch2-src/src/catch2/internal/catch_void_type.hpp:
 /opt/ros/jazzy/include/moveit_core/moveit_kinematics_base_export.h:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/wrench_stamped__struct.hpp:
-
-/opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/collector/metric_details_interface.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/ss_flags.h:
 
@@ -5767,23 +5827,31 @@ _deps/catch2-src/src/catch2/internal/catch_result_type.hpp:
 
 /usr/include/eigen3/Eigen/src/Core/TriangularMatrix.h:
 
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/velocity_stamped.hpp:
+
+/opt/ros/jazzy/include/rmw/rmw/publisher_options.h:
+
 /opt/ros/jazzy/include/rmw/rmw/localhost.h:
 
 /opt/ros/jazzy/include/rcl/rcl/timer.h:
 
 _deps/catch2-src/src/catch2/internal/catch_move_and_forward.hpp:
 
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/describe_parameters.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/detail/cpp_callback_trampoline.hpp:
+
 /opt/ros/jazzy/include/rclcpp/rclcpp/experimental/ros_message_intra_process_buffer.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__struct.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__struct.hpp:
 
 /usr/include/boost/type_traits/is_unsigned.hpp:
 
 /opt/ros/jazzy/include/rcutils/rcutils/testing/fault_injection.h:
 
 /usr/include/c++/13/initializer_list:
+
+/opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/collector/metric_details_interface.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
 
 _deps/catch2-src/src/catch2/interfaces/catch_interfaces_testcase.hpp:
 
@@ -5846,6 +5914,10 @@ _deps/catch2-src/src/catch2/internal/catch_test_macro_impl.hpp:
 /home/mario/master_ws/src/pick_ik/include/pick_ik/robot.hpp:
 
 /opt/ros/jazzy/include/type_description_interfaces/type_description_interfaces/msg/rosidl_generator_c__visibility_control.h:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__struct.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/dynamic_typesupport/dynamic_message_type.hpp:
 
 /usr/include/boost/config/compiler/gcc.hpp:
 
@@ -6003,6 +6075,8 @@ _deps/catch2-src/src/catch2/internal/catch_logical_traits.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/getopt_core.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
 /opt/ros/jazzy/include/rcl/rcl/graph.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/intra_process_buffer_type.hpp:
@@ -6054,6 +6128,10 @@ _deps/catch2-src/src/catch2/internal/catch_source_line_info.hpp:
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/integer_range__struct.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/create_subscription.hpp:
+
+/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/wrench.hpp:
+
+/usr/include/boost/config.hpp:
 
 _deps/catch2-src/src/catch2/internal/catch_noncopyable.hpp:
 
@@ -6179,6 +6257,10 @@ _deps/catch2-src/src/catch2/internal/catch_message_info.hpp:
 
 /opt/ros/jazzy/include/rcutils/rcutils/sha256.h:
 
+/usr/include/c++/13/bits/this_thread_sleep.h:
+
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
+
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/point32__builder.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_time_source_interface.hpp:
@@ -6200,6 +6282,14 @@ _deps/catch2-src/src/catch2/internal/catch_message_info.hpp:
 /usr/include/eigen3/Eigen/Core:
 
 /usr/include/c++/13/bits/functional_hash.h:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__struct.hpp:
+
+/opt/ros/jazzy/include/moveit_core/moveit/utils/robot_model_test_utils.hpp:
+
+/usr/include/c++/13/iostream:
+
+/usr/include/c++/13/bits/hash_bytes.h:
 
 /usr/include/eigen3/Eigen/src/Core/Inverse.h:
 
@@ -6307,6 +6397,10 @@ _deps/catch2-src/src/catch2/internal/catch_test_failure_exception.hpp:
 
 /usr/include/linux/errno.h:
 
+/opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/move_it_error_codes__traits.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
+
 /opt/ros/jazzy/include/statistics_msgs/statistics_msgs/msg/detail/metrics_message__type_support.hpp:
 
 /usr/include/c++/13/bits/std_function.h:
@@ -6369,8 +6463,6 @@ _deps/catch2-src/src/catch2/internal/catch_test_failure_exception.hpp:
 
 /usr/include/c++/13/bits/streambuf_iterator.h:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__builder.hpp:
-
 /usr/include/c++/13/bits/string_view.tcc:
 
 /usr/include/c++/13/bits/stringfwd.h:
@@ -6389,6 +6481,8 @@ _deps/catch2-src/src/catch2/internal/catch_test_failure_exception.hpp:
 
 /usr/include/c++/13/bits/unordered_set.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
+
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_waitables_interface.hpp:
 
 /usr/include/c++/13/bits/uses_allocator.h:
@@ -6398,6 +6492,8 @@ _deps/catch2-src/src/catch2/internal/catch_test_failure_exception.hpp:
 /opt/ros/jazzy/include/rclcpp/rclcpp/parameter_service.hpp:
 
 /usr/include/c++/13/bits/vector.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
 
 /usr/include/c++/13/cassert:
 
@@ -6495,8 +6591,6 @@ _deps/catch2-src/src/catch2/internal/catch_test_failure_exception.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
 
-/opt/ros/jazzy/include/moveit_core/moveit/utils/robot_model_test_utils.h:
-
 /usr/include/c++/13/optional:
 
 /opt/ros/jazzy/include/rcl_yaml_param_parser/rcl_yaml_param_parser/visibility_control.h:
@@ -6514,6 +6608,10 @@ _deps/catch2-src/src/catch2/internal/catch_test_failure_exception.hpp:
 /usr/include/c++/13/pstl/pstl_config.h:
 
 /usr/include/c++/13/shared_mutex:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__type_support.hpp:
+
+/usr/include/c++/13/sstream:
 
 /opt/ros/jazzy/include/rmw/rmw/init_options.h:
 
@@ -6783,9 +6881,9 @@ _deps/catch2-src/src/catch2/internal/catch_test_failure_exception.hpp:
 
 /usr/include/eigen3/Eigen/src/Core/util/ConfigureVectorization.h:
 
-/usr/include/eigen3/Eigen/src/Householder/BlockHouseholder.h:
-
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__builder.hpp:
+
+/usr/include/eigen3/Eigen/src/Householder/BlockHouseholder.h:
 
 /usr/include/eigen3/Eigen/src/Core/util/IntegralConstant.h:
 
@@ -6794,10 +6892,6 @@ _deps/catch2-src/src/catch2/internal/catch_test_failure_exception.hpp:
 /usr/include/eigen3/Eigen/src/Core/util/XprHelper.h:
 
 /usr/include/eigen3/Eigen/src/Geometry/AlignedBox.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/dynamic_typesupport/dynamic_message_type.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameter_types__struct.hpp:
 
 /usr/include/eigen3/Eigen/src/Geometry/EulerAngles.h:
 
@@ -6967,9 +7061,19 @@ _deps/catch2-src/src/catch2/internal/catch_platform.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/wrench__builder.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/select-decl.h:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
+
 /usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-least.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
+/opt/ros/jazzy/include/rmw/rmw/subscription_options.h:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
 
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
@@ -7009,6 +7113,8 @@ _deps/catch2-src/src/catch2/internal/catch_platform.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/uio_lim.h:
 
+/usr/include/x86_64-linux-gnu/bits/unistd-decl.h:
+
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/pose__type_support.hpp:
@@ -7025,6 +7131,8 @@ _deps/catch2-src/src/catch2/catch_section_info.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h:
 
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
+
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h:
@@ -7032,8 +7140,6 @@ _deps/catch2-src/src/catch2/catch_section_info.hpp:
 _deps/catch2-src/src/catch2/interfaces/catch_interfaces_enum_values_registry.hpp:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/intra_process_setting.hpp:
 
@@ -7150,31 +7256,3 @@ _deps/catch2-build/generated-includes/catch2/catch_user_config.hpp:
 /opt/ros/jazzy/include/rmw/rmw/domain_id.h:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/vector3.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/vector3_stamped.hpp:
-
-/usr/include/boost/config.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/wrench.hpp:
-
-/opt/ros/jazzy/include/rmw/rmw/publisher_options.h:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/velocity_stamped.hpp:
-
-/opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/wrench_stamped.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/get_parameters__struct.hpp:
-
-/usr/include/c++/13/iostream:
-
-/usr/include/c++/13/bits/hash_bytes.h:
-
-/opt/ros/jazzy/include/moveit_core/moveit/utils/robot_model_test_utils.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/detail/cpp_callback_trampoline.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/describe_parameters.hpp:
-
-/usr/include/c++/13/sstream:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/srv/detail/describe_parameters__type_support.hpp:

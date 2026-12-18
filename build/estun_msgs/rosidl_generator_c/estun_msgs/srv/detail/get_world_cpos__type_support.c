@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "estun_msgs/srv/detail/get_world_cpos__struct.h"
 #include "estun_msgs/srv/detail/get_world_cpos__functions.h"
 #include "rosidl_typesupport_interface/macros.h"
 #include "estun_msgs/srv/detail/get_world_cpos__type_support.h"
+#include "estun_msgs/srv/detail/get_world_cpos__struct.h"
 
 #ifdef __cplusplus
 extern "C"

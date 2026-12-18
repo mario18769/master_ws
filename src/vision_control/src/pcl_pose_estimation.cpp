@@ -43,6 +43,7 @@
 #include <pcl/features/range_image_border_extractor.h>
 #include "rclcpp_lifecycle/lifecycle_node.hpp"
 #include <omp.h>
+#include <chrono>
 
 typedef pcl::PointXYZ PointXYZ;
 typedef pcl::visualization::PointCloudColorHandlerCustom<PointXYZ> ColorHandlerT;
@@ -85,7 +86,10 @@ class PointCloudProcessor : public rclcpp_lifecycle::LifecycleNode{
       auto handle_accepted = [this](const std::shared_ptr<GoalHandle> goal_handle){
         // this needs to return quickly to avoid blocking the executor,
         // so we declare a lambda function to be called inside a new thread
-        auto execute_in_thread = [this, goal_handle](){return this->processPointCloud(goal_handle);};
+        auto execute_in_thread = [this, goal_handle](){
+          std::cout << "PCL wird aufgerufen via Action" << std::endl;
+          return this->processPointCloud(goal_handle);
+        };
         std::thread{execute_in_thread}.detach();
       };
 
@@ -162,12 +166,21 @@ class PointCloudProcessor : public rclcpp_lifecycle::LifecycleNode{
     bool test = false;
     int count = 0;
 
+    std::chrono::duration<double> elapsed_process;
+    std::chrono::duration<double> elapsed_filtering;
+    std::chrono::duration<double> elapsed_clustering;
+    std::chrono::duration<double> elapsed_transform;
+    std::chrono::duration<double> elapsed_recon;
+    std::chrono::duration<double> elapsed_cyl1;
+    std::chrono::duration<double> elapsed_cube;
+    std::chrono::duration<double> elapsed_cyl2;
+    std::chrono::duration<double> elapsed_normal;
+
     float list_cylinder_arten[2][4] = {
       // min , max, soll-durchmesser, soll-länge
       {0.070, 0.080, 0.075, 0.30},
       {0.045, 0.055, 0.05, 0.20},
-    } ;
-          
+    } ;      
 };
 
 void PointCloudProcessor::generate_cylinder_master(){
@@ -252,7 +265,13 @@ void PointCloudProcessor::getPointCloud(sensor_msgs::msg::PointCloud2 msg){
   
   if(test == true){
 
+    auto start_conversion = std::chrono::steady_clock::now();
     pcl::fromROSMsg(msg,scene_cloud);
+    auto end_conversion = std::chrono::steady_clock::now();
+    std::chrono::duration<double> elapsed_conversion = end_conversion - start_conversion;
+
+    std::cout << "Elapsed Conversion: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_conversion).count() << std::endl;
+
     nopointcloud = false;
     count = 0;
     test = false;
@@ -349,18 +368,19 @@ std::vector<pcl::PointCloud<PointClNormal>::Ptr> PointCloudProcessor::clusterPoi
 
 void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> goal_handle){
 
+  std::cout << "STARTE PCL-PROCESS" << std::endl;
   test = true;
 
   while(nopointcloud == true){
 
-    std::cout<<  "Waiting for Point Cloud" << std::endl;
-    sleep(1.0);
+    //std::cout<<  "Waiting for Point Cloud" << std::endl;
+    sleep(0.1);
   }
   nopointcloud = true;
   count = 0;
-
-
-  std::cout << "Got a PointCloud" << std::endl;
+  auto start_process = std::chrono::steady_clock::now();
+  
+  //std::cout << "Got a PointCloud" << std::endl;
 
   //std::cout<<"Start Processing Point Cloud"<< std::endl;
   
@@ -386,7 +406,9 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
   //std::cout<<"Edge-Detection abgeschlossen"<< std::endl;
 
   //pcl::transformPointCloud (*scene_before_downsampling, scene_cloud, transform_3);
+  auto start_transform = std::chrono::steady_clock::now();
   pcl::transformPointCloud (scene_cloud,*scene_before_downsampling, transform_3);
+  auto end_transform = std::chrono::steady_clock::now();
 
   scene_cloud.clear();
 
@@ -395,8 +417,11 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
   // visu_cluster.spin();
   
   //Aufruf der separaten Filterfunktion
-  std::cout<<"Filtering wird aufgerufen"<< std::endl;
+  //std::cout<<"Filtering wird aufgerufen"<< std::endl;
+  auto start_filtering = std::chrono::steady_clock::now();
+
   filterPointCloud();
+  auto end_filtering = std::chrono::steady_clock::now();
   if(scene->points.empty()){
 
     std::cout<<"Scene is empty after filtering --> return"<< std::endl;
@@ -420,7 +445,10 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
     // std::cout<<"Filtering abgeschlossen"<< std::endl;
 
     //Cluster returnde Vector mit einzelnen Clustern aus Scene
+    auto start_clustering = std::chrono::steady_clock::now();
     std::vector<std::shared_ptr<PointCloudN>> cluster_vec = clusterPointCloud();
+    auto end_clustering= std::chrono::steady_clock::now();
+    elapsed_clustering = end_clustering - start_clustering;
 
     // std::cout<<"Vektor-Size: "<< cluster_vec.size() << " Elements" << std::endl;
 
@@ -439,16 +467,16 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
     int cluster_counter = 0;
 
       //Feedback für Action Client MasterNode
-      std::cout<<"Sending Feedback"<< std::endl;
+      //std::cout<<"Sending Feedback"<< std::endl;
       auto feedback = std::make_shared<MtcAction::Feedback>();
 
       feedback->object_count_feedback =  cluster_vec.size();
 
       goal_handle->publish_feedback(feedback);
-      std::cout<<"Sending Feedback successfully"<< std::endl;
+      //std::cout<<"Sending Feedback successfully"<< std::endl;
 
-    std::cout<<"Starte For - Schleife"<< std::endl;
-
+    //std::cout<<"Starte For - Schleife"<< std::endl;
+    auto start_recon = std::chrono::steady_clock::now();
     for(auto& cluster_pt : cluster_vec){
 
       cluster_counter++;
@@ -458,13 +486,16 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
       bool found_cylinder = false;
       // Estimate normals for scene
       //pcl::console::print_highlight ("Estimating scene normals...\n");
-      
+      auto start_normal = std::chrono::steady_clock::now();
       pcl::NormalEstimationOMP<PointClNormal,PointClNormal> nest;
       nest.setSearchMethod (tree);
       nest.setKSearch(10);
       nest.setViewPoint(vx,vy,vz);
       nest.setInputCloud (cluster_pt);
       nest.compute (*cluster_pt);
+      auto end_normal = std::chrono::steady_clock::now();
+      elapsed_normal = end_normal - start_normal;
+      std::cout << "Elapsed Normal: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_normal).count() << std::endl;
 
       //Cylinder Pointer Objekte
       pcl::PointCloud<PointClNormal>::Ptr cloud_cylinder (new pcl::PointCloud<PointClNormal> ());
@@ -492,8 +523,9 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
       pcl::SACSegmentationFromNormals<PointClNormal, PointClNormal> seg;
 
       int row_count = 0;
+      
       for (; row_count < rows; row_count++){
-
+        auto start_cyl1 = std::chrono::steady_clock::now();
         cyl_radius = list_cylinder_arten[row_count][2];
           cyl_height = list_cylinder_arten[row_count][3];
 
@@ -503,7 +535,7 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
         seg.setModelType (pcl::SACMODEL_CYLINDER);
         seg.setMethodType (pcl::SAC_RANSAC);
         seg.setNormalDistanceWeight (0.5);
-        seg.setMaxIterations (10000);
+        seg.setMaxIterations (100);
         seg.setDistanceThreshold (0.005);
         seg.setRadiusLimits (list_cylinder_arten[row_count][0], list_cylinder_arten[row_count][1]);
         seg.setInputCloud (cluster_pt);
@@ -522,10 +554,13 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
           found_cylinder = true;
           break; 
         } 
+        auto end_cyl1 = std::chrono::steady_clock::now();
+        elapsed_cyl1 = end_cyl1 - start_cyl1;
+        std::cout << "Elapsed Cyl1: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_cyl1).count() << std::endl;
       }
         //Cube Berechnung --------------------------------------------------------------------------------------------------------
         if (found_cylinder == false) { 
-          
+          auto start_cube = std::chrono::steady_clock::now();
           // std::cout << "Cluster had no Cylinder in it, Checking for Cubes" << std::endl;
 
           //std::string visu_name = "plane_cloud_" + std::to_string(number_cylinders);
@@ -535,7 +570,7 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
           seg_cube.setModelType (pcl::SACMODEL_PLANE);
           seg_cube.setMethodType (pcl::SAC_RANSAC);
           seg_cube.setNormalDistanceWeight (0.3);
-          seg_cube.setMaxIterations (10000);
+          seg_cube.setMaxIterations (100);
           seg_cube.setDistanceThreshold (0.002);
           seg_cube.setInputCloud (cluster_pt);
           seg_cube.setInputNormals (cluster_pt);
@@ -590,7 +625,7 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
               seg_cube_perpend.setMethodType (pcl::SAC_RANSAC);
               seg_cube_perpend.setAxis(plane_normal);
               seg_cube_perpend.setNormalDistanceWeight (0.3);
-              seg_cube_perpend.setMaxIterations (10000);
+              seg_cube_perpend.setMaxIterations (100);
               seg_cube_perpend.setDistanceThreshold (0.002);
               seg_cube_perpend.setInputCloud (cluster_pt);
               seg_cube_perpend.setInputNormals (cluster_pt);
@@ -653,11 +688,15 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
             }
             //Nachdem Würfel-Position und Orientierung berechnend wurde kann MSG an ObstaclePlanner geschickt werden
           }
+          auto end_cube = std::chrono::steady_clock::now();
+          elapsed_cube = end_cube - start_cube;
+          std::cout << "Elapsed Cube: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_cube).count() << std::endl;
         }
         
         //Zylinder wurde erkannt und weitere Verarbeitung erfolgt im Else-Zweig---------------------------------------------------
         else {
           // std::cout << "Cylinder wurde erkannt"<< std::endl;
+          auto start_cyl2 = std::chrono::steady_clock::now();
 
           float cyl_axis_point_x = coefficients_cylinder->values[0];
           float cyl_axis_point_y = coefficients_cylinder->values[1];
@@ -715,7 +754,7 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
           seg_2.setModelType (pcl::SACMODEL_CIRCLE3D);
           seg_2.setMethodType (pcl::SAC_RANSAC);
           seg_2.setNormalDistanceWeight (0.1);
-          seg_2.setMaxIterations (10000);
+          seg_2.setMaxIterations (100);
           seg_2.setDistanceThreshold (0.002);
           seg_2.setEpsAngle(pcl::deg2rad (1.0));
           seg_2.setRadiusLimits (0.0, list_cylinder_arten[row_count][0]);
@@ -839,19 +878,36 @@ void PointCloudProcessor::processPointCloud(const std::shared_ptr<GoalHandle> go
             //pose_publisher_->publish(pose_msg);
             pose_vec_msg.array.push_back(pose_msg);
             number_cylinders++;
+
+            auto end_cyl2 = std::chrono::steady_clock::now();
+            elapsed_cyl2 = end_cyl2 - start_cyl2;
+            std::cout << "Elapsed Cyl2: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_cyl2).count() << std::endl;
           }
         } //Ende Else falls Cylinder gefunden wird
     }
+    auto end_recon = std::chrono::steady_clock::now();
+    auto end_process = std::chrono::steady_clock::now();
+
+    elapsed_process = end_process - start_process;
+    elapsed_filtering = end_filtering - start_filtering;
+    elapsed_transform = end_transform - start_transform;
+    elapsed_recon = end_recon - start_recon;
+
+    std::cout << "Elapsed Process: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_process).count() << std::endl;
+    std::cout << "Elapsed Filtering: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_filtering).count() << std::endl;
+    std::cout << "Elapsed Clustering: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_clustering).count() << std::endl;
+    std::cout << "Elapsed Transform: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_transform).count() << std::endl;
+    std::cout << "Elapsed Recognition: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_recon).count() << std::endl;
 
     //Result für Action Client MasterNode
-    std::cout<<"Sending Result"<< std::endl;
+    //std::cout<<"Sending Result"<< std::endl;
     auto result = std::make_shared<MtcAction::Result>();
 
     result->object_count_result = pose_vec_msg.array.size();
     result->success = true;
 
     goal_handle->succeed(result);
-    std::cout<<"Sending Result successfully"<< std::endl;
+    //std::cout<<"Sending Result successfully"<< std::endl;
 
     // RCLCPP_INFO(this->get_logger(),"For_Schleife ist beendet");
     //pose_msg.object_type = "END";

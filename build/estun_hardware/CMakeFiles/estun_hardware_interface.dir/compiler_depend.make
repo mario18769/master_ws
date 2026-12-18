@@ -144,12 +144,19 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_hardware_config.cpp.o: /home/m
   /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -181,6 +188,8 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_hardware_config.cpp.o: /home/m
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -1035,7 +1044,9 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_hardware_interface.cpp.o: /hom
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -1053,8 +1064,15 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_hardware_interface.cpp.o: /hom
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -1096,10 +1114,14 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_hardware_interface.cpp.o: /hom
   /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h \
@@ -1983,7 +2005,9 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_service_bridge.cpp.o: /home/ma
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
   /usr/include/x86_64-linux-gnu/bits/sigcontext.h \
@@ -2001,8 +2025,15 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_service_bridge.cpp.o: /home/ma
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -2044,10 +2075,14 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_service_bridge.cpp.o: /home/ma
   /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h \
@@ -2402,13 +2437,22 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_servo_trace.cpp.o: /home/mario
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -2446,6 +2490,8 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_servo_trace.cpp.o: /home/mario
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h \
@@ -2601,12 +2647,19 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
   /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
@@ -2638,6 +2691,8 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
   /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
@@ -2695,6 +2750,8 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
 
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
+
+/usr/include/x86_64-linux-gnu/bits/unistd-decl.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sigstack.h:
 
@@ -2768,12 +2825,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /usr/include/c++/13/ratio:
 
-/usr/include/yaml-cpp/node/detail/node.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
-
-/usr/include/c++/13/queue:
-
 /usr/include/c++/13/optional:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
@@ -2823,8 +2874,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /usr/include/c++/13/bits/valarray_array.tcc:
 
 /usr/include/c++/13/bits/valarray_after.h:
-
-/usr/include/c++/13/bits/unordered_set.h:
 
 /usr/include/c++/13/bits/unique_ptr.h:
 
@@ -3080,6 +3129,8 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/rcutils/rcutils/time.h:
 
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
+
 /opt/ros/jazzy/include/rcutils/rcutils/sha256.h:
 
 /opt/ros/jazzy/include/rcutils/rcutils/types/rcutils_ret.h:
@@ -3111,12 +3162,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /opt/ros/jazzy/include/rmw/rmw/qos_string_conversions.h:
 
 /opt/ros/jazzy/include/rcpputils/rcpputils/filesystem_helper.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
-
-/usr/include/c++/13/bits/stl_vector.h:
-
-/opt/ros/jazzy/include/rclcpp_lifecycle/rclcpp_lifecycle/visibility_control.h:
 
 /usr/include/yaml-cpp/yaml.h:
 
@@ -3218,11 +3263,25 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_timers_interface.hpp:
 
-/opt/ros/jazzy/include/ament_index_cpp/ament_index_cpp/visibility_control.h:
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_time_source_interface.hpp:
 
-/opt/ros/jazzy/include/rcl/rcl/graph.h:
+/usr/include/x86_64-linux-gnu/bits/sigaction.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_parameters_interface_traits.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_clock_interface_traits.hpp:
+
+/usr/include/c++/13/streambuf:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_clock_interface.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base_interface_traits.hpp:
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/get_cur_err_msg__traits.hpp:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_logging_interface.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__struct.hpp:
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/get_tool.hpp:
 
@@ -3296,17 +3355,11 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/get_cur_err_msg__struct.hpp:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_descriptor__struct.hpp:
-
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/get_cur_err_msg__builder.hpp:
 
 /opt/ros/jazzy/include/rcl_yaml_param_parser/rcl_yaml_param_parser/parser.h:
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/get_connection_status__traits.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/subscription.hpp:
-
-/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__struct.hpp:
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/get_connection_status__struct.hpp:
 
@@ -3330,10 +3383,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
 
-/home/mario/master_ws/src/estun_hardware/include/estun_hardware/estun_servo_trace.hpp:
-
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__traits.hpp:
-
 /home/mario/master_ws/install/estun_libs/include/EstunRobotERI.h:
 
 /opt/ros/jazzy/include/rcl/rcl/context.h:
@@ -3355,6 +3404,12 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h:
 
 /opt/ros/jazzy/include/pal_statistics_msgs/pal_statistics_msgs/msg/detail/statistics__builder.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
+
+/home/mario/master_ws/src/estun_hardware/include/estun_hardware/estun_hardware_interface.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/sigval_t.h:
 
@@ -3402,6 +3457,8 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/msg/detail/connection_status__traits.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
+
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/transition_event.h:
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/get_cur_err_msg__type_support.hpp:
@@ -3418,11 +3475,19 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/hardware_interface/hardware_interface/hardware_info.hpp:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_parameters_interface.hpp:
+/usr/include/c++/13/bits/unordered_set.h:
 
-/home/mario/master_ws/src/estun_hardware/include/estun_hardware/estun_status_cache.hpp:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
 
-/usr/include/c++/13/bits/basic_string.h:
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_descriptor__struct.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
+
+/usr/include/c++/13/bits/ptr_traits.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
+/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/state__type_support.hpp:
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/messages_members.h:
 
@@ -3484,7 +3549,7 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /usr/include/c++/13/limits:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base_interface_traits.hpp:
+/usr/include/x86_64-linux-gnu/bits/select2.h:
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/msg/detail/connection_status__struct.hpp:
 
@@ -3499,8 +3564,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/set_do__struct.hpp:
-
-/opt/ros/jazzy/include/ament_index_cpp/ament_index_cpp/get_package_share_directory.hpp:
 
 /usr/include/c++/13/bits/exception_defines.h:
 
@@ -3563,6 +3626,10 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /opt/ros/jazzy/include/rclcpp/rclcpp/wait_set.hpp:
 
 /home/mario/master_ws/src/estun_hardware/include/estun_hardware/estun_service_bridge.hpp:
+
+/home/mario/master_ws/src/estun_hardware/include/estun_hardware/estun_servo_trace.hpp:
+
+/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__traits.hpp:
 
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__struct.hpp:
 
@@ -3658,6 +3725,10 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /usr/include/c++/13/bits/basic_string.tcc:
 
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_graph_interface.hpp:
+
+/usr/include/c++/13/bit:
+
 /usr/include/x86_64-linux-gnu/bits/time64.h:
 
 /usr/include/c++/13/ext/type_traits.h:
@@ -3690,17 +3761,11 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /usr/include/x86_64-linux-gnu/c++/13/bits/c++locale.h:
 
-/usr/include/c++/13/bits/ptr_traits.h:
-
 /usr/include/stdc-predef.h:
 
 /usr/include/c++/13/bits/atomic_lockfree_defines.h:
 
 /usr/include/c++/13/bits/stl_heap.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/executor.hpp:
-
-/opt/ros/jazzy/include/rcl/rcl/types.h:
 
 /usr/include/c++/13/bits/localefwd.h:
 
@@ -3727,12 +3792,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /opt/ros/jazzy/include/rcl/rcl/log_level.h:
 
 /usr/include/c++/13/bits/stl_algo.h:
-
-/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__builder.hpp:
-
-/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__builder.hpp:
-
-/usr/include/c++/13/cstddef:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/experimental/subscription_intra_process_buffer.hpp:
 
@@ -3806,6 +3865,8 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/get_world_cpos__builder.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
+
 /usr/include/c++/13/bits/stl_stack.h:
 
 /opt/ros/jazzy/include/rcutils/rcutils/testing/fault_injection.h:
@@ -3815,10 +3876,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /opt/ros/jazzy/include/type_description_interfaces/type_description_interfaces/msg/detail/field_type__struct.h:
 
 /usr/include/c++/13/tr1/bessel_function.tcc:
-
-/home/mario/master_ws/src/estun_hardware/include/estun_hardware/estun_hardware_interface.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
 /usr/include/c++/13/bits/algorithmfwd.h:
 
@@ -3830,9 +3887,13 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/rosidl_runtime_cpp/rosidl_runtime_cpp/traits.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
+
 /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
 
 /usr/include/linux/errno.h:
+
+/usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
 
 /usr/include/c++/13/bits/std_abs.h:
 
@@ -3892,14 +3953,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/pluginlib/pluginlib/class_list_macros.hpp:
 
-/opt/ros/jazzy/include/rmw/rmw/features.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/any_executable.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
-
-/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__traits.hpp:
-
 /usr/include/c++/13/stdexcept:
 
 /usr/include/c++/13/clocale:
@@ -3911,10 +3964,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/detail/get_robot_conn_status__builder.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/network_flow_endpoint.hpp:
-
-/usr/include/c++/13/streambuf:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_clock_interface.hpp:
 
 /opt/ros/jazzy/include/rmw/rmw/topic_endpoint_info_array.h:
 
@@ -3942,6 +3991,14 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/pal_statistics_msgs/pal_statistics_msgs/msg/detail/statistics__traits.hpp:
 
+/usr/include/yaml-cpp/node/detail/node.h:
+
+/usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
+
+/usr/include/c++/13/queue:
+
+/usr/include/x86_64-linux-gnu/bits/select-decl.h:
+
 /usr/include/yaml-cpp/node/type.h:
 
 /usr/include/c++/13/debug/assertions.h:
@@ -3966,13 +4023,7 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /usr/include/c++/13/ext/aligned_buffer.h:
 
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_time_source_interface.hpp:
-
 /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
-
-/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__type_support.hpp:
-
-/usr/include/c++/13/pstl/execution_defs.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
 
@@ -4034,6 +4085,18 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /usr/include/stdlib.h:
 
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_services_interface.hpp:
+
+/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
+
+/usr/include/c++/13/bits/stl_vector.h:
+
+/opt/ros/jazzy/include/rclcpp_lifecycle/rclcpp_lifecycle/visibility_control.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
 /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
 
 /home/mario/master_ws/install/estun_msgs/include/estun_msgs/estun_msgs/srv/get_do.hpp:
@@ -4052,9 +4115,47 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /usr/include/c++/13/tr1/poly_laguerre.tcc:
 
+/usr/include/c++/13/bits/basic_string.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_parameters_interface.hpp:
+
+/home/mario/master_ws/src/estun_hardware/include/estun_hardware/estun_status_cache.hpp:
+
 /opt/ros/jazzy/include/rosidl_runtime_cpp/rosidl_runtime_cpp/message_initialization.hpp:
 
 /usr/include/x86_64-linux-gnu/bits/endianness.h:
+
+/opt/ros/jazzy/include/ament_index_cpp/ament_index_cpp/get_package_share_directory.hpp:
+
+/opt/ros/jazzy/include/ament_index_cpp/ament_index_cpp/visibility_control.h:
+
+/opt/ros/jazzy/include/rcl/rcl/graph.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/subscription.hpp:
+
+/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__struct.hpp:
+
+/opt/ros/jazzy/include/rmw/rmw/features.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/any_executable.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
+
+/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__traits.hpp:
+
+/usr/include/c++/13/pstl/execution_defs.h:
+
+/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__type_support.hpp:
+
+/usr/include/c++/13/cstddef:
+
+/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/duration__builder.hpp:
+
+/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/detail/time__builder.hpp:
+
+/opt/ros/jazzy/include/rcl/rcl/types.h:
+
+/opt/ros/jazzy/include/rclcpp/rclcpp/executor.hpp:
 
 /opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/duration.hpp:
 
@@ -4146,10 +4247,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/any_subscription_callback.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/sigaction.h:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_parameters_interface_traits.hpp:
-
 /opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/topic_statistics_collector/topic_statistics_collector.hpp:
 
 /usr/include/c++/13/bits/mask_array.h:
@@ -4161,8 +4258,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/state__struct.hpp:
 
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/state__traits.hpp:
-
-/opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/state__type_support.hpp:
 
 /opt/ros/jazzy/include/rmw/rmw/get_topic_names_and_types.h:
 
@@ -4338,10 +4433,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__builder.hpp:
 
-/opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/set_parameters_result__struct.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_logging_interface.hpp:
-
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/floating_point_range__struct.hpp:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/detail/parameter_value__type_support.hpp:
@@ -4480,10 +4571,6 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/detail/rmw_implementation_specific_payload.hpp:
 
-/opt/ros/jazzy/include/builtin_interfaces/builtin_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_services_interface.hpp:
-
 /opt/ros/jazzy/include/rclcpp/rclcpp/detail/rmw_implementation_specific_publisher_payload.hpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/executors/executor_notify_waitable.hpp:
@@ -4597,9 +4684,3 @@ CMakeFiles/estun_hardware_interface.dir/src/estun_status_cache.cpp.o: /home/mari
 /home/mario/master_ws/src/estun_hardware/src/estun_service_bridge.cpp:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_base_interface.hpp:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_clock_interface_traits.hpp:
-
-/usr/include/c++/13/bit:
-
-/opt/ros/jazzy/include/rclcpp/rclcpp/node_interfaces/node_graph_interface.hpp:

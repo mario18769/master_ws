@@ -815,6 +815,11 @@ bool cdr_serialize_robot_interfaces__action__MtcAction_Feedback(
     cdr << ros_message->object_count_feedback;
   }
 
+  // Field name: finished_planning_translate_1
+  {
+    cdr << (ros_message->finished_planning_translate_1 ? true : false);
+  }
+
   return true;
 }
 
@@ -826,6 +831,13 @@ bool cdr_deserialize_robot_interfaces__action__MtcAction_Feedback(
   // Field name: object_count_feedback
   {
     cdr >> ros_message->object_count_feedback;
+  }
+
+  // Field name: finished_planning_translate_1
+  {
+    uint8_t tmp;
+    cdr >> tmp;
+    ros_message->finished_planning_translate_1 = tmp ? true : false;
   }
 
   return true;
@@ -849,6 +861,13 @@ size_t get_serialized_size_robot_interfaces__action__MtcAction_Feedback(
   // Field name: object_count_feedback
   {
     size_t item_size = sizeof(ros_message->object_count_feedback);
+    current_alignment += item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
+
+  // Field name: finished_planning_translate_1
+  {
+    size_t item_size = sizeof(ros_message->finished_planning_translate_1);
     current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
@@ -882,6 +901,13 @@ size_t max_serialized_size_robot_interfaces__action__MtcAction_Feedback(
     current_alignment += array_size * sizeof(uint8_t);
   }
 
+  // Field name: finished_planning_translate_1
+  {
+    size_t array_size = 1;
+    last_member_size = array_size * sizeof(uint8_t);
+    current_alignment += array_size * sizeof(uint8_t);
+  }
+
 
   size_t ret_val = current_alignment - initial_alignment;
   if (is_plain) {
@@ -891,7 +917,7 @@ size_t max_serialized_size_robot_interfaces__action__MtcAction_Feedback(
     using DataType = robot_interfaces__action__MtcAction_Feedback;
     is_plain =
       (
-      offsetof(DataType, object_count_feedback) +
+      offsetof(DataType, finished_planning_translate_1) +
       last_member_size
       ) == ret_val;
   }
@@ -906,6 +932,11 @@ bool cdr_serialize_key_robot_interfaces__action__MtcAction_Feedback(
   // Field name: object_count_feedback
   {
     cdr << ros_message->object_count_feedback;
+  }
+
+  // Field name: finished_planning_translate_1
+  {
+    cdr << (ros_message->finished_planning_translate_1 ? true : false);
   }
 
   return true;
@@ -929,6 +960,13 @@ size_t get_serialized_size_key_robot_interfaces__action__MtcAction_Feedback(
   // Field name: object_count_feedback
   {
     size_t item_size = sizeof(ros_message->object_count_feedback);
+    current_alignment += item_size +
+      eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
+  }
+
+  // Field name: finished_planning_translate_1
+  {
+    size_t item_size = sizeof(ros_message->finished_planning_translate_1);
     current_alignment += item_size +
       eprosima::fastcdr::Cdr::alignment(current_alignment, item_size);
   }
@@ -960,6 +998,13 @@ size_t max_serialized_size_key_robot_interfaces__action__MtcAction_Feedback(
     current_alignment += array_size * sizeof(uint8_t);
   }
 
+  // Field name: finished_planning_translate_1
+  {
+    size_t array_size = 1;
+    last_member_size = array_size * sizeof(uint8_t);
+    current_alignment += array_size * sizeof(uint8_t);
+  }
+
   size_t ret_val = current_alignment - initial_alignment;
   if (is_plain) {
     // All members are plain, and type is not empty.
@@ -968,7 +1013,7 @@ size_t max_serialized_size_key_robot_interfaces__action__MtcAction_Feedback(
     using DataType = robot_interfaces__action__MtcAction_Feedback;
     is_plain =
       (
-      offsetof(DataType, object_count_feedback) +
+      offsetof(DataType, finished_planning_translate_1) +
       last_member_size
       ) == ret_val;
   }

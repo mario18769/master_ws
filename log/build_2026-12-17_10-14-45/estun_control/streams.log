@@ -1,0 +1,330 @@
+[0.020s] Invoking command in '/home/mario/master_ws/build/estun_control': AMENT_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_moveit:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/ensenso_description:/home/mario/master_ws/install/ensenso_camera_msgs:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/mario/master_ws/src/estun_control -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/mario/master_ws/install/estun_control
+[0.082s] -- The C compiler identification is GNU 13.3.0
+[0.144s] -- The CXX compiler identification is GNU 13.3.0
+[0.168s] -- Detecting C compiler ABI info
+[0.276s] -- Detecting C compiler ABI info - done
+[0.285s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.286s] -- Detecting C compile features
+[0.286s] -- Detecting C compile features - done
+[0.298s] -- Detecting CXX compiler ABI info
+[0.417s] -- Detecting CXX compiler ABI info - done
+[0.433s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.433s] -- Detecting CXX compile features
+[0.434s] -- Detecting CXX compile features - done
+[0.444s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.637s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.820s] -- Found rclcpp: 28.1.22 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.894s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.918s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.945s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.972s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.082s] -- Found rmw_implementation_cmake: 7.3.3 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[1.089s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[1.208s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[1.240s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[1.270s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.381s] -- Found moveit: 2.12.4 (/opt/ros/jazzy/share/moveit/cmake)
+[1.388s] -- Found std_msgs: 5.3.8 (/opt/ros/jazzy/share/std_msgs/cmake)
+[1.410s] -- Found moveit_msgs: 2.6.0 (/opt/ros/jazzy/share/moveit_msgs/cmake)
+[1.719s] -- Found moveit_ros_planning_interface: 2.12.4 (/opt/ros/jazzy/share/moveit_ros_planning_interface/cmake)
+[1.899s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: date_time filesystem program_options system thread 
+[1.939s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: chrono date_time filesystem iostreams program_options regex serialization system thread 
+[2.072s] -- Found tcb_span: 1.3.2 (/opt/ros/jazzy/share/tcb_span/cmake)
+[2.083s] -- Found rclcpp_lifecycle: 28.1.22 (/opt/ros/jazzy/share/rclcpp_lifecycle/cmake)
+[2.127s] -- Found parameter_traits: 0.7.6 (/opt/ros/jazzy/share/parameter_traits/cmake)
+[2.236s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[2.236s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[2.691s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: system filesystem date_time program_options thread chrono 
+[2.774s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: thread system filesystem regex date_time program_options 
+[2.824s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: system filesystem date_time program_options thread 
+[2.895s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: thread 
+[2.900s] -- Looking for sdformat14 -- found version 14.9.0
+[2.923s] -- Searching for dependencies of sdformat14
+[2.946s] -- Checking for module 'tinyxml2'
+[3.004s] --   Found tinyxml2, version 10.0.0
+[3.123s] -- Looking for gz-math7 -- found version 7.7.0
+[3.123s] -- Searching for dependencies of gz-math7
+[3.128s] -- Looking for gz-utils2 -- found version 2.2.1
+[3.128s] -- Searching for dependencies of gz-utils2
+[3.132s] -- Looking for gz-utils2 -- found version 2.2.1
+[3.132s] -- Searching for dependencies of gz-utils2
+[3.136s] -- Searching for <gz-utils2> component [cli]
+[3.144s] -- Looking for gz-utils2-cli -- found version 2.2.1
+[3.144s] -- Searching for dependencies of gz-utils2-cli
+[3.150s] -- Found moveit_task_constructor_core: 0.2.0 (/home/mario/master_ws/install/moveit_task_constructor_core/share/moveit_task_constructor_core/cmake)
+[3.333s] -- Found robot_interfaces: 0.0.0 (/home/mario/master_ws/install/robot_interfaces/share/robot_interfaces/cmake)
+[3.395s] -- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1") 
+[3.396s] -- Checking for module 'libmodbus'
+[3.443s] --   Found libmodbus, version 3.1.10
+[3.549s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[3.745s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[3.749s] -- Configured cppcheck include dirs: $<BUILD_INTERFACE:/home/mario/master_ws/src/estun_control/include>
+[3.749s] -- Configured cppcheck exclude dirs and/or files: 
+[3.749s] -- Added test 'flake8' to check Python code syntax and style conventions
+[3.749s] -- Configured 'flake8' exclude dirs and/or files: 
+[3.749s] -- Added test 'lint_cmake' to check CMake code style
+[3.750s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[3.753s] -- Added test 'uncrustify' to check C / C++ code style
+[3.753s] -- Configured uncrustify additional arguments: 
+[3.755s] -- Added test 'xmllint' to check XML markup files
+[3.758s] -- Configuring done (3.7s)
+[3.909s] -- Generating done (0.1s)
+[3.934s] -- Build files have been written to: /home/mario/master_ws/build/estun_control
+[3.966s] Invoked command in '/home/mario/master_ws/build/estun_control' returned '0': AMENT_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_moveit:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/ensenso_description:/home/mario/master_ws/install/ensenso_camera_msgs:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake /home/mario/master_ws/src/estun_control -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/mario/master_ws/install/estun_control
+[3.967s] Invoking command in '/home/mario/master_ws/build/estun_control': AMENT_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_moveit:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/ensenso_description:/home/mario/master_ws/install/ensenso_camera_msgs:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/mario/master_ws/build/estun_control -- -j12 -l12
+[4.101s] [ 12%] [32mBuilding CXX object CMakeFiles/obstacle_planner.dir/src/obstacle_planner.cpp.o[0m
+[4.120s] [ 25%] [32mBuilding CXX object CMakeFiles/estun_tcp_driver.dir/src/estun_tcp_driver.cpp.o[0m
+[4.122s] [ 37%] [32mBuilding CXX object CMakeFiles/mtc_estun.dir/src/mtc_estun.cpp.o[0m
+[4.129s] [ 50%] [32mBuilding CXX object CMakeFiles/master_node.dir/src/master_node.cpp.o[0m
+[5.677s] In file included from [01m[K/home/mario/master_ws/src/estun_control/src/master_node.cpp:1[m[K:
+[5.677s] [01m[K/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/move_group_interface/move_group_interface.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[5.677s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[5.677s]       |                                                                             [01;36m[K^[m[K
+[7.741s] In file included from [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:1[m[K:
+[7.742s] [01m[K/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/move_group_interface/move_group_interface.h:51:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[7.742s]    51 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[7.742s]       |                                                                             [01;36m[K^[m[K
+[9.308s] In file included from [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:4[m[K:
+[9.308s] [01m[K/opt/ros/jazzy/include/moveit_core/moveit/planning_scene/planning_scene.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[9.308s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[9.308s]       |                                                                             [01;36m[K^[m[K
+[11.858s] In file included from [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:5[m[K:
+[11.859s] [01m[K/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/planning_scene_interface/planning_scene_interface.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[11.859s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[11.859s]       |                                                                             [01;36m[K^[m[K
+[11.933s] In file included from [01m[K/home/mario/master_ws/src/estun_control/src/master_node.cpp:2[m[K:
+[11.933s] [01m[K/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/planning_scene_interface/planning_scene_interface.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[11.933s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[11.934s]       |                                                                             [01;36m[K^[m[K
+[13.316s] In file included from [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:2[m[K:
+[13.316s] [01m[K/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/planning_scene_interface/planning_scene_interface.h:50:77:[m[K [01;36m[Knote: [m[K‘[01m[K#pragma message: .h header is obsolete. Please use the .hpp header instead.[m[K’
+[13.316s]    50 | #pragma message(".h header is obsolete. Please use the .hpp header instead."[01;36m[K)[m[K
+[13.316s]       |                                                                             [01;36m[K^[m[K
+[14.054s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:[m[K In lambda function:
+[14.054s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:38:115:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kgoal[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[14.054s]    38 |       auto handle_goal = [this](const rclcpp_action::GoalUUID & uuid, [01;35m[Kstd::shared_ptr<const JointPositions::Goal> goal[m[K){
+[14.054s]       |                                                                       [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[14.063s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn estunDriver::[01;32m[Kon_configure[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[14.063s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:60:124:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[14.064s]    60 |     rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_configure([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[14.064s]       |                                                                                            [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[14.065s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn estunDriver::[01;32m[Kon_activate[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[14.066s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:65:123:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[14.066s]    65 |     rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_activate([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[14.066s]       |                                                                                           [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[14.066s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn estunDriver::[01;32m[Kon_deactivate[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[14.066s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:73:125:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[14.066s]    73 |     rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_deactivate([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[14.066s]       |                                                                                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[14.066s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn estunDriver::[01;32m[Kon_cleanup[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[14.066s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:80:122:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[14.066s]    80 |     rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_cleanup([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[14.067s]       |                                                                                          [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[14.067s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn estunDriver::[01;32m[Kon_shutdown[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[14.067s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:87:123:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[14.067s]    87 |     rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_shutdown([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[14.067s]       |                                                                                           [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[14.075s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:[m[K In member function ‘[01m[Kvoid estunDriver::[01;32m[KsendJointData[m[K(std::shared_ptr<rclcpp_action::ServerGoalHandle<robot_interfaces::action::JointPositions> >)[m[K’:
+[14.075s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:168:30:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<robot_interfaces::msg::WaypointsAngle_<std::allocator<void> >, std::allocator<robot_interfaces::msg::WaypointsAngle_<std::allocator<void> > > >::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.075s]   168 |     else if([01;35m[Kcount_outer_loop >= (goal->waypoints.size()-1)[m[K){
+[14.075s]       |             [01;35m[K~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[14.077s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:204:25:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Klong unsigned int[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.077s]   204 |       for (int i = 0; [01;35m[Ki <= sizeof(buffer)[m[K; i++){
+[14.077s]       |                       [01;35m[K~~^~~~~~~~~~~~~~~~~[m[K
+[14.077s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:212:25:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Klong unsigned int[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.077s]   212 |       for (int i = 0; [01;35m[Ki <= sizeof(buffer)[m[K; i++){
+[14.077s]       |                       [01;35m[K~~^~~~~~~~~~~~~~~~~[m[K
+[14.077s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:218:25:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Klong unsigned int[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.078s]   218 |       for (int i = 0; [01;35m[Ki <= sizeof(buffer)[m[K; i++){
+[14.078s]       |                       [01;35m[K~~^~~~~~~~~~~~~~~~~[m[K
+[14.082s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:224:21:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Klong unsigned int[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.082s]   224 |   for (int i = 0; [01;35m[Ki <= sizeof(buffer)[m[K; i++){
+[14.082s]       |                   [01;35m[K~~^~~~~~~~~~~~~~~~~[m[K
+[14.082s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:236:25:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Klong unsigned int[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.082s]   236 |       for (int i = 0; [01;35m[Ki <= sizeof(buffer)[m[K; i++){
+[14.082s]       |                       [01;35m[K~~^~~~~~~~~~~~~~~~~[m[K
+[14.082s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:122:8:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kreceived[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[14.082s]   122 |   bool [01;35m[Kreceived[m[K = false;
+[14.083s]       |        [01;35m[K^~~~~~~~[m[K
+[14.219s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:[m[K In constructor ‘[01m[KMTCTaskNode::[01;32m[KMTCTaskNode[m[K(const rclcpp::NodeOptions&)[m[K’:
+[14.219s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:140:14:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kiterator[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[14.219s]   140 |   for (auto& [01;35m[Kiterator[m[K : attach_topics){
+[14.219s]       |              [01;35m[K^~~~~~~~[m[K
+[14.225s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:[m[K In lambda function:
+[14.225s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:159:106:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kgoal[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[14.225s]   159 |   auto handle_goal = [this](const rclcpp_action::GoalUUID & uuid, [01;35m[Kstd::shared_ptr<const MtcAction::Goal> goal[m[K){
+[14.225s]       |                                                                   [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[14.235s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:[m[K In member function ‘[01m[Kvoid MTCTaskNode::[01;32m[Kexecute[m[K(std::shared_ptr<rclcpp_action::ServerGoalHandle<robot_interfaces::action::MtcAction> >)[m[K’:
+[14.235s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:183:61:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kgoal_handle[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[14.236s]   183 | void MTCTaskNode::execute([01;35m[Kconst std::shared_ptr<GoalHandle> goal_handle[m[K) {
+[14.236s]       |                           [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~[m[K
+[14.269s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:[m[K In member function ‘[01m[Kvoid MTCTaskNode::[01;32m[KgetObjects[m[K(std::shared_ptr<rclcpp_action::ServerGoalHandle<robot_interfaces::action::MtcAction> >)[m[K’:
+[14.269s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:425:31:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<MTCTaskNode::getObjects(std::shared_ptr<rclcpp_action::ServerGoalHandle<robot_interfaces::action::MtcAction> >)::data>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.269s]   425 |     while (task == false && [01;35m[Kj < objects.size()[m[K){
+[14.269s]       |                             [01;35m[K~~^~~~~~~~~~~~~~~~[m[K
+[14.269s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:428:12:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<MTCTaskNode::getObjects(std::shared_ptr<rclcpp_action::ServerGoalHandle<robot_interfaces::action::MtcAction> >)::data>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.269s]   428 |       if([01;35m[Kj >= objects.size()[m[K){
+[14.269s]       |          [01;35m[K~~^~~~~~~~~~~~~~~~~[m[K
+[14.270s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:448:10:[m[K [01;35m[Kwarning: [m[Kcomparison of integer expressions of different signedness: ‘[01m[Kint[m[K’ and ‘[01m[Kstd::vector<MTCTaskNode::getObjects(std::shared_ptr<rclcpp_action::ServerGoalHandle<robot_interfaces::action::MtcAction> >)::data>::size_type[m[K’ {aka ‘[01m[Klong unsigned int[m[K’} [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wsign-compare-Wsign-compare]8;;[m[K]
+[14.270s]   448 |     if([01;35m[Kj < objects.size()[m[K && task == true){
+[14.270s]       |        [01;35m[K~~^~~~~~~~~~~~~~~~[m[K
+[14.303s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:[m[K In member function ‘[01m[Kint MTCTaskNode::[01;32m[KtestAttach[m[K()[m[K’:
+[14.304s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:621:8:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kx_[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[14.304s]   621 |   bool [01;35m[Kx_[m[K = false, y_ = false, z_ = false;
+[14.304s]       |        [01;35m[K^~[m[K
+[14.304s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:621:20:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Ky_[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[14.304s]   621 |   bool x_ = false, [01;35m[Ky_[m[K = false, z_ = false;
+[14.304s]       |                    [01;35m[K^~[m[K
+[14.304s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:621:32:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kz_[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[14.304s]   621 |   bool x_ = false, y_ = false, [01;35m[Kz_[m[K = false;
+[14.304s]       |                                [01;35m[K^~[m[K
+[14.439s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:[m[K In member function ‘[01m[Kmoveit::task_constructor::Task MTCTaskNode::[01;32m[KcreateGrabTask[m[K()[m[K’:
+[14.439s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:1308:15:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kattach_object_stage[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[14.439s]  1308 |   mtc::Stage* [01;35m[Kattach_object_stage[m[K = nullptr;  // Forward attach_object_stage to place pose generator
+[14.439s]       |               [01;35m[K^~~~~~~~~~~~~~~~~~~[m[K
+[14.444s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:[m[K In member function ‘[01m[Kmoveit::task_constructor::Task MTCTaskNode::[01;32m[KcreateHomeTask[m[K()[m[K’:
+[14.444s] [01m[K/home/mario/master_ws/src/estun_control/src/mtc_estun.cpp:1412:15:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Khand_group_name[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[14.444s]  1412 |   const auto& [01;35m[Khand_group_name[m[K = "hand"; //Name der Gruppe des Handeffektors
+[14.444s]       |               [01;35m[K^~~~~~~~~~~~~~~[m[K
+[16.236s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:[m[K In lambda function:
+[16.236s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:52:116:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kgoal[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[16.236s]    52 |             auto handle_goal = [this](const rclcpp_action::GoalUUID & uuid, [01;35m[Kstd::shared_ptr<const MtcAction::Goal> goal[m[K){
+[16.236s]       |                                                                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[16.244s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn ObstaclePlanner::[01;32m[Kon_configure[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[16.245s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:75:128:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[16.245s]    75 |         rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_configure([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[16.245s]       |                                                                                                [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[16.251s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn ObstaclePlanner::[01;32m[Kon_activate[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[16.251s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:81:127:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[16.252s]    81 |         rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_activate([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[16.252s]       |                                                                                               [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[16.252s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn ObstaclePlanner::[01;32m[Kon_deactivate[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[16.252s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:92:18:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kstop[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+[16.252s]    92 |             bool [01;35m[Kstop[m[K = true;
+[16.252s]       |                  [01;35m[K^~~~[m[K
+[16.252s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:89:129:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[16.252s]    89 |         rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_deactivate([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[16.252s]       |                                                                                                 [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[16.253s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn ObstaclePlanner::[01;32m[Kon_cleanup[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[16.253s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:96:126:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[16.253s]    96 |         rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_cleanup([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[16.253s]       |                                                                                              [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[16.253s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:[m[K In member function ‘[01m[Kvirtual rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn ObstaclePlanner::[01;32m[Kon_shutdown[m[K(const rclcpp_lifecycle::State&)[m[K’:
+[16.253s] [01m[K/home/mario/master_ws/src/estun_control/src/obstacle_planner.cpp:103:128:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kprevious_state[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[16.253s]   103 |          rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn on_shutdown([01;35m[Kconst rclcpp_lifecycle::State & previous_state[m[K){
+[16.254s]       |                                                                                                [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~[m[K
+[17.136s] [01m[K/home/mario/master_ws/src/estun_control/src/master_node.cpp:[m[K In member function ‘[01m[Kvoid MasterNode::[01;32m[KcomCli[m[K()[m[K’:
+[17.136s] [01m[K/home/mario/master_ws/src/estun_control/src/master_node.cpp:591:14:[m[K [01;35m[Kwarning: [m[Kignoring return value of ‘[01m[Kint[01;32m[K system[m[K(const char*)[m[K’ declared with attribute ‘[01m[Kwarn_unused_result[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-result-Wunused-result]8;;[m[K]
+[17.136s]   591 |   [01;35m[Kstd::system("clear")[m[K;
+[17.136s]       |   [01;35m[K~~~~~~~~~~~^~~~~~~~~[m[K
+[19.951s] [ 62%] [32m[1mLinking CXX executable master_node[0m
+[20.071s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:225:14:[m[K [01;35m[Kwarning: [m[Kiteration 1024 invokes undefined behavior [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Waggressive-loop-optimizations-Waggressive-loop-optimizations]8;;[m[K]
+[20.071s]   225 |     [01;35m[Kbuffer[i]={0}[m[K;
+[20.071s]       |     [01;35m[K~~~~~~~~~^~~~[m[K
+[20.072s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:224:21:[m[K [01;36m[Knote: [m[Kwithin this loop
+[20.072s]   224 |   for (int i = 0; [01;36m[Ki <= sizeof(buffer)[m[K; i++){
+[20.072s]       |                   [01;36m[K~~^~~~~~~~~~~~~~~~~[m[K
+[20.072s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:237:18:[m[K [01;35m[Kwarning: [m[Kiteration 1024 invokes undefined behavior [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Waggressive-loop-optimizations-Waggressive-loop-optimizations]8;;[m[K]
+[20.072s]   237 |         [01;35m[Kbuffer[i]={0}[m[K;
+[20.072s]       |         [01;35m[K~~~~~~~~~^~~~[m[K
+[20.072s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:236:25:[m[K [01;36m[Knote: [m[Kwithin this loop
+[20.072s]   236 |       for (int i = 0; [01;36m[Ki <= sizeof(buffer)[m[K; i++){
+[20.072s]       |                       [01;36m[K~~^~~~~~~~~~~~~~~~~[m[K
+[20.072s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:219:18:[m[K [01;35m[Kwarning: [m[Kiteration 1024 invokes undefined behavior [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Waggressive-loop-optimizations-Waggressive-loop-optimizations]8;;[m[K]
+[20.073s]   219 |         [01;35m[Kbuffer[i]={0}[m[K;
+[20.073s]       |         [01;35m[K~~~~~~~~~^~~~[m[K
+[20.073s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:218:25:[m[K [01;36m[Knote: [m[Kwithin this loop
+[20.073s]   218 |       for (int i = 0; [01;36m[Ki <= sizeof(buffer)[m[K; i++){
+[20.073s]       |                       [01;36m[K~~^~~~~~~~~~~~~~~~~[m[K
+[20.073s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:213:18:[m[K [01;35m[Kwarning: [m[Kiteration 1024 invokes undefined behavior [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Waggressive-loop-optimizations-Waggressive-loop-optimizations]8;;[m[K]
+[20.073s]   213 |         [01;35m[Kbuffer[i]={0}[m[K;
+[20.073s]       |         [01;35m[K~~~~~~~~~^~~~[m[K
+[20.073s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:212:25:[m[K [01;36m[Knote: [m[Kwithin this loop
+[20.073s]   212 |       for (int i = 0; [01;36m[Ki <= sizeof(buffer)[m[K; i++){
+[20.074s]       |                       [01;36m[K~~^~~~~~~~~~~~~~~~~[m[K
+[20.074s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:205:18:[m[K [01;35m[Kwarning: [m[Kiteration 1024 invokes undefined behavior [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Waggressive-loop-optimizations-Waggressive-loop-optimizations]8;;[m[K]
+[20.074s]   205 |         [01;35m[Kbuffer[i]={0}[m[K;
+[20.074s]       |         [01;35m[K~~~~~~~~~^~~~[m[K
+[20.074s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:204:25:[m[K [01;36m[Knote: [m[Kwithin this loop
+[20.074s]   204 |       for (int i = 0; [01;36m[Ki <= sizeof(buffer)[m[K; i++){
+[20.074s]       |                       [01;36m[K~~^~~~~~~~~~~~~~~~~[m[K
+[20.454s] [ 62%] Built target master_node
+[20.921s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:205:18:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvoid*[01;32m[K __builtin_memset[m[K(void*, int, long unsigned int)[m[K’ forming offset 1024 is out of the bounds [0, 1024] of object ‘[01m[Kbuffer[m[K’ with type ‘[01m[Kchar [1024][m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Warray-bounds=-Warray-bounds=]8;;[m[K]
+[20.921s]   205 |         [01;35m[Kbuffer[i]={0}[m[K;
+[20.921s]       |         [01;35m[K~~~~~~~~~^~~~[m[K
+[20.921s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:121:8:[m[K [01;36m[Knote: [m[K‘[01m[Kbuffer[m[K’ declared here
+[20.921s]   121 |   char [01;36m[Kbuffer[m[K[1024] = {0};
+[20.921s]       |        [01;36m[K^~~~~~[m[K
+[20.921s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:213:18:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvoid*[01;32m[K __builtin_memset[m[K(void*, int, long unsigned int)[m[K’ forming offset 1024 is out of the bounds [0, 1024] of object ‘[01m[Kbuffer[m[K’ with type ‘[01m[Kchar [1024][m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Warray-bounds=-Warray-bounds=]8;;[m[K]
+[20.921s]   213 |         [01;35m[Kbuffer[i]={0}[m[K;
+[20.921s]       |         [01;35m[K~~~~~~~~~^~~~[m[K
+[20.921s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:121:8:[m[K [01;36m[Knote: [m[K‘[01m[Kbuffer[m[K’ declared here
+[20.921s]   121 |   char [01;36m[Kbuffer[m[K[1024] = {0};
+[20.922s]       |        [01;36m[K^~~~~~[m[K
+[20.922s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:219:18:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvoid*[01;32m[K __builtin_memset[m[K(void*, int, long unsigned int)[m[K’ forming offset 1024 is out of the bounds [0, 1024] of object ‘[01m[Kbuffer[m[K’ with type ‘[01m[Kchar [1024][m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Warray-bounds=-Warray-bounds=]8;;[m[K]
+[20.922s]   219 |         [01;35m[Kbuffer[i]={0}[m[K;
+[20.922s]       |         [01;35m[K~~~~~~~~~^~~~[m[K
+[20.922s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:121:8:[m[K [01;36m[Knote: [m[K‘[01m[Kbuffer[m[K’ declared here
+[20.922s]   121 |   char [01;36m[Kbuffer[m[K[1024] = {0};
+[20.922s]       |        [01;36m[K^~~~~~[m[K
+[20.922s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:225:14:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvoid*[01;32m[K __builtin_memset[m[K(void*, int, long unsigned int)[m[K’ forming offset 1024 is out of the bounds [0, 1024] of object ‘[01m[Kbuffer[m[K’ with type ‘[01m[Kchar [1024][m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Warray-bounds=-Warray-bounds=]8;;[m[K]
+[20.922s]   225 |     [01;35m[Kbuffer[i]={0}[m[K;
+[20.922s]       |     [01;35m[K~~~~~~~~~^~~~[m[K
+[20.922s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:121:8:[m[K [01;36m[Knote: [m[K‘[01m[Kbuffer[m[K’ declared here
+[20.922s]   121 |   char [01;36m[Kbuffer[m[K[1024] = {0};
+[20.922s]       |        [01;36m[K^~~~~~[m[K
+[20.922s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:237:18:[m[K [01;35m[Kwarning: [m[K‘[01m[Kvoid*[01;32m[K __builtin_memset[m[K(void*, int, long unsigned int)[m[K’ forming offset 1024 is out of the bounds [0, 1024] of object ‘[01m[Kbuffer[m[K’ with type ‘[01m[Kchar [1024][m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Warray-bounds=-Warray-bounds=]8;;[m[K]
+[20.922s]   237 |         [01;35m[Kbuffer[i]={0}[m[K;
+[20.922s]       |         [01;35m[K~~~~~~~~~^~~~[m[K
+[20.922s] [01m[K/home/mario/master_ws/src/estun_control/src/estun_tcp_driver.cpp:121:8:[m[K [01;36m[Knote: [m[K‘[01m[Kbuffer[m[K’ declared here
+[20.922s]   121 |   char [01;36m[Kbuffer[m[K[1024] = {0};
+[20.922s]       |        [01;36m[K^~~~~~[m[K
+[21.369s] [ 75%] [32m[1mLinking CXX executable estun_tcp_driver[0m
+[21.738s] [ 75%] Built target estun_tcp_driver
+[26.369s] [ 87%] [32m[1mLinking CXX executable obstacle_planner[0m
+[26.740s] [ 87%] Built target obstacle_planner
+[31.741s] [100%] [32m[1mLinking CXX executable mtc_estun[0m
+[32.145s] [100%] Built target mtc_estun
+[32.164s] Invoked command in '/home/mario/master_ws/build/estun_control' returned '0': AMENT_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_moveit:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/ensenso_description:/home/mario/master_ws/install/ensenso_camera_msgs:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/mario/master_ws/build/estun_control -- -j12 -l12
+[32.166s] Invoking command in '/home/mario/master_ws/build/estun_control': AMENT_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_moveit:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/ensenso_description:/home/mario/master_ws/install/ensenso_camera_msgs:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/mario/master_ws/build/estun_control
+[32.174s] -- Install configuration: "Release"
+[32.175s] -- Installing: /home/mario/master_ws/install/estun_control/lib/estun_control/mtc_estun
+[32.176s] -- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/estun_control/lib/estun_control/mtc_estun" to ""
+[32.176s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/launch
+[32.176s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/launch/estun_obstacle_planner.launch.py
+[32.176s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/launch/test.launch.py
+[32.177s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/launch/estun_cartesian.launch.py
+[32.177s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes
+[32.177s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/arm_01_1.stl
+[32.179s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/Ensenso.stl
+[32.180s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/CB_Vermessungsstation.stl
+[32.180s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/test_part.stl
+[32.180s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/Vermessungsstation.stl
+[32.181s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/Palettenwagen.stl
+[32.183s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/Industriezaun.stl
+[32.183s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/Container.stl
+[32.183s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/Probekoerper.stl
+[32.184s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/Druckpruefmaschine.stl
+[32.185s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/meshes/Tisch.stl
+[32.185s] -- Installing: /home/mario/master_ws/install/estun_control/lib/estun_control/master_node
+[32.185s] -- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/estun_control/lib/estun_control/master_node" to ""
+[32.186s] -- Installing: /home/mario/master_ws/install/estun_control/lib/estun_control/obstacle_planner
+[32.187s] -- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/estun_control/lib/estun_control/obstacle_planner" to ""
+[32.187s] -- Installing: /home/mario/master_ws/install/estun_control/lib/estun_control/estun_tcp_driver
+[32.187s] -- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/estun_control/lib/estun_control/estun_tcp_driver" to ""
+[32.187s] -- Installing: /home/mario/master_ws/install/estun_control/share/ament_index/resource_index/package_run_dependencies/estun_control
+[32.188s] -- Installing: /home/mario/master_ws/install/estun_control/share/ament_index/resource_index/parent_prefix_path/estun_control
+[32.188s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/environment/ament_prefix_path.sh
+[32.188s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/environment/ament_prefix_path.dsv
+[32.188s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/environment/path.sh
+[32.189s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/environment/path.dsv
+[32.189s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/local_setup.bash
+[32.189s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/local_setup.sh
+[32.189s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/local_setup.zsh
+[32.189s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/local_setup.dsv
+[32.190s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/package.dsv
+[32.190s] -- Installing: /home/mario/master_ws/install/estun_control/share/ament_index/resource_index/packages/estun_control
+[32.190s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/cmake/estun_controlConfig.cmake
+[32.190s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/cmake/estun_controlConfig-version.cmake
+[32.190s] -- Installing: /home/mario/master_ws/install/estun_control/share/estun_control/package.xml
+[32.192s] Invoked command in '/home/mario/master_ws/build/estun_control' returned '0': AMENT_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/mario/master_ws/install/moveit_task_constructor_core:/home/mario/master_ws/install/rviz_marker_tools:/home/mario/master_ws/install/robot_interfaces:/home/mario/master_ws/install/moveit_task_constructor_msgs:/home/mario/master_ws/install/estun_controllers:/home/mario/master_ws/install/estun_msgs:/home/mario/master_ws/install/estun_moveit:/home/mario/master_ws/install/estun_libs:/home/mario/master_ws/install/estun_description:/home/mario/master_ws/install/ensenso_description:/home/mario/master_ws/install/ensenso_camera_msgs:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/mario/master_ws/install/moveit_task_constructor_core/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/mario/master_ws/build/estun_control

@@ -5,8 +5,8 @@
 #include <string.h>
 
 #include "ensenso_camera_msgs/msg/detail/mono_calibration_pattern__struct.h"
-#include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/msg/detail/mono_calibration_pattern__type_support.h"
+#include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/msg/detail/mono_calibration_pattern__functions.h"
 
 #ifdef __cplusplus

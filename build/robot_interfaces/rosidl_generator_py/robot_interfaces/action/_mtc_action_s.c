@@ -321,6 +321,15 @@ bool robot_interfaces__action__mtc_action__feedback__convert_from_py(PyObject * 
     ros_message->object_count_feedback = (int8_t)PyLong_AsLong(field);
     Py_DECREF(field);
   }
+  {  // finished_planning_translate_1
+    PyObject * field = PyObject_GetAttrString(_pymsg, "finished_planning_translate_1");
+    if (!field) {
+      return false;
+    }
+    assert(PyBool_Check(field));
+    ros_message->finished_planning_translate_1 = (Py_True == field);
+    Py_DECREF(field);
+  }
 
   return true;
 }
@@ -348,6 +357,17 @@ PyObject * robot_interfaces__action__mtc_action__feedback__convert_to_py(void * 
     field = PyLong_FromLong(ros_message->object_count_feedback);
     {
       int rc = PyObject_SetAttrString(_pymessage, "object_count_feedback", field);
+      Py_DECREF(field);
+      if (rc) {
+        return NULL;
+      }
+    }
+  }
+  {  // finished_planning_translate_1
+    PyObject * field = NULL;
+    field = PyBool_FromLong(ros_message->finished_planning_translate_1 ? 1 : 0);
+    {
+      int rc = PyObject_SetAttrString(_pymessage, "finished_planning_translate_1", field);
       Py_DECREF(field);
       if (rc) {
         return NULL;

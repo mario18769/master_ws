@@ -6,8 +6,8 @@
 
 #include "robot_interfaces/msg/detail/waypoints_angle__functions.h"
 #include "robot_interfaces/msg/detail/waypoints_angle__struct.h"
-#include "rosidl_typesupport_interface/macros.h"
 #include "robot_interfaces/msg/detail/waypoints_angle__type_support.h"
+#include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus
 extern "C"

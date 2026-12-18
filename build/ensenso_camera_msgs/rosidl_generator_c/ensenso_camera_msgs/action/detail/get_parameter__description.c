@@ -203,13 +203,13 @@ ensenso_camera_msgs__action__GetParameter_FeedbackMessage__get_type_hash(
 #include <string.h>
 
 // Include directives for referenced types
-#include "ensenso_camera_msgs/msg/detail/region_of_interest__functions.h"
+#include "builtin_interfaces/msg/detail/time__functions.h"
 #include "ensenso_camera_msgs/msg/detail/nx_lib_exception__functions.h"
 #include "geometry_msgs/msg/detail/point32__functions.h"
-#include "ensenso_camera_msgs/msg/detail/parameter__functions.h"
-#include "service_msgs/msg/detail/service_event_info__functions.h"
 #include "unique_identifier_msgs/msg/detail/uuid__functions.h"
-#include "builtin_interfaces/msg/detail/time__functions.h"
+#include "ensenso_camera_msgs/msg/detail/region_of_interest__functions.h"
+#include "service_msgs/msg/detail/service_event_info__functions.h"
+#include "ensenso_camera_msgs/msg/detail/parameter__functions.h"
 
 // Hashes for external referenced types
 #ifndef NDEBUG

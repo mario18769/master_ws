@@ -299,6 +299,7 @@ struct MtcAction_Feedback_
       rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
     {
       this->object_count_feedback = 0;
+      this->finished_planning_translate_1 = false;
     }
   }
 
@@ -309,6 +310,7 @@ struct MtcAction_Feedback_
       rosidl_runtime_cpp::MessageInitialization::ZERO == _init)
     {
       this->object_count_feedback = 0;
+      this->finished_planning_translate_1 = false;
     }
   }
 
@@ -316,12 +318,21 @@ struct MtcAction_Feedback_
   using _object_count_feedback_type =
     int8_t;
   _object_count_feedback_type object_count_feedback;
+  using _finished_planning_translate_1_type =
+    bool;
+  _finished_planning_translate_1_type finished_planning_translate_1;
 
   // setters for named parameter idiom
   Type & set__object_count_feedback(
     const int8_t & _arg)
   {
     this->object_count_feedback = _arg;
+    return *this;
+  }
+  Type & set__finished_planning_translate_1(
+    const bool & _arg)
+  {
+    this->finished_planning_translate_1 = _arg;
     return *this;
   }
 
@@ -368,6 +379,9 @@ struct MtcAction_Feedback_
   bool operator==(const MtcAction_Feedback_ & other) const
   {
     if (this->object_count_feedback != other.object_count_feedback) {
+      return false;
+    }
+    if (this->finished_planning_translate_1 != other.finished_planning_translate_1) {
       return false;
     }
     return true;

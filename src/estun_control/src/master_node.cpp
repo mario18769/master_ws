@@ -11,6 +11,7 @@
 #include <iostream>
 #include "std_srvs/srv/empty.hpp"
 #include <cstdlib>
+#include <chrono>
 
 class MasterNode {
 
@@ -22,7 +23,7 @@ class MasterNode {
     MasterNode(const rclcpp::NodeOptions& options);
     rclcpp::node_interfaces::NodeBaseInterface::SharedPtr getNodeBaseInterface();
 
-    void startPickandPlace();
+    bool startPickandPlace();
     void LcPCLRequest(int mtc_state);
     void LcOpRequest(int op_state);
     void LcDriverRequest(int driver_state);
@@ -52,14 +53,16 @@ class MasterNode {
     bool pcl_goal;
     bool op_goal;
     bool mtc_goal;
-    bool mtc_goal_state = false;
+    bool mtc_goal_state = true;
     bool startup = false;
 
     bool pcl_service;
     bool op_service;
     bool driver_service;
-    int mtc_goal_value = 0;
-    int pcl_goal_value = 0;
+    int mtc_goal_value = 100;
+    int pcl_goal_value = 100;
+    bool mtc_finished_planning_translate_1 = false;
+    bool pickandplace = false;
 
 };
 
@@ -77,28 +80,30 @@ MasterNode::MasterNode(const rclcpp::NodeOptions& options): node_{ std::make_sha
 
 }
 
-void MasterNode::startPickandPlace(){
+bool MasterNode::startPickandPlace(){
 
   //Aktiviere OP und PCL
   LcPCLRequest(3);
   LcOpRequest(3);
-  LcDriverRequest(3);
-
-  while((pcl_service == false || op_service == false || driver_service == false) && rclcpp::ok()){
-    sleep(0.5);
-    std::cout << "Warte auf positive Antwort der LC-Server"<< std::endl;
+  
+  while((pcl_service == false || op_service == false) && rclcpp::ok()){
+    //sleep(0.1);
+    // std::cout << "Warte auf positive Antwort der LC-Server"<< std::endl;
   }
   std::cout << "Succes Transitioning LC-Nodes into Aktive-State"<< std::endl;
+  // sleep(0.5);
 
-  sleep(0.5);
-
+  auto start_pcl = std::chrono::steady_clock::now();
   sendPclGoal();
 
   while(pcl_goal == false && rclcpp::ok()){
-    sleep(0.5);
-    std::cout << "PCL: "<< pcl_goal << std::endl;
-    std::cout << "Warte auf positive Antwort des PCL-Action-Servers"<< std::endl;
+    //sleep(0.1);
+    // std::cout << "PCL: "<< pcl_goal << std::endl;
+    // std::cout << "Warte auf positive Antwort des PCL-Action-Servers"<< std::endl;
   }
+  auto end_pcl = std::chrono::steady_clock::now();
+  std::chrono::duration<double> elapsed_pcl = end_pcl - start_pcl;
+  std::cout << "Elapsed PCL: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_pcl).count() << std::endl;
   std::cout << "Succesfully run PCL"<< std::endl;
 
   if(pcl_goal_value != 0){
@@ -106,39 +111,55 @@ void MasterNode::startPickandPlace(){
     sendOpGoal();
 
     while(op_goal == false && rclcpp::ok()){
-      sleep(0.5);
-      std::cout << "OP: "<< op_goal << std::endl;
-      std::cout << "Warte auf positive Antwort des OP-Action-Servers"<< std::endl;
+      //sleep(0.1);
+      // std::cout << "OP: "<< op_goal << std::endl;
+      // std::cout << "Warte auf positive Antwort des OP-Action-Servers"<< std::endl;
     }
     std::cout << "Succesfully run OP"<< std::endl;
   }
 
-  //Deaktiviere OP und PCL und starte MTC
+  //Deaktiviere OP und PCL
   LcPCLRequest(4);
   LcOpRequest(4);
   
-
-  //Führe neuen MTC-Cycle aus
-  sendMtcGoal();
-  while(mtc_goal == false && rclcpp::ok()){sleep(3);std::cout << "Warte auf Antwort des MTC-Action-Servers"<< std::endl;}
-  std::cout << "Succesfully run MTC"<< std::endl;
-
-  return;
+  return true;
 }
 
 void MasterNode::controlMaster(){
 
-  if(startup == false){startup = startUp(); }
+  if(startup == false){startup = startUp();}
 
-  else{
+  do{ //Äußere Schleife wird solange ausgeführt bis keine Objekte mehr vorhanden sind
+    std::cout<< "STARTE PICK and PLACE" << std::endl;
+    if(pickandplace == true){
 
-    do{ startPickandPlace();}
-    while(mtc_goal_value > 0 && mtc_goal_state == true);
-
+      //Führe neuen MTC-Cycle aus
+      sendMtcGoal();
+      auto start_mtc = std::chrono::steady_clock::now();
+      while(mtc_goal == false && rclcpp::ok()){ //Innere Schleife wird solange ausgeführt bis MTC Funktion GetObjects kompletten Hanhabungs-Task eines Objektes abgearbeitet hat
+        if(mtc_finished_planning_translate_1 == true){
+          
+          //PCL und OP werden nach dem Translate Task1 direkt aufgerufen
+          auto start_pandp = std::chrono::steady_clock::now();
+          pickandplace = startPickandPlace();
+          auto end_pandp = std::chrono::steady_clock::now();
+          std::chrono::duration<double> elapsed_pandp = end_pandp - start_pandp;
+          std::cout << "Elapsed PandP: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_pandp).count() << std::endl;
+          mtc_finished_planning_translate_1 = false;
+        }
+        //sleep(0.001);
+        // std::cout << "Warte auf Antwort des MTC-Action-Servers"<< std::endl;
+      }
+      auto end_mtc = std::chrono::steady_clock::now();
+      std::chrono::duration<double> elapsed_mtc = end_mtc - start_mtc;
+      std::cout << "Elapsed MTC: " << std::chrono::duration_cast<std::chrono::milliseconds>(elapsed_mtc).count() << std::endl;
+    }
+    else{pickandplace = startPickandPlace();}
   }
-  //Home Position wird angefahren wenn mtc_goal_value (Objektanzahl) gleich 0 ist
-  startPickandPlace();
-
+  while(pcl_goal_value > 0 && mtc_goal_state == true);
+  std::cout << "mtc_goal_value: " << mtc_goal_value << " mtc_goal_state: " << mtc_goal_state << std::endl;
+  //Home Position wird angefahren wenn mtc_goal_value (Objektanzahl) gleich 0 ist --> Abfrage ist in MTC Node implementiert
+  sendMtcGoal();
   return;
 }
 
@@ -148,20 +169,22 @@ bool MasterNode::startUp(){
   LcPCLRequest(1);
   LcOpRequest(1);
   LcDriverRequest(1);
-  while( pcl_service == false && op_service == false){sleep(1);}
-  std::cout << "Succes Transitioning PCL/OP-Node into Configure-State"<< std::endl;
-  
-  sleep(0.5);
+  while(pcl_service == false && op_service == false){sleep(1);}
+  std::cout << "Succes Transitioning LC-Nodes into Configure-State"<< std::endl;
+
+  LcDriverRequest(3);
+  while( driver_service == false){sleep(1);}
+  std::cout << "Succes Transitioning Driver-Node into Aktive-State"<< std::endl;
 
   return true;
 }
-
 
 
 void MasterNode::sendMtcGoal(){
 
   mtc_goal = false;
   mtc_goal_state = false;
+  mtc_finished_planning_translate_1 = false;
 
   if (!client_mtc->wait_for_action_server(std::chrono::milliseconds(500))) {
     RCLCPP_ERROR(node_->get_logger(), "Action server not available after waiting");
@@ -184,7 +207,9 @@ void MasterNode::sendMtcGoal(){
   };
 
   send_goal_options.feedback_callback = [this](GoalHandleMtcAction::SharedPtr,const std::shared_ptr<const MtcAction::Feedback> feedback){
-    RCLCPP_INFO(node_->get_logger(), "Feedback: %i", feedback->object_count_feedback);
+    RCLCPP_INFO(node_->get_logger(), "Feedback Objekt-Count: %i", feedback->object_count_feedback);
+    mtc_finished_planning_translate_1 = feedback->finished_planning_translate_1;
+    RCLCPP_INFO(node_->get_logger(), "Feedback FINISHED: %i", feedback->finished_planning_translate_1);
   };
 
   send_goal_options.result_callback = [this](const GoalHandleMtcAction::WrappedResult & result)
@@ -192,6 +217,7 @@ void MasterNode::sendMtcGoal(){
     switch (result.code) {
       case rclcpp_action::ResultCode::SUCCEEDED:
           RCLCPP_ERROR(node_->get_logger(), "Goal successful %i", result.result->object_count_result);
+          mtc_goal_value = result.result->object_count_result;
           mtc_goal = true;
         break;
       case rclcpp_action::ResultCode::ABORTED:
@@ -204,12 +230,9 @@ void MasterNode::sendMtcGoal(){
         RCLCPP_ERROR(node_->get_logger(), "Unknown result code");
         return;
     }
-
     mtc_goal_state = result.result->success;
-    mtc_goal_value = result.result->object_count_result;
-    std::cout << "RESULT Count: " << result.result->object_count_result << std::endl;
+    std::cout << "RESULT Count: " << mtc_goal_value << std::endl;
     // std::cout << "RESULT Bool: " << result.result->success << std::endl;
-
   };
 
   RCLCPP_INFO(node_->get_logger(), "Sending goal");
@@ -251,6 +274,8 @@ void MasterNode::sendPclGoal(){
     switch (result.code) {
       case rclcpp_action::ResultCode::SUCCEEDED:
           RCLCPP_ERROR(node_->get_logger(), "PCL Goal successful %i", result.result->object_count_result);
+          pcl_goal_value = result.result->object_count_result;
+          pcl_goal = result.result->success;
         break;
       case rclcpp_action::ResultCode::ABORTED:
         RCLCPP_ERROR(node_->get_logger(), "PCL Goal was aborted");
@@ -262,11 +287,9 @@ void MasterNode::sendPclGoal(){
         RCLCPP_ERROR(node_->get_logger(), "PCL Unknown result code");
         return;
     }
-    pcl_goal = result.result->success;
-    pcl_goal_value = result.result->object_count_result;
   };
   
-  RCLCPP_INFO(node_->get_logger(), "PCL Sending goal");
+  std::cout << "Sending PCL Goal" << std::endl;
   client_pcl->async_send_goal(goal_msg, send_goal_options);
 
   return;
@@ -553,11 +576,11 @@ void MasterNode::LcDriverRequest(int driver_state){
 
 void MasterNode::comCli(){
 
-  std::string action;
+  std::string action = "empty";
 
   while(action != "stop"){
 
-    std::system("clear");
+    //std::system("clear");
 
     std::cout<<"---------------------------------------------------------" << std::endl;
     std::cout<<"MasterNode kann über folgende Befehle gesteuert werden:"<< std::endl;

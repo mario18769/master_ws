@@ -6,5 +6,5 @@ CXX_DEFINES = -Destun_servo_stream_engine_EXPORTS
 
 CXX_INCLUDES = -isystem /home/mario/master_ws/src/estun_libs/include
 
-CXX_FLAGS = -fPIC -Wall -Wextra -Wpedantic
+CXX_FLAGS = -O3 -DNDEBUG -fPIC -Wall -Wextra -Wpedantic
 

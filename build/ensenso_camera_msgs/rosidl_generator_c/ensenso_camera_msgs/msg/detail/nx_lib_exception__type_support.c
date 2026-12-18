@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "ensenso_camera_msgs/msg/detail/nx_lib_exception__struct.h"
 #include "ensenso_camera_msgs/msg/detail/nx_lib_exception__functions.h"
-#include "rosidl_typesupport_interface/macros.h"
+#include "ensenso_camera_msgs/msg/detail/nx_lib_exception__struct.h"
 #include "ensenso_camera_msgs/msg/detail/nx_lib_exception__type_support.h"
+#include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus
 extern "C"

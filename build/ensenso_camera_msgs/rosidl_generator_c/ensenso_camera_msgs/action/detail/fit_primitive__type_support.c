@@ -4,10 +4,10 @@
 
 #include <string.h>
 
+#include "ensenso_camera_msgs/action/detail/fit_primitive__struct.h"
+#include "ensenso_camera_msgs/action/detail/fit_primitive__functions.h"
 #include "ensenso_camera_msgs/action/detail/fit_primitive__type_support.h"
 #include "rosidl_typesupport_interface/macros.h"
-#include "ensenso_camera_msgs/action/detail/fit_primitive__functions.h"
-#include "ensenso_camera_msgs/action/detail/fit_primitive__struct.h"
 
 #ifdef __cplusplus
 extern "C"

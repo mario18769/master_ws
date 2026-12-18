@@ -527,6 +527,7 @@ robot_interfaces__action__MtcAction_Feedback__init(robot_interfaces__action__Mtc
     return false;
   }
   // object_count_feedback
+  // finished_planning_translate_1
   return true;
 }
 
@@ -537,6 +538,7 @@ robot_interfaces__action__MtcAction_Feedback__fini(robot_interfaces__action__Mtc
     return;
   }
   // object_count_feedback
+  // finished_planning_translate_1
 }
 
 bool
@@ -547,6 +549,10 @@ robot_interfaces__action__MtcAction_Feedback__are_equal(const robot_interfaces__
   }
   // object_count_feedback
   if (lhs->object_count_feedback != rhs->object_count_feedback) {
+    return false;
+  }
+  // finished_planning_translate_1
+  if (lhs->finished_planning_translate_1 != rhs->finished_planning_translate_1) {
     return false;
   }
   return true;
@@ -562,6 +568,8 @@ robot_interfaces__action__MtcAction_Feedback__copy(
   }
   // object_count_feedback
   output->object_count_feedback = input->object_count_feedback;
+  // finished_planning_translate_1
+  output->finished_planning_translate_1 = input->finished_planning_translate_1;
   return true;
 }
 

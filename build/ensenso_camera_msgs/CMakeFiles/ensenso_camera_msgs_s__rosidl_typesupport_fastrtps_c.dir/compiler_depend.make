@@ -280,7 +280,9 @@ CMakeFiles/ensenso_camera_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_gener
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/stat.h \
   /usr/include/x86_64-linux-gnu/bits/statx-generic.h \
@@ -288,8 +290,15 @@ CMakeFiles/ensenso_camera_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_gener
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/struct_stat.h \
@@ -328,10 +337,14 @@ CMakeFiles/ensenso_camera_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_gener
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
   /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
@@ -376,6 +389,8 @@ CMakeFiles/ensenso_camera_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_gener
 
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
 
+/usr/include/x86_64-linux-gnu/bits/unistd-decl.h:
+
 /usr/include/x86_64-linux-gnu/bits/uio_lim.h:
 
 /usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
@@ -397,10 +412,6 @@ CMakeFiles/ensenso_camera_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_gener
 /usr/include/x86_64-linux-gnu/bits/types/error_t.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
 
 /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h:
 
@@ -424,11 +435,23 @@ CMakeFiles/ensenso_camera_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_gener
 
 /usr/include/x86_64-linux-gnu/bits/struct_stat.h:
 
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
+
+/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
 
 /usr/include/x86_64-linux-gnu/bits/timex.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
 
 /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
 
@@ -439,6 +462,10 @@ CMakeFiles/ensenso_camera_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_gener
 /usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
 
 /usr/include/x86_64-linux-gnu/bits/stat.h:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
+
+/usr/include/x86_64-linux-gnu/bits/select-decl.h:
 
 /usr/include/x86_64-linux-gnu/bits/sched.h:
 
@@ -462,6 +489,8 @@ CMakeFiles/ensenso_camera_msgs_s__rosidl_typesupport_fastrtps_c.dir/rosidl_gener
 
 /usr/include/x86_64-linux-gnu/bits/iscanonical.h:
 
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
+
 /usr/include/x86_64-linux-gnu/bits/fp-logb.h:
 
 /usr/include/x86_64-linux-gnu/bits/fp-fast.h:
@@ -477,6 +506,8 @@ rosidl_generator_c/ensenso_camera_msgs/msg/detail/region_of_interest__functions.
 /usr/include/python3.12/pyframe.h:
 
 /usr/include/linux/stat.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
 
 /usr/include/linux/posix_types.h:
 
@@ -523,6 +554,8 @@ rosidl_generator_c/ensenso_camera_msgs/action/detail/execute_command__type_suppo
 /opt/ros/jazzy/include/sensor_msgs/sensor_msgs/msg/detail/region_of_interest__struct.h:
 
 /usr/include/ctype.h:
+
+/usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
 
 rosidl_generator_c/ensenso_camera_msgs/msg/detail/image_point__type_support.h:
 
@@ -768,6 +801,8 @@ rosidl_generator_c/ensenso_camera_msgs/action/detail/telecentric_projection__str
 
 rosidl_generator_c/ensenso_camera_msgs/action/detail/telecentric_projection__type_support.h:
 
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
+
 rosidl_generator_c/ensenso_camera_msgs/action/detail/project_pattern__functions.h:
 
 /usr/include/python3.12/floatobject.h:
@@ -804,6 +839,8 @@ rosidl_generator_c/ensenso_camera_msgs/action/detail/get_parameter__functions.h:
 
 rosidl_generator_c/ensenso_camera_msgs/msg/detail/mono_calibration_pattern__struct.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
+
 rosidl_generator_c/ensenso_camera_msgs/action/detail/access_tree__type_support.h:
 
 /usr/include/python3.12/cpython/modsupport.h:
@@ -819,6 +856,8 @@ rosidl_generator_c/ensenso_camera_msgs/action/detail/project_pattern__struct.h:
 /usr/include/x86_64-linux-gnu/bits/posix_opt.h:
 
 /usr/include/python3.12/cpython/pyfpe.h:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
 
 /usr/include/python3.12/cpython/classobject.h:
 

@@ -5,9 +5,9 @@
 #include <string.h>
 
 #include "ensenso_camera_msgs/action/detail/calibrate_workspace__functions.h"
+#include "ensenso_camera_msgs/action/detail/calibrate_workspace__struct.h"
 #include "rosidl_typesupport_interface/macros.h"
 #include "ensenso_camera_msgs/action/detail/calibrate_workspace__type_support.h"
-#include "ensenso_camera_msgs/action/detail/calibrate_workspace__struct.h"
 
 #ifdef __cplusplus
 extern "C"

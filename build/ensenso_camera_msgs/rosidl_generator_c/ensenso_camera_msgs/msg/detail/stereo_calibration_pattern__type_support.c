@@ -6,8 +6,8 @@
 
 #include "ensenso_camera_msgs/msg/detail/stereo_calibration_pattern__struct.h"
 #include "ensenso_camera_msgs/msg/detail/stereo_calibration_pattern__functions.h"
-#include "ensenso_camera_msgs/msg/detail/stereo_calibration_pattern__type_support.h"
 #include "rosidl_typesupport_interface/macros.h"
+#include "ensenso_camera_msgs/msg/detail/stereo_calibration_pattern__type_support.h"
 
 #ifdef __cplusplus
 extern "C"

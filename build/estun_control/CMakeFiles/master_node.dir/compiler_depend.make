@@ -1324,7 +1324,9 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
   /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
   /usr/include/x86_64-linux-gnu/bits/sched.h \
+  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
   /usr/include/x86_64-linux-gnu/bits/select.h \
+  /usr/include/x86_64-linux-gnu/bits/select2.h \
   /usr/include/x86_64-linux-gnu/bits/semaphore.h \
   /usr/include/x86_64-linux-gnu/bits/setjmp.h \
   /usr/include/x86_64-linux-gnu/bits/sigaction.h \
@@ -1343,8 +1345,15 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
   /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
   /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
   /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
   /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
+  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
+  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
   /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
   /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
   /usr/include/x86_64-linux-gnu/bits/syscall.h \
@@ -1388,10 +1397,14 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
   /usr/include/x86_64-linux-gnu/bits/typesizes.h \
   /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/unistd.h \
   /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
   /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
   /usr/include/x86_64-linux-gnu/bits/wchar.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
+  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
   /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
   /usr/include/x86_64-linux-gnu/bits/wordsize.h \
   /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
@@ -1470,6 +1483,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 
 /usr/include/x86_64-linux-gnu/bits/wordsize.h:
 
+/usr/include/x86_64-linux-gnu/bits/wchar2.h:
+
 /usr/include/x86_64-linux-gnu/bits/wchar.h:
 
 /usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
@@ -1528,9 +1543,15 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 
 /usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
 
+/usr/include/x86_64-linux-gnu/bits/stdlib.h:
+
 /usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:
+
+/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-least.h:
 
@@ -1547,6 +1568,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 /usr/include/x86_64-linux-gnu/bits/sigevent-consts.h:
 
 /usr/include/x86_64-linux-gnu/bits/sigcontext.h:
+
+/usr/include/x86_64-linux-gnu/bits/select2.h:
 
 /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
 
@@ -2208,6 +2231,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 
 /usr/include/eigen3/Eigen/src/Core/CommaInitializer.h:
 
+/usr/include/x86_64-linux-gnu/bits/select-decl.h:
+
 /opt/ros/jazzy/include/rcl_action/rcl_action/action_server.h:
 
 /opt/ros/jazzy/include/tf2_msgs/tf2_msgs/srv/detail/frame_graph__struct.hpp:
@@ -2463,6 +2488,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/bounding_volume__traits.hpp:
 
 /opt/ros/jazzy/include/geometry_msgs/geometry_msgs/msg/detail/quaternion__struct.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/move_it_error_codes__traits.hpp:
 
@@ -2832,6 +2859,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 
 /opt/ros/jazzy/include/action_msgs/action_msgs/srv/detail/cancel_goal__traits.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/unistd.h:
+
 /usr/include/c++/13/bits/this_thread_sleep.h:
 
 /opt/ros/jazzy/include/rcl_interfaces/rcl_interfaces/msg/parameter.hpp:
@@ -3100,6 +3129,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 
 /usr/include/c++/13/stdexcept:
 
+/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
+
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/object_color__type_support.hpp:
 
 /opt/ros/jazzy/include/libstatistics_collector/libstatistics_collector/collector/metric_details_interface.hpp:
@@ -3133,6 +3164,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 /usr/include/c++/13/bits/stl_iterator_base_funcs.h:
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/allocator/allocator_deleter.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/stdio.h:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/grasp__traits.hpp:
 
@@ -3296,6 +3329,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 
 /opt/ros/jazzy/include/rclcpp/rclcpp/message_memory_strategy.hpp:
 
+/usr/include/x86_64-linux-gnu/bits/unistd-decl.h:
+
 /opt/ros/jazzy/include/lifecycle_msgs/lifecycle_msgs/msg/detail/transition__struct.hpp:
 
 /opt/ros/jazzy/include/moveit_msgs/moveit_msgs/msg/detail/workspace_parameters__traits.hpp:
@@ -3433,6 +3468,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 /opt/ros/jazzy/include/rmw/rmw/dynamic_message_type_support.h:
 
 /usr/include/c++/13/bits/basic_ios.tcc:
+
+/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
 
 /opt/ros/jazzy/include/tf2_ros/tf2_ros/buffer.hpp:
 
@@ -3731,6 +3768,8 @@ CMakeFiles/master_node.dir/src/master_node.cpp.o: /home/mario/master_ws/src/estu
 /opt/ros/jazzy/include/visualization_msgs/visualization_msgs/msg/detail/marker_array__builder.hpp:
 
 /opt/ros/jazzy/include/visualization_msgs/visualization_msgs/msg/detail/marker__struct.hpp:
+
+/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
 
 /usr/include/c++/13/cassert:
 

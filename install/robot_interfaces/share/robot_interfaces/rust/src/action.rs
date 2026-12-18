@@ -126,6 +126,11 @@ pub struct MtcAction_Feedback {
     #[allow(missing_docs)]
     pub object_count_feedback: i8,
 
+
+    // This member is not documented.
+    #[allow(missing_docs)]
+    pub finished_planning_translate_1: bool,
+
 }
 
 
@@ -143,9 +148,11 @@ impl rosidl_runtime_rs::Message for MtcAction_Feedback {
     match msg_cow {
       std::borrow::Cow::Owned(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
         object_count_feedback: msg.object_count_feedback,
+        finished_planning_translate_1: msg.finished_planning_translate_1,
       }),
       std::borrow::Cow::Borrowed(msg) => std::borrow::Cow::Owned(Self::RmwMsg {
       object_count_feedback: msg.object_count_feedback,
+      finished_planning_translate_1: msg.finished_planning_translate_1,
       })
     }
   }
@@ -153,6 +160,7 @@ impl rosidl_runtime_rs::Message for MtcAction_Feedback {
   fn from_rmw_message(msg: Self::RmwMsg) -> Self {
     Self {
       object_count_feedback: msg.object_count_feedback,
+      finished_planning_translate_1: msg.finished_planning_translate_1,
     }
   }
 }

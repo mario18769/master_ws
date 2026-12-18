@@ -1,0 +1,93 @@
+[0.028s] Invoking command in '/home/mario/master_ws/build/estun_libs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/mario/master_ws/src/estun_libs -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/mario/master_ws/install/estun_libs
+[0.229s] -- The C compiler identification is GNU 13.3.0
+[0.440s] -- The CXX compiler identification is GNU 13.3.0
+[0.517s] -- Detecting C compiler ABI info
+[0.809s] -- Detecting C compiler ABI info - done
+[0.842s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.842s] -- Detecting C compile features
+[0.842s] -- Detecting C compile features - done
+[0.871s] -- Detecting CXX compiler ABI info
+[1.207s] -- Detecting CXX compiler ABI info - done
+[1.230s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.235s] -- Detecting CXX compile features
+[1.235s] -- Detecting CXX compile features - done
+[1.249s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[1.767s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[2.301s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[2.309s] -- Found ament_lint_common: 0.17.5 (/opt/ros/jazzy/share/ament_lint_common/cmake)
+[2.438s] -- Found ament_cmake_gtest: 2.5.6 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+[2.786s] -- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[2.792s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[3.216s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[3.216s] -- Found Threads: TRUE  
+[3.244s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[3.251s] -- Configured cppcheck include dirs: $<BUILD_INTERFACE:/home/mario/master_ws/src/estun_libs/include>
+[3.251s] -- Configured cppcheck exclude dirs and/or files: 
+[3.256s] -- Added test 'lint_cmake' to check CMake code style
+[3.265s] -- Configuring done (3.2s)
+[3.321s] -- Generating done (0.0s)
+[3.336s] -- Build files have been written to: /home/mario/master_ws/build/estun_libs
+[3.360s] Invoked command in '/home/mario/master_ws/build/estun_libs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/mario/master_ws/src/estun_libs -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/home/mario/master_ws/install/estun_libs
+[3.360s] Invoking command in '/home/mario/master_ws/build/estun_libs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mario/master_ws/build/estun_libs -- -j12 -l12
+[3.558s] [ 10%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
+[3.591s] [ 20%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
+[3.602s] [ 30%] [32mBuilding CXX object CMakeFiles/estun_servo_stream_engine.dir/src/estun_servo_stream_engine.cpp.o[0m
+[6.099s] [ 40%] [32m[1mLinking CXX shared library libestun_servo_stream_engine.so[0m
+[6.417s] [ 40%] Built target estun_servo_stream_engine
+[6.622s] [ 50%] [32m[1mLinking CXX static library libgtest_main.a[0m
+[6.856s] [ 50%] Built target gtest_main
+[17.738s] [ 60%] [32m[1mLinking CXX static library libgtest.a[0m
+[17.841s] [ 60%] Built target gtest
+[17.876s] [ 70%] [32mBuilding CXX object CMakeFiles/test_estun_servo_stream_engine.dir/test/test_estun_servo_stream_engine.cpp.o[0m
+[17.885s] [ 80%] [32mBuilding CXX object CMakeFiles/test_estun_servo_stream_engine_contracts.dir/test/test_estun_servo_stream_engine_contracts.cpp.o[0m
+[20.433s] [ 90%] [32m[1mLinking CXX executable test_estun_servo_stream_engine_contracts[0m
+[20.529s] [ 90%] Built target test_estun_servo_stream_engine_contracts
+[20.540s] [100%] [32m[1mLinking CXX executable test_estun_servo_stream_engine[0m
+[20.634s] [100%] Built target test_estun_servo_stream_engine
+[20.648s] Invoked command in '/home/mario/master_ws/build/estun_libs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/mario/master_ws/build/estun_libs -- -j12 -l12
+[20.649s] Invoking command in '/home/mario/master_ws/build/estun_libs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/mario/master_ws/build/estun_libs
+[20.658s] -- Install configuration: "Release"
+[20.658s] -- Installing: /home/mario/master_ws/install/estun_libs/lib/libestun_servo_stream_engine.so
+[20.659s] -- Set non-toolchain portion of runtime path of "/home/mario/master_ws/install/estun_libs/lib/libestun_servo_stream_engine.so" to ""
+[20.659s] -- Installing: /home/mario/master_ws/install/estun_libs/include
+[20.659s] -- Installing: /home/mario/master_ws/install/estun_libs/include/EstunRobotERI.h
+[20.659s] -- Installing: /home/mario/master_ws/install/estun_libs/include/ERIParamManager.h
+[20.659s] -- Installing: /home/mario/master_ws/install/estun_libs/include/estun_libs
+[20.660s] -- Installing: /home/mario/master_ws/install/estun_libs/include/estun_libs/estun_servo_stream_engine.hpp
+[20.660s] -- Installing: /home/mario/master_ws/install/estun_libs/include/estun_motion
+[20.660s] -- Installing: /home/mario/master_ws/install/estun_libs/include/estun_motion/EstunMotion.hpp
+[20.660s] -- Installing: /home/mario/master_ws/install/estun_libs/lib/libEstunRobotERI.so
+[20.660s] -- Installing: /home/mario/master_ws/install/estun_libs/lib/liblog4cpp.so
+[20.661s] -- Installing: /home/mario/master_ws/install/estun_libs/lib/libEstunMotion.so
+[20.661s] -- Installing: /home/mario/master_ws/install/estun_libs/lib/estun_libs/log4cpp.conf
+[20.662s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/config/log4cpp.conf
+[20.662s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/README.md
+[20.662s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/LICENSE
+[20.663s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/REDISTRIBUTION.md
+[20.663s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/THIRD_PARTY_NOTICES.md
+[20.663s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/LICENSES
+[20.663s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/LICENSES/Apache-2.0.txt
+[20.663s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/LICENSES/LGPL-2.1.txt
+[20.664s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/LICENSES/ESTUN-SDK-REDISTRIBUTION.txt
+[20.664s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/environment/library_path.sh
+[20.664s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/environment/library_path.dsv
+[20.664s] -- Installing: /home/mario/master_ws/install/estun_libs/share/ament_index/resource_index/package_run_dependencies/estun_libs
+[20.665s] -- Installing: /home/mario/master_ws/install/estun_libs/share/ament_index/resource_index/parent_prefix_path/estun_libs
+[20.665s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/environment/ament_prefix_path.sh
+[20.665s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/environment/ament_prefix_path.dsv
+[20.665s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/environment/path.sh
+[20.665s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/environment/path.dsv
+[20.665s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/local_setup.bash
+[20.665s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/local_setup.sh
+[20.666s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/local_setup.zsh
+[20.666s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/local_setup.dsv
+[20.666s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/package.dsv
+[20.666s] -- Installing: /home/mario/master_ws/install/estun_libs/share/ament_index/resource_index/packages/estun_libs
+[20.666s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/cmake/export_estun_libsExport.cmake
+[20.666s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/cmake/export_estun_libsExport-release.cmake
+[20.666s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/cmake/ament_cmake_export_include_directories-extras.cmake
+[20.667s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/cmake/ament_cmake_export_targets-extras.cmake
+[20.667s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/cmake/estun_libsConfig.cmake
+[20.667s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/cmake/estun_libsConfig-version.cmake
+[20.667s] -- Installing: /home/mario/master_ws/install/estun_libs/share/estun_libs/package.xml
+[20.670s] Invoked command in '/home/mario/master_ws/build/estun_libs' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/mario/master_ws/install/estun_er_hi_description:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/mario/master_ws/build/estun_libs

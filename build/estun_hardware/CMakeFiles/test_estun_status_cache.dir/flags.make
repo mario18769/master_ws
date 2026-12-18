@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/mario/master_ws/src/estun_hardware/include -isystem /opt/ros/jazzy/src/gtest_vendor/include -isystem /home/mario/master_ws/install/estun_libs/include
 
-CXX_FLAGS = -Wall -Wextra -Wpedantic
+CXX_FLAGS = -O3 -DNDEBUG -Wall -Wextra -Wpedantic
 

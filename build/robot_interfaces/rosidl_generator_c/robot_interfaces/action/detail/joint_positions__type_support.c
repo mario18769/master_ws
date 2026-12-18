@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "robot_interfaces/action/detail/joint_positions__functions.h"
-#include "robot_interfaces/action/detail/joint_positions__struct.h"
 #include "robot_interfaces/action/detail/joint_positions__type_support.h"
+#include "robot_interfaces/action/detail/joint_positions__functions.h"
 #include "rosidl_typesupport_interface/macros.h"
+#include "robot_interfaces/action/detail/joint_positions__struct.h"
 
 #ifdef __cplusplus
 extern "C"

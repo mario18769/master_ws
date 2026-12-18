@@ -12,7 +12,7 @@ if(NOT DEFINED CMAKE_INSTALL_CONFIG_NAME)
     string(REGEX REPLACE "^[^A-Za-z0-9_]+" ""
            CMAKE_INSTALL_CONFIG_NAME "${BUILD_TYPE}")
   else()
-    set(CMAKE_INSTALL_CONFIG_NAME "")
+    set(CMAKE_INSTALL_CONFIG_NAME "Release")
   endif()
   message(STATUS "Install configuration: \"${CMAKE_INSTALL_CONFIG_NAME}\"")
 endif()
@@ -337,7 +337,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/moveit_task_constructor_msgs_s__rosidl_typesupport_fastrtps_c.dir/install-cxx-module-bmi-noconfig.cmake" OPTIONAL)
+  include("/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/moveit_task_constructor_msgs_s__rosidl_typesupport_fastrtps_c.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
@@ -361,7 +361,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/moveit_task_constructor_msgs_s__rosidl_typesupport_introspection_c.dir/install-cxx-module-bmi-noconfig.cmake" OPTIONAL)
+  include("/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/moveit_task_constructor_msgs_s__rosidl_typesupport_introspection_c.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
@@ -385,7 +385,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/moveit_task_constructor_msgs_s__rosidl_typesupport_c.dir/install-cxx-module-bmi-noconfig.cmake" OPTIONAL)
+  include("/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/moveit_task_constructor_msgs_s__rosidl_typesupport_c.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
@@ -582,8 +582,8 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     unset(_cmake_export_file_changed)
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_generator_cExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^()$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_generator_cExport-noconfig.cmake")
+  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_generator_cExport-release.cmake")
   endif()
 endif()
 
@@ -605,8 +605,8 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     unset(_cmake_export_file_changed)
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_typesupport_fastrtps_cExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^()$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_typesupport_fastrtps_cExport-noconfig.cmake")
+  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_typesupport_fastrtps_cExport-release.cmake")
   endif()
 endif()
 
@@ -648,8 +648,8 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     unset(_cmake_export_file_changed)
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_typesupport_fastrtps_cppExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^()$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake")
+  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_typesupport_fastrtps_cppExport-release.cmake")
   endif()
 endif()
 
@@ -671,8 +671,8 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     unset(_cmake_export_file_changed)
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_introspection_cExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^()$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_introspection_cExport-noconfig.cmake")
+  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_introspection_cExport-release.cmake")
   endif()
 endif()
 
@@ -694,8 +694,8 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     unset(_cmake_export_file_changed)
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_cExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^()$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_cExport-noconfig.cmake")
+  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_cExport-release.cmake")
   endif()
 endif()
 
@@ -717,8 +717,8 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     unset(_cmake_export_file_changed)
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_introspection_cppExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^()$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_introspection_cppExport-noconfig.cmake")
+  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_introspection_cppExport-release.cmake")
   endif()
 endif()
 
@@ -740,8 +740,8 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     unset(_cmake_export_file_changed)
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_cppExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^()$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_cppExport-noconfig.cmake")
+  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/moveit_task_constructor_msgs__rosidl_typesupport_cppExport-release.cmake")
   endif()
 endif()
 
@@ -763,8 +763,8 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
     unset(_cmake_export_file_changed)
   endif()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_generator_pyExport.cmake")
-  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^()$")
-    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_generator_pyExport-noconfig.cmake")
+  if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
+    file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/moveit_task_constructor_msgs/cmake" TYPE FILE FILES "/home/mario/master_ws/build/moveit_task_constructor_msgs/CMakeFiles/Export/bdfb12cbac8ac15ebc4bb432ce47d37c/export_moveit_task_constructor_msgs__rosidl_generator_pyExport-release.cmake")
   endif()
 endif()
 

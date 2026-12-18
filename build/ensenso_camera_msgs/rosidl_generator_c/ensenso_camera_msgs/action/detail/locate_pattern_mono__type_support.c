@@ -4,10 +4,10 @@
 
 #include <string.h>
 
-#include "ensenso_camera_msgs/action/detail/locate_pattern_mono__type_support.h"
 #include "ensenso_camera_msgs/action/detail/locate_pattern_mono__struct.h"
-#include "rosidl_typesupport_interface/macros.h"
+#include "ensenso_camera_msgs/action/detail/locate_pattern_mono__type_support.h"
 #include "ensenso_camera_msgs/action/detail/locate_pattern_mono__functions.h"
+#include "rosidl_typesupport_interface/macros.h"
 
 #ifdef __cplusplus
 extern "C"

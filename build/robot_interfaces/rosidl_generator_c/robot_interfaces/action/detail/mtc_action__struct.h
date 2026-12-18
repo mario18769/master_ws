@@ -71,6 +71,7 @@ typedef struct robot_interfaces__action__MtcAction_Result__Sequence
 typedef struct robot_interfaces__action__MtcAction_Feedback
 {
   int8_t object_count_feedback;
+  bool finished_planning_translate_1;
 } robot_interfaces__action__MtcAction_Feedback;
 
 // Struct for a sequence of robot_interfaces__action__MtcAction_Feedback.

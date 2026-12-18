@@ -203,17 +203,17 @@ ensenso_camera_msgs__action__TelecentricProjection_FeedbackMessage__get_type_has
 #include <string.h>
 
 // Include directives for referenced types
-#include "ensenso_camera_msgs/msg/detail/nx_lib_exception__functions.h"
-#include "geometry_msgs/msg/detail/transform__functions.h"
-#include "std_msgs/msg/detail/header__functions.h"
-#include "sensor_msgs/msg/detail/point_field__functions.h"
-#include "service_msgs/msg/detail/service_event_info__functions.h"
-#include "unique_identifier_msgs/msg/detail/uuid__functions.h"
-#include "geometry_msgs/msg/detail/vector3__functions.h"
 #include "builtin_interfaces/msg/detail/time__functions.h"
-#include "sensor_msgs/msg/detail/image__functions.h"
+#include "ensenso_camera_msgs/msg/detail/nx_lib_exception__functions.h"
 #include "sensor_msgs/msg/detail/point_cloud2__functions.h"
 #include "geometry_msgs/msg/detail/quaternion__functions.h"
+#include "sensor_msgs/msg/detail/point_field__functions.h"
+#include "geometry_msgs/msg/detail/transform__functions.h"
+#include "sensor_msgs/msg/detail/image__functions.h"
+#include "unique_identifier_msgs/msg/detail/uuid__functions.h"
+#include "geometry_msgs/msg/detail/vector3__functions.h"
+#include "service_msgs/msg/detail/service_event_info__functions.h"
+#include "std_msgs/msg/detail/header__functions.h"
 
 // Hashes for external referenced types
 #ifndef NDEBUG

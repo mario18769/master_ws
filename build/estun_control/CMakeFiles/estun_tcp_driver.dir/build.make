@@ -383,6 +383,7 @@ estun_tcp_driver: /opt/ros/jazzy/lib/librosidl_typesupport_c.so
 estun_tcp_driver: /opt/ros/jazzy/lib/librcpputils.so
 estun_tcp_driver: /opt/ros/jazzy/lib/librosidl_runtime_c.so
 estun_tcp_driver: /opt/ros/jazzy/lib/librcutils.so
+estun_tcp_driver: /usr/lib/x86_64-linux-gnu/libmodbus.so
 estun_tcp_driver: CMakeFiles/estun_tcp_driver.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/mario/master_ws/build/estun_control/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable estun_tcp_driver"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/estun_tcp_driver.dir/link.txt --verbose=$(VERBOSE)
